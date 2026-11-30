@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/service-tokens
 title: "Service Tokens"
 description: ""
-access_date: 2026-11-20T14:46:20.067Z
-current_date: 2026-11-20T14:46:20.067Z
+access_date: 2026-11-30T20:14:06.705Z
+current_date: 2026-11-30T20:14:06.705Z
 ---
 
 > ## Documentation Index
@@ -22,7 +22,7 @@ Service tokens provide an alternate authentication method to be used with the Pl
 
 To create a service token using the dashboard, log into your organization, go to the [**"Settings"** > **"Service tokens"**](https://app.planetscale.com/~/settings/service-tokens) page, and click the **"New service token"** button.
 
-Give the token a name (this is used for your reference only) and click **"Create service token"**.
+Give the token a name (this is used for your reference only), choose an expiration date, and click **"Create service token"**. The default is 30 days.
 
 The modal will update, displaying your service token where the Name field was. Copy the ID and token values as you'll need them moving forward. Click **"Edit token permissions"** to proceed.
 
@@ -152,13 +152,13 @@ Service tokens can also be created and managed directly from the [PlanetScale CL
 
 ### Create a new service token
 
-Use the following command to create a service token:
+Use the following command to create a service token. The `--ttl` flag is required and sets the token's time to live in seconds:
 
 ```bash theme={null}
-pscale service-token create
+pscale service-token create --ttl 2592000
 ```
 
-This command will return a service token ID and value for your use.
+This command will return a service token ID, value, and expiration time for your use.
 
 ### Add database access permissions
 
@@ -208,7 +208,7 @@ pscale service-token delete <SERVICE_TOKEN_ID>
 
 Running `pscale` in CI or an AI agent uses a [service token](https://planetscale.com/docs/cli/service-tokens.md) instead of `pscale auth login`. Provide the token as environment variables (recommended) or as flags on each command; both are equivalent:
 
-```bash theme={null}
+```bash theme={null} theme={null}
 # Environment variables (recommended for CI and agents)
 export PLANETSCALE_SERVICE_TOKEN_ID="<SERVICE_TOKEN_ID>"
 export PLANETSCALE_SERVICE_TOKEN="<SERVICE_TOKEN>"
@@ -221,7 +221,7 @@ pscale database list --org <org> \
 
 A service token has **no active organization**, so resource commands need the org supplied explicitly. Set it with `PLANETSCALE_ORG`, the `--org` flag on the subcommand, or `pscale org switch <org>` (which works with a service token):
 
-```bash theme={null}
+```bash theme={null} theme={null}
 export PLANETSCALE_ORG="<org>"
 pscale database list --format json          # uses PLANETSCALE_ORG
 pscale database list --org <org> --format json   # explicit flag
@@ -256,7 +256,7 @@ Do not retry these with service-token auth. The failure is by design, not transi
 
 When a command's human output is hard to parse, prefer `--format json`, or drop to the raw API with `pscale api`, which returns the API response verbatim and uses the same token:
 
-```bash theme={null}
+```bash theme={null} theme={null}
 # org list
 pscale api organizations --format json
 

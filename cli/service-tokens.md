@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/service-tokens
 title: "Service Tokens"
 description: ""
-access_date: 2026-11-19T22:00:49.533Z
-current_date: 2026-11-19T22:00:49.533Z
+access_date: 2026-11-30T20:14:06.705Z
+current_date: 2026-11-30T20:14:06.705Z
 ---
 
 > ## Documentation Index
@@ -22,7 +22,7 @@ Service tokens provide an alternate authentication method to be used with the Pl
 
 To create a service token using the dashboard, log into your organization, go to the [**"Settings"** > **"Service tokens"**](https://app.planetscale.com/~/settings/service-tokens) page, and click the **"New service token"** button.
 
-Give the token a name (this is used for your reference only). You can also optionally set an expiration date for the token — once the expiration date is reached, the token will stop working. Click **"Create service token"** to proceed.
+Give the token a name (this is used for your reference only) and choose an expiration date. The default is 30 days. Once the expiration date is reached, the token will stop working. Click **"Create service token"** to proceed.
 
 The modal will update, displaying your service token where the Name field was. Copy the ID and token values as you'll need them moving forward. Click **"Edit token permissions"** to proceed.
 
@@ -116,46 +116,34 @@ Service tokens can also be created and managed directly from the [PlanetScale CL
 
 ### Create a new service token
 
-Use the following command to create a service token:
+Use the following command to create a service token. The `--ttl` flag is required and sets the token's time to live (TTL) in seconds. The token will be invalid once the TTL has passed:
 
 ```bash theme={null}
-pscale service-token create
+pscale service-token create --ttl 2592000
 ```
 
 You can optionally specify a name for the service token using the `--name` flag:
 
 ```bash theme={null}
-pscale service-token create --name "My Token"
+pscale service-token create --name "My Token" --ttl 2592000
 ```
 
-You can also specify a time to live (TTL) in seconds using the `--ttl` flag. The token will be invalid once the TTL has passed:
-
-```bash theme={null}
-pscale service-token create --name "My Token" --ttl 3600
-```
-
-This command will return a service token ID, value, and expiration time (if TTL was specified) for your use.
+This command will return a service token ID, value, and expiration time for your use.
 
 Limit the token to IPv4 addresses or CIDR ranges with `--cidrs`. Repeat the flag or separate values with commas. Omit it to allow any address.
 
 ```bash theme={null}
-pscale service-token create --name "My Token" --cidrs 10.0.0.0/8,192.168.1.1
+pscale service-token create --name "My Token" --ttl 2592000 --cidrs 10.0.0.0/8,192.168.1.1
 ```
 
 See [IP restrictions](https://planetscale.com/docs/api/service-tokens.md#ip-restrictions) for the address rules. `list`, `show`, and `create` include the addresses in a `cidrs` column.
 
 ### Duplicate a service token
 
-To create a copy of an existing service token with a new name, run:
+To create a copy of an existing service token with a new name, run the following command. The `--ttl` flag is required and sets the copy's time to live in seconds. The copy doesn't take the original token's expiration:
 
 ```bash theme={null}
-pscale service-token duplicate <SERVICE_TOKEN_ID> --name "My Token Copy"
-```
-
-You can also specify a time to live (TTL) in seconds for the copy using the `--ttl` flag. The copy doesn't take the original token's expiration:
-
-```bash theme={null}
-pscale service-token duplicate <SERVICE_TOKEN_ID> --name "My Token Copy" --ttl 3600
+pscale service-token duplicate <SERVICE_TOKEN_ID> --name "My Token Copy" --ttl 2592000
 ```
 
 This command returns the new service token ID and value, the same as `create`. The copy keeps the original token's permissions and IP restrictions.
@@ -166,12 +154,6 @@ To rename a service token, change its expiration, or replace its IP restrictions
 
 ```bash theme={null}
 pscale service-token update <SERVICE_TOKEN_ID> --name "Renamed Token" --ttl 3600
-```
-
-Pass `--ttl never` to remove the expiration:
-
-```bash theme={null}
-pscale service-token update <SERVICE_TOKEN_ID> --ttl never
 ```
 
 Replace the allowed addresses with `--cidrs`. An empty value removes all restrictions:
