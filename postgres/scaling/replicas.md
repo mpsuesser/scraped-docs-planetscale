@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/scaling/replicas
 title: "Replicas"
 description: ""
-access_date: 2026-10-26T19:24:46.643Z
-current_date: 2026-10-26T19:24:46.643Z
+access_date: 2026-11-30T23:36:36.946Z
+current_date: 2026-11-30T23:36:36.946Z
 ---
 
 > ## Documentation Index
@@ -71,6 +71,32 @@ psql 'host=xxxxxxxxxx-useast1-1.horizon.psdb.cloud \
       sslmode=verify-full \
       sslrootcert=system'
 ```
+
+## Connect to a specific replica
+
+`|replica` sends each connection to whichever replica is available. To always reach the same replica, use its stable token instead, for example to keep a reporting job or backfill on one replica, or to debug a single replica.
+
+Each replica's token starts with `r-`, for example `r-7f3k9q2x5m8dn0pq`. To find it, hover over the replica's region name on your branch's dashboard and copy the **Stable token**. The primary has a token too, but to reach the primary, use your username without a suffix.
+
+Use the token in place of `replica` in your username, and connect on port `5432`:
+
+```bash theme={null}
+user=postgres.xxxxxxxxxx|r-7f3k9q2x5m8dn0pq
+```
+
+In a URI connection string, encode the pipe as `%7C`, as described above.
+
+When PlanetScale replaces a replica during maintenance or a resize, the new replica keeps the same token, so your connection string keeps working. Right after the switch, the new replica may lag behind until it catches up.
+
+A token doesn't reserve its replica. Connections using `|replica` can still land on it, so to isolate a workload, point your other reads at different replicas.
+
+> [!NOTE]
+>
+> If the replica is promoted to primary during a switchover or failover, connections using its token go to the new primary.
+
+> [!WARNING]
+>
+> Token connections never fall back to another replica. If the replica is restarting, the connection fails, so make sure your application retries. If you lower your replica count and that replica is removed, its token stops working and connections fail with an authorization error.
 
 ## High availability
 
