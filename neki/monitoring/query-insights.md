@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/monitoring/query-insights
 title: "Query Insights"
 description: ""
-access_date: 2026-11-17T17:39:52.141Z
-current_date: 2026-11-17T17:39:52.141Z
+access_date: 2026-11-30T15:30:07.902Z
+current_date: 2026-11-30T15:30:07.902Z
 ---
 
 > ## Documentation Index
@@ -160,28 +160,31 @@ The filter field accepts free text and named terms. Select **SYNTAX** beside the
 field to see the operators the dashboard supports.
 
 ```text theme={null}
-statement_type:select
-table:orders
-table_schema:appdb.sales
-multishard:true
-indexed:false
-query_count:>5000
-p50:<25
-p99:>250
-max_latency:>1000
-index:orders_customer_id_idx
+statement_type:<select>
+table:<table>
+table_schema:<database>.<schema>
+catalog:<database>
+multishard:<true>
+indexed:<false>
+query_count:><count>
+p50:<<ms>
+p99:><ms>
+max_latency:><ms>
+index:<index>
 ```
 
 ### Filter on tables and schemas
 
-Four named terms filter on the relations a pattern resolved to. All of them
-match case-insensitively.
+Named terms filter on the relations a pattern resolved to. `table:` matches
+case-insensitively. `table_schema:`, `catalog:`, and `schema:` require an
+exact, case-sensitive value.
 
 | Term | Matches |
 | - | - |
 | `table:orders` | Any resolved relation named `orders`, in any database and schema. |
 | `table:sales.orders` | A resolved relation whose qualified name ends in `sales.orders`. A fully qualified value, such as `table:appdb.sales.orders`, narrows the match further. |
 | `table_schema:appdb.sales` | Patterns that resolved a relation in the `sales` schema of `appdb`. Neki records this value as `database.schema`, so both halves are required. |
+| `catalog:appdb` | The database name. This is the prefix of the connection grouping in **Schema**. |
 | `schema:appdb.a91f4c02` | The connection grouping described in [Table and schema names in Neki](#table-and-schema-names-in-neki). This term requires the whole value, so copy it from the **Schema** column rather than typing a schema name. |
 
 `qualified_table:orders` finds patterns that name `orders` with an explicit
@@ -204,8 +207,25 @@ metadata.
 ### Other filter behavior
 
 Latency filter values are in milliseconds. Wrap text in double quotes for an
-exact string match, and prefix a term with `!` to exclude it. Tag filters are
-also available when query dimensions are enabled for the branch.
+exact string match, and prefix a term with `!` to exclude it. Combine terms to
+narrow the list. When [query tags](https://planetscale.com/docs/postgres/monitoring/query-tags.md) are enabled
+for the branch, you can also filter by tag presence (`tag:action`) or value
+(`tag:action:analytics`).
+
+## Weekly Insights report
+
+The weekly Insights email recaps the last week of activity on the database.
+It highlights query performance issues, schema recommendations, and the
+queries that used the most cumulative time.
+
+To filter the **Most expensive queries** list, open the database **Settings** >
+**Weekly report** page and save a query filter. The filter uses the same search
+syntax as Insights and applies to everyone who receives the database's weekly
+report.
+
+With a filter saved, the list header shows **(Filter applied)**. Without one,
+it shows **(Add query filters)**. Both link to the Weekly report settings
+page.
 
 ## Query-pattern details
 

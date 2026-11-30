@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/monitoring/query-insights
 title: "Query Insights"
 description: ""
-access_date: 2026-11-17T17:39:52.141Z
-current_date: 2026-11-17T17:39:52.141Z
+access_date: 2026-11-30T15:30:07.902Z
+current_date: 2026-11-30T15:30:07.902Z
 ---
 
 > ## Documentation Index
@@ -162,7 +162,50 @@ If `Show sparklines` is selected, numeric columns in the queries table show a ti
 
 ### Query filtering
 
-The search bar above the table allows you to filter queries as needed. You can filter for query SQL, keyspace (connection keyspace, and/or keyspace of tables referenced by the query), table name, query count, query latency, multisharded queries, index name, and if the query was indexed. Click on the `?` next to the search bar for the full list of search syntax.
+The filter field accepts free text and named terms. Select **SYNTAX** beside the field to see the operators the dashboard supports.
+
+```text theme={null}
+statement_type:<select>
+table:<table>
+table_keyspace:<keyspace>
+keyspace:<keyspace>
+multishard:<true>
+indexed:<false>
+query_count:><count>
+p50:<<ms>
+p99:><ms>
+max_latency:><ms>
+index:<table>.<index>
+```
+
+`multishard:` is available on sharded branches.
+
+#### Filter on tables and keyspaces
+
+Named terms filter on the tables and keyspaces a pattern referenced. `table:` matches case-insensitively. `table_keyspace:` and `keyspace:` require an exact, case-sensitive value. `keyspace:` and `table_keyspace:` are the Vitess names; `schema:` and `table_schema:` are aliases of the same terms.
+
+| Term | Matches |
+| - | - |
+| `table:orders` | Any table named `orders`, in any keyspace. |
+| `table:commerce.orders` | A table whose qualified name ends in `commerce.orders`. |
+| `table_keyspace:commerce` | Patterns that referenced a table in the `commerce` keyspace. This can differ from the connection keyspace. |
+| `keyspace:commerce` | The default keyspace on the connection that issued the query. |
+
+#### Free text
+
+A term with no name matches the normalized SQL with a case-insensitive substring comparison. Free text does not search table metadata, so `commerce.orders` finds only patterns whose SQL text contains that string. Use `table:` or `table_keyspace:` for the table instead.
+
+#### Other filter behavior
+
+Latency filter values are in milliseconds. Wrap text in double quotes for an exact string match, and prefix a term with `!` to exclude it. Combine terms to narrow the list. When [query tags](https://planetscale.com/docs/vitess/monitoring/query-tags.md) are enabled for the branch, you can also filter by tag presence (`tag:action`) or value (`tag:action:analytics`).
+
+### Weekly Insights report
+
+The weekly Insights email recaps the last week of activity on the database. It highlights query performance issues, schema recommendations, and the queries that used the most cumulative time.
+
+To filter the **Most expensive queries** list, open the database **Settings** > **Weekly report** page and save a query filter. The filter uses the same search syntax as Insights and applies to everyone who receives the database's weekly report.
+
+With a filter saved, the list header shows **(Filter applied)**. Without one, it shows **(Add query filters)**. Both link to the Weekly report settings page.
 
 ### Query deep dive
 

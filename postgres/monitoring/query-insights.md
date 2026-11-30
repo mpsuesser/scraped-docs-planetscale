@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/monitoring/query-insights
 title: "Query Insights"
 description: ""
-access_date: 2026-11-17T17:39:52.141Z
-current_date: 2026-11-17T17:39:52.141Z
+access_date: 2026-11-30T15:30:07.902Z
+current_date: 2026-11-30T15:30:07.902Z
 ---
 
 > ## Documentation Index
@@ -172,7 +172,49 @@ The **% of I/O** and **I/O time** columns require the `track_io_timing` PostgreS
 
 ### Query filtering
 
-The search bar above the table allows you to filter queries as needed. You can filter for query SQL, schema (connection schema, and/or schema of tables referenced by the query), table name, query count, query latency, index name, and if the query was indexed. Click on the `?` next to the search bar for the full list of search syntax.
+The filter field accepts free text and named terms. Select **SYNTAX** beside the field to see the operators the dashboard supports.
+
+```text theme={null}
+statement_type:<select>
+table:<table>
+table_schema:<database>.<schema>
+schema:<database>.<schema>
+catalog:<database>
+indexed:<false>
+query_count:><count>
+p50:<<ms>
+p99:><ms>
+max_latency:><ms>
+index:<index>
+```
+
+#### Filter on tables and schemas
+
+Named terms filter on the tables a pattern referenced. `table:` matches case-insensitively. `table_schema:`, `catalog:`, and `schema:` require an exact, case-sensitive value.
+
+| Term | Matches |
+| - | - |
+| `table:orders` | Any table named `orders`, in any database and schema. |
+| `table:public.orders` | A table whose qualified name ends in `public.orders`. A fully qualified value, such as `table:appdb.public.orders`, narrows the match further. |
+| `table_schema:appdb.public` | Patterns that referenced a table in the `public` schema of `appdb`. Postgres records this value as `database.schema`, so both halves are required. |
+| `catalog:appdb` | The database name. |
+| `schema:appdb.public` | The default database and schema on the connection that issued the query, in the format `database.schema`. |
+
+#### Free text
+
+A term with no name matches the normalized SQL with a case-insensitive substring comparison. Free text does not search table metadata, so `appdb.public.orders` finds only patterns whose SQL text contains that string. Use `table:` or `table_schema:` for the table instead.
+
+#### Other filter behavior
+
+Latency filter values are in milliseconds. Wrap text in double quotes for an exact string match, and prefix a term with `!` to exclude it. Combine terms to narrow the list. When [query tags](https://planetscale.com/docs/postgres/monitoring/query-tags.md) are enabled for the branch, you can also filter by tag presence (`tag:action`) or value (`tag:action:analytics`).
+
+### Weekly Insights report
+
+The weekly Insights email recaps the last week of activity on the database. It highlights query performance issues, schema recommendations, and the queries that used the most cumulative time.
+
+To filter the **Most expensive queries** list, open the database **Settings** > **Weekly report** page and save a query filter. The filter uses the same search syntax as Insights and applies to everyone who receives the database's weekly report.
+
+With a filter saved, the list header shows **(Filter applied)**. Without one, it shows **(Add query filters)**. Both link to the Weekly report settings page.
 
 ### Query deep dive
 
