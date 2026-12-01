@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/monitoring/prometheus-metrics-postgres
 title: "Prometheus Metrics Postgres"
 description: ""
-access_date: 2026-10-26T19:24:46.643Z
-current_date: 2026-10-26T19:24:46.643Z
+access_date: 2026-12-01T22:49:21.324Z
+current_date: 2026-12-01T22:49:21.324Z
 ---
 
 > ## Documentation Index
@@ -83,6 +83,7 @@ For metrics emitted by a dedicated read replica, `planetscale_database_branch_id
 | :- | :- | :- |
 | **planetscale\_pods\_cpu\_util\_percentages**  CPU utilization percentage of database pods | Gauge | cluster, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_container, planetscale\_role, planetscale\_cell, planetscale\_component |
 | **planetscale\_pods\_mem\_util\_percentages**  Memory utilization percentage of database pods | Gauge | cluster, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_container, planetscale\_role, planetscale\_cell, planetscale\_component |
+| **planetscale\_pods\_mem\_usage\_nocache\_mapped\_util\_percentages**  Memory usage of the Postgres container as a percentage of its memory request, counting memory-mapped files but not the rest of the page cache. Page cache the kernel can reclaim does not inflate it the way it can inflate **planetscale\_pods\_mem\_util\_percentages**. Postgres container only | Gauge | cluster, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_container, planetscale\_role, planetscale\_cell, planetscale\_component |
 | **planetscale\_pods\_iops\_total**  Total IOPS (Input/Output Operations Per Second) of database pods | Counter | cluster, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_container, planetscale\_role, planetscale\_cell, planetscale\_component |
 | **planetscale\_volume\_available\_bytes**  Available storage space in bytes on Postgres volumes | Gauge | cluster, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_role, planetscale\_cell, planetscale\_component |
 | **planetscale\_volume\_capacity\_bytes**  Total storage capacity in bytes on Postgres volumes | Gauge | cluster, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_role, planetscale\_cell, planetscale\_component |

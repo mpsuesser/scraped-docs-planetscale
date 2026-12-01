@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/monitoring/prometheus-metrics-neki
 title: "Prometheus Metrics Neki"
 description: ""
-access_date: 2026-10-26T19:24:46.643Z
-current_date: 2026-10-26T19:24:46.643Z
+access_date: 2026-12-01T22:49:21.324Z
+current_date: 2026-12-01T22:49:21.324Z
 ---
 
 > ## Documentation Index
@@ -114,6 +114,7 @@ These metrics describe the pods that run your branch. Router pods carry `planets
 | :- | :- | :- |
 | **planetscale\_pods\_cpu\_util\_percentages**  The CPU utilization percentage of router and sidecar pods | Gauge | cluster, planetscale\_cell, planetscale\_component, planetscale\_container, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_role, planetscale\_router, planetscale\_shard |
 | **planetscale\_pods\_mem\_util\_percentages**  The memory utilization percentage of router and sidecar pods | Gauge | cluster, planetscale\_cell, planetscale\_component, planetscale\_container, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_role, planetscale\_router, planetscale\_shard |
+| **planetscale\_pods\_mem\_usage\_nocache\_mapped\_util\_percentages**  The memory usage of the Postgres container as a percentage of its memory request, counting memory-mapped files but not the rest of the page cache. Page cache the kernel can reclaim does not inflate it the way it can inflate **planetscale\_pods\_mem\_util\_percentages**. Sidecar pods only | Gauge | cluster, planetscale\_cell, planetscale\_component, planetscale\_container, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_role, planetscale\_shard |
 | **planetscale\_pods\_iops\_total**  The total IOPS (Input/Output Operations Per Second) of sidecar pods | Counter | cluster, planetscale\_cell, planetscale\_component, planetscale\_container, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_role, planetscale\_shard |
 | **planetscale\_volume\_available\_bytes**  The available storage space in bytes on Postgres volumes | Gauge | cluster, planetscale\_cell, planetscale\_component, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_role, planetscale\_shard |
 | **planetscale\_volume\_capacity\_bytes**  The total storage capacity in bytes on Postgres volumes | Gauge | cluster, planetscale\_cell, planetscale\_component, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_role, planetscale\_shard |
