@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/scaling/dedicated-read-replicas
 title: "Dedicated Read Replicas"
 description: ""
-access_date: 2026-12-01T17:52:10.185Z
-current_date: 2026-12-01T17:52:10.185Z
+access_date: 2026-12-01T20:10:46.038Z
+current_date: 2026-12-01T20:10:46.038Z
 ---
 
 > ## Documentation Index
@@ -205,13 +205,14 @@ The [PlanetScale API](https://planetscale.com/docs/api/reference/getting-started
 * [Get a dedicated read replica](https://planetscale.com/docs/api/reference/get_dedicated_read_replica.md)
 * [Update a dedicated read replica](https://planetscale.com/docs/api/reference/update_dedicated_read_replica.md)
 * [Delete a dedicated read replica](https://planetscale.com/docs/api/reference/delete_dedicated_read_replica.md)
+* [Detach a dedicated read replica](https://planetscale.com/docs/api/reference/detach_dedicated_read_replica.md)
 * [List dedicated read replica change requests](https://planetscale.com/docs/api/reference/list_dedicated_read_replica_change_requests.md)
 
 Creating a dedicated read replica requires a unique name and region slug. The API defaults to one instance and the primary cluster's size when you omit `replicas` and `cluster_size`.
 
 Create and update requests accept a `storage` object containing `minimum_storage_bytes`, `maximum_storage_bytes`, `storage_autoscaling`, `storage_iops`, and `storage_throughput_mibs`.
 
-Get, update, and delete requests identify a dedicated read replica by name. To retrieve role connection details for a specific cluster, pass its name in the [`dedicated_read_replica` query parameter](../../api/reference/get_role.md).
+Get, update, delete, and detach requests identify a dedicated read replica by name. To retrieve role connection details for a specific cluster, pass its name in the [`dedicated_read_replica` query parameter](../../api/reference/get_role.md).
 
 ## Delete a dedicated read replica
 
