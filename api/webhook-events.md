@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/webhook-events
 title: "Webhook Events"
 description: ""
-access_date: 2026-10-30T18:26:51.105Z
-current_date: 2026-10-30T18:26:51.105Z
+access_date: 2026-12-01T16:55:34.796Z
+current_date: 2026-12-01T16:55:34.796Z
 ---
 
 > ## Documentation Index
@@ -40,6 +40,7 @@ If configured, webhook deliveries include your Authorization header value unchan
 | :- | :- | :- | :- |
 | [Branch anomaly](#branch-anomaly) | `branch.anomaly` | The branch has a new anomaly in insights. | Vitess, Neki, Postgres |
 | [Branch primary promoted](#branch-primary-promoted) | `branch.primary_promoted` | A new primary has been promoted for the branch. | Postgres |
+| [Branch primary switchover imminent](#branch-primary-switchover-imminent) | `branch.primary_switchover_imminent` | A planned switchover or restart is about to start on the branch. | Postgres |
 | [Branch out of memory](#branch-out-of-memory) | `branch.out_of_memory` | A Postgres database experienced an out of memory event. | Postgres |
 | [Branch ready](#branch-ready) | `branch.ready` | The branch is created and ready to connect. | Vitess, Neki, Postgres |
 | [Branch schema recommendation](#branch-schema-recommendation) | `branch.schema_recommendation` | A new schema recommendation has been created. | Vitess, Neki, Postgres |
@@ -160,6 +161,95 @@ The `branch.primary_promoted` event uses the same response body as a `200` respo
 {
   "timestamp": 1698252879,
   "event": "branch.primary_promoted",
+  "organization": "myorg",
+  "database": "example_database",
+  "resource": {
+    "id": "q9x7ylb3hcmx",
+    "type": "Branch",
+    "name": "main",
+    "cluster_architecture": "x86_64",
+    "cluster_name": "PS_20_AWS_X86",
+    "cluster_display_name": "PS-20",
+    "cluster_iops": null,
+    "restore_checklist_completed_at": null,
+    "schema_last_updated_at": "2025-09-17T20:49:14.983Z",
+    "state": "ready",
+    "created_at": "2025-07-15T12:38:22.664Z",
+    "updated_at": "2025-09-24T21:00:35.717Z",
+    "actor": {
+      "id": "u2dr4sbhz6ag",
+      "type": "User",
+      "display_name": "Mike Coutermarsh",
+      "avatar_url": "https://www.gravatar.com/avatar/236f8e1435745283319e2bcfeed75072?d=https%3A%2F%2Fapp.planetscale.com%2Fgravatar-fallback.png&s=64"
+    },
+    "restored_from_branch": null,
+    "frozen": true,
+    "safe_migrations": false,
+    "default": true,
+    "enabling_vectors": false,
+    "metal": false,
+    "production": true,
+    "ready": true,
+    "stale_schema": false,
+    "parent_branch": null,
+    "private_edge_connectivity": false,
+    "replicas": 2,
+    "read_only_reason": null,
+    "read_only_at": null,
+    "minimum_storage_bytes": 21474836480,
+    "maximum_storage_bytes": 3324304687104,
+    "storage_autoscaling": true,
+    "storage_shrinking": true,
+    "storage_type": "gp3",
+    "storage_iops": 4000,
+    "storage_throughput_mibs": 300,
+    "has_replicas": true,
+    "has_read_only_replicas": false,
+    "has_roles": true,
+    "region": {
+      "id": "ri0pbcmdkjsh",
+      "type": "Region",
+      "provider": "AWS",
+      "enabled": true,
+      "public_ip_addresses": [
+        "18.117.23.127",
+        "3.131.243.164",
+        "3.132.168.252",
+        "3.131.252.213",
+        "3.132.182.173",
+        "3.15.49.114",
+        "3.209.149.66",
+        "3.215.97.46",
+        "34.193.111.15"
+      ],
+      "display_name": "AWS us-east-2",
+      "location": "Ohio",
+      "slug": "aws-us-east-2",
+      "current_default": false
+    },
+    "kind": "postgresql"
+  }
+}
+```
+
+### Branch primary switchover imminent
+
+A planned switchover or restart is about to start on a Postgres branch. PlanetScale sends this event when the switchover is requested, before the primary pauses writes, so your application can prepare.
+
+PlanetScale aims to send this event roughly 5 seconds plus the branch's failover delay before the switchover. The event fires once per switchover request.
+
+> [!NOTE]
+>
+> Delivery is best effort. A slow events pipeline can deliver the event late, or after the switchover has started, so treat it as an early signal rather than a hard deadline.
+
+The `branch.primary_switchover_imminent` event uses the same response body as a `200` response from the [Get a branch](https://planetscale.com/docs/api/reference/get_branch.md) API endpoint. The link includes a detailed description of each field in the API reference.
+
+**Example:**
+
+```json expandable theme={null}
+{
+  "timestamp": 1698252879,
+  "event": "branch.primary_switchover_imminent",
   "organization": "myorg",
   "database": "example_database",
   "resource": {
