@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_dedicated_read_replica
 title: "Update_dedicated_read_replica"
 description: ""
-access_date: 2026-11-24T16:52:58.686Z
-current_date: 2026-11-24T16:52:58.686Z
+access_date: 2026-12-01T19:44:04.345Z
+current_date: 2026-12-01T19:44:04.345Z
 ---
 
 > ## Documentation Index
@@ -172,9 +172,6 @@ tags:
   - name: Query Insights reports
     description: |2
                 Resources for downloading query insights data.
-  - name: Dedicated read replica detachments
-    description: |2
-                Resources for detaching Postgres dedicated read replicas.
   - name: Dedicated read replicas
     description: |2
                 Resources for managing Postgres dedicated read replicas.
@@ -230,6 +227,9 @@ tags:
   - name: OIDC trusts
     description: |2
                   Resources for managing OIDC trusts, which allow tokens from trusted OIDC providers to be exchanged for service tokens.
+  - name: Organization region settings
+    description: |2
+                  Resources for enabling or disabling the regions an organization can create new databases in. Disabling a region does not affect existing databases.
   - name: Organization SSO domains
     description: |2
                   Resources for listing and verifying organization email domains used for SSO.
@@ -490,6 +490,19 @@ paths:
                       neki_supported:
                         type: boolean
                         description: Whether the region supports Neki databases
+                      tenancy:
+                        type: string
+                        enum:
+                          - shared
+                          - single
+                          - managed
+                        description: >-
+                          Whether the region is shared, or private to the
+                          organization (single or managed)
+                      available:
+                        type: boolean
+                        description: Whether new databases can be created in the region
+                        nullable: true
                       availability_zones:
                         type: array
                         items:
@@ -529,6 +542,7 @@ paths:
                       - mysql_supported
                       - postgresql_supported
                       - neki_supported
+                      - tenancy
                   parameters:
                     type: array
                     items:

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_branch
 title: "Create_branch"
 description: ""
-access_date: 2026-11-24T16:52:58.686Z
-current_date: 2026-11-24T16:52:58.686Z
+access_date: 2026-12-01T19:44:04.345Z
+current_date: 2026-12-01T19:44:04.345Z
 ---
 
 > ## Documentation Index
@@ -181,9 +181,6 @@ tags:
   - name: Query Insights reports
     description: |2
                 Resources for downloading query insights data.
-  - name: Dedicated read replica detachments
-    description: |2
-                Resources for detaching Postgres dedicated read replicas.
   - name: Dedicated read replicas
     description: |2
                 Resources for managing Postgres dedicated read replicas.
@@ -239,6 +236,9 @@ tags:
   - name: OIDC trusts
     description: |2
                   Resources for managing OIDC trusts, which allow tokens from trusted OIDC providers to be exchanged for service tokens.
+  - name: Organization region settings
+    description: |2
+                  Resources for enabling or disabling the regions an organization can create new databases in. Disabling a region does not affect existing databases.
   - name: Organization SSO domains
     description: |2
                   Resources for listing and verifying organization email domains used for SSO.
@@ -426,6 +426,15 @@ paths:
                   description: >-
                     The kind of branch to create. Required when
                     create_database_if_missing is set.
+                encryption_key_id:
+                  type: string
+                  description: >-
+                    Beta: for PostgreSQL databases on AWS, the ARN of a
+                    multi-region KMS key in the AWS account the database runs
+                    in. Used when create_database_if_missing creates the
+                    database; for an existing database, it must match the
+                    database's key.
+                  x-experimental: true
               required:
                 - name
       responses:
@@ -656,6 +665,19 @@ paths:
                       neki_supported:
                         type: boolean
                         description: Whether the region supports Neki databases
+                      tenancy:
+                        type: string
+                        enum:
+                          - shared
+                          - single
+                          - managed
+                        description: >-
+                          Whether the region is shared, or private to the
+                          organization (single or managed)
+                      available:
+                        type: boolean
+                        description: Whether new databases can be created in the region
+                        nullable: true
                       availability_zones:
                         type: array
                         items:
@@ -695,11 +717,20 @@ paths:
                       - mysql_supported
                       - postgresql_supported
                       - neki_supported
+                      - tenancy
                   parent_branch:
                     type: string
                     description: >-
                       The name of the parent branch from which the branch was
                       created
+                    nullable: true
+                  encryption_key_id:
+                    type: string
+                    description: >-
+                      Beta: for PostgreSQL branches, the ARN of the multi-region
+                      KMS key that encrypts the database's backups and EBS
+                      volumes (on Metal, backups only)
+                    x-experimental: true
                     nullable: true
                   vtgate_options:
                     type: object

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_branch_query_errors
 title: "List_branch_query_errors"
 description: ""
-access_date: 2026-11-24T16:52:58.686Z
-current_date: 2026-11-24T16:52:58.686Z
+access_date: 2026-12-01T19:44:04.345Z
+current_date: 2026-12-01T19:44:04.345Z
 ---
 
 > ## Documentation Index
@@ -172,9 +172,6 @@ tags:
   - name: Query Insights reports
     description: |2
                 Resources for downloading query insights data.
-  - name: Dedicated read replica detachments
-    description: |2
-                Resources for detaching Postgres dedicated read replicas.
   - name: Dedicated read replicas
     description: |2
                 Resources for managing Postgres dedicated read replicas.
@@ -230,6 +227,9 @@ tags:
   - name: OIDC trusts
     description: |2
                   Resources for managing OIDC trusts, which allow tokens from trusted OIDC providers to be exchanged for service tokens.
+  - name: Organization region settings
+    description: |2
+                  Resources for enabling or disabling the regions an organization can create new databases in. Disabling a region does not affect existing databases.
   - name: Organization SSO domains
     description: |2
                   Resources for listing and verifying organization email domains used for SSO.

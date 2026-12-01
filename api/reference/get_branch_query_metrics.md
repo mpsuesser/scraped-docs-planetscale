@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_branch_query_metrics
 title: "Get_branch_query_metrics"
 description: ""
-access_date: 2026-11-24T16:52:58.686Z
-current_date: 2026-11-24T16:52:58.686Z
+access_date: 2026-12-01T19:44:04.345Z
+current_date: 2026-12-01T19:44:04.345Z
 ---
 
 > ## Documentation Index
@@ -173,9 +173,6 @@ tags:
   - name: Query Insights reports
     description: |2
                 Resources for downloading query insights data.
-  - name: Dedicated read replica detachments
-    description: |2
-                Resources for detaching Postgres dedicated read replicas.
   - name: Dedicated read replicas
     description: |2
                 Resources for managing Postgres dedicated read replicas.
@@ -231,6 +228,9 @@ tags:
   - name: OIDC trusts
     description: |2
                   Resources for managing OIDC trusts, which allow tokens from trusted OIDC providers to be exchanged for service tokens.
+  - name: Organization region settings
+    description: |2
+                  Resources for enabling or disabling the regions an organization can create new databases in. Disabling a region does not affect existing databases.
   - name: Organization SSO domains
     description: |2
                   Resources for listing and verifying organization email domains used for SSO.
@@ -418,6 +418,83 @@ paths:
           description: Filter by search terms
           schema:
             type: string
+        - name: per_page
+          in: query
+          description: >-
+            Without `query_ids` or `fingerprint`, retrieve metrics for the top
+            query patterns that the branch insights list returns for the same
+            `per_page`, `sort`, `dir`, `type`, time range, and filters
+          schema:
+            type: integer
+        - name: sort
+          in: query
+          description: Field to rank query patterns by, with `per_page`
+          schema:
+            type: string
+            enum:
+              - keyspace
+              - query
+              - lastRun
+              - count
+              - errorCount
+              - rowsRead
+              - rowsAffected
+              - rowsReturned
+              - rowsReadPerReturned
+              - rowsReadPerQuery
+              - rowsReturnedPerQuery
+              - rowsAffectedPerQuery
+              - totalTime
+              - cpuTime
+              - ioTime
+              - sumShardQueries
+              - maxShardQueries
+              - avgShardQueries
+              - avgParallelWorkers
+              - table
+              - qualifiedTable
+              - tableKeyspace
+              - indexes
+              - routingIndexes
+              - p50Latency
+              - p99Latency
+              - maxLatency
+              - percentTime
+              - percentCpuTime
+              - percentIoTime
+              - egressBytes
+              - egressBytesPerQuery
+              - maxEgressBytes
+              - ingressBytes
+              - ingressBytesPerQuery
+              - maxIngressBytes
+              - blocksRead
+              - blocksHit
+              - blockCacheHitRatio
+              - blocksDirtied
+              - blocksWritten
+              - trafficControlWarnings
+              - trafficControlThrottled
+              - trafficControlChecked
+              - trafficControlBudgetsUsed
+        - name: dir
+          in: query
+          description: Direction to rank query patterns in, with `per_page`
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+        - name: type
+          in: query
+          description: Filter ranked query patterns by statement type, with `per_page`
+          schema:
+            type: string
+            enum:
+              - SELECT
+              - INSERT
+              - UPDATE
+              - DELETE
       responses:
         '200':
           description: Returns time-series metrics for SQL queries
@@ -479,7 +556,7 @@ paths:
                   - interval
                   - series
         '400':
-          description: Malformed metrics parameter
+          description: Malformed metrics parameter or invalid time range
         '401':
           description: Unauthorized
         '403':

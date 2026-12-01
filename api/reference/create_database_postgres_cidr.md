@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_database_postgres_cidr
 title: "Create_database_postgres_cidr"
 description: ""
-access_date: 2026-11-24T16:52:58.686Z
-current_date: 2026-11-24T16:52:58.686Z
+access_date: 2026-12-01T19:44:04.345Z
+current_date: 2026-12-01T19:44:04.345Z
 ---
 
 > ## Documentation Index
@@ -172,9 +172,6 @@ tags:
   - name: Query Insights reports
     description: |2
                 Resources for downloading query insights data.
-  - name: Dedicated read replica detachments
-    description: |2
-                Resources for detaching Postgres dedicated read replicas.
   - name: Dedicated read replicas
     description: |2
                 Resources for managing Postgres dedicated read replicas.
@@ -230,6 +227,9 @@ tags:
   - name: OIDC trusts
     description: |2
                   Resources for managing OIDC trusts, which allow tokens from trusted OIDC providers to be exchanged for service tokens.
+  - name: Organization region settings
+    description: |2
+                  Resources for enabling or disabling the regions an organization can create new databases in. Disabling a region does not affect existing databases.
   - name: Organization SSO domains
     description: |2
                   Resources for listing and verifying organization email domains used for SSO.
@@ -307,8 +307,8 @@ paths:
                     type: string
                   description: >-
                     List of IPv4 CIDR ranges (e.g., ['192.168.1.0/24',
-                    '192.168.1.1/32']). Must contain at least one valid IPv4
-                    address or range.
+                    '192.168.1.1/32']). Must contain between 1 and 1500 valid
+                    IPv4 addresses or ranges.
                 description:
                   type: string
                   description: An optional description for the IP restriction rule.
@@ -336,7 +336,7 @@ paths:
                     items:
                       type: string
                     type: array
-                    description: List of CIDR ranges
+                    description: List of IPv4 CIDR ranges (maximum 1500 entries)
                   description:
                     type: string
                     description: An optional description for the IP restriction rule
