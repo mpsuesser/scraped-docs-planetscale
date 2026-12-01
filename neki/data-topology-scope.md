@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/data-topology-scope
 title: "Data Topology Scope"
 description: ""
-access_date: 2026-11-19T21:15:20.896Z
-current_date: 2026-11-19T21:15:20.896Z
+access_date: 2026-12-01T00:53:58.309Z
+current_date: 2026-12-01T00:53:58.309Z
 ---
 
 > ## Documentation Index
@@ -162,7 +162,7 @@ Declaring a GSI in the topology document does not create a single cluster-wide
 Postgres index object or a unique constraint enforced across all shards.
 Indexes and constraints are maintained and enforced independently on each shard,
 but it's possible to implement global uniqueness using one of two techniques:
-an unsharded GSI (lookup table) or a composite index prefixed with a shard key.
+an unsharded GSI (lookup table) or a composite index that includes the shard key.
 
 For the complete list of terms, see [Neki terminology](https://planetscale.com/docs/neki/terminology.md).
 
