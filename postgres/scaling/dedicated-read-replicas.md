@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/scaling/dedicated-read-replicas
 title: "Dedicated Read Replicas"
 description: ""
-access_date: 2026-10-26T19:24:46.643Z
-current_date: 2026-10-26T19:24:46.643Z
+access_date: 2026-12-01T17:52:10.185Z
+current_date: 2026-12-01T17:52:10.185Z
 ---
 
 > ## Documentation Index
@@ -129,6 +129,72 @@ pscale role get <database> <branch> <role-id> --dedicated-read-replica <dedicate
 ## Monitor a dedicated read replica
 
 Prometheus metrics for a dedicated read replica use `planetscale_database_branch_id` to identify the replica and `planetscale_upstream_database_branch_id` to identify its parent database branch. See the [Prometheus metrics reference](https://planetscale.com/docs/postgres/monitoring/prometheus-metrics-postgres.md).
+
+## Detach a dedicated read replica
+
+Detaching a dedicated read replica turns it into an independent, writable database branch. The new branch keeps the replica's name, data, cluster size, replica count, and storage settings. It stops replicating from its parent branch.
+
+Use detaching to split a workload onto its own branch, or to keep a writable copy of your data in another location.
+
+> [!WARNING]
+>
+> Detaching is irreversible. The new branch can't become a dedicated read replica again.
+
+### Example: Move your database to another region
+
+If you need to move your production branch to another region for operational reasons, use a dedicated read replica:
+
+1. [Create a dedicated read replica](#create-a-dedicated-read-replica) in the new region. It stays in sync with your production branch.
+2. Prepare [logical replication](https://planetscale.com/docs/postgres/integrations/logical-cdc.md) on your production branch. Do this before you detach, so that no writes are missed.
+3. When the replica has caught up, [detach the replica](#detach-a-replica). It becomes a writable branch in the new region.
+4. Start logical replication from your production branch to the new branch. Writes made after you detach now reach the new branch.
+5. Stop writes on your production branch. When the new branch has caught up, move your application's writes to it.
+
+The new region must use the same cloud provider as your current production branch.
+
+### Before you detach
+
+* **Check replication lag.** Replication is asynchronous, and detaching doesn't wait for the replica to catch up. Writes on the parent branch that the replica hasn't replayed yet aren't on the new branch. To keep every write, pause writes on the parent branch, then confirm that the replica has caught up.
+* **Finish pending changes.** You can't detach a replica while it isn't ready, while one of its changes is still in progress, or while a PgBouncer attached to it is resizing.
+
+### Detach a replica
+
+**Step 1**
+
+Open the production branch's **Clusters** page and select **Dedicated read replicas**.
+
+**Step 2**
+
+Open the actions menu for the replica and select **Detach replica**.
+
+**Step 3**
+
+Review the confirmation, then select **Detach replica**.
+
+To detach a replica from the CLI:
+
+```bash theme={null}
+pscale dedicated-read-replica detach <database> <branch> <dedicated-read-replica-name>
+```
+
+Type `<database>/<branch>/<dedicated-read-replica-name>` to confirm, or pass `--force` to skip the prompt.
+
+The new branch appears in your database's branch list and shows as not ready while PlanetScale finishes setting it up. This usually takes a few minutes. Connections to the new branch can drop once during this time.
+
+### After you detach
+
+* **Roles and passwords:** The new branch gets a copy of the parent branch's roles. Existing passwords keep working. Get the new connection details from the new branch's **Connect** page.
+* **Dedicated PgBouncers:** A PgBouncer attached to the replica moves to the new branch and connects to its primary.
+* **Separate data:** Writes on the parent branch don't reach the new branch, and writes on the new branch don't reach the parent branch.
+
+### Backups after detaching
+
+PlanetScale starts a backup of the new branch as soon as it's ready. The new branch doesn't share the parent branch's backups, so it has no backups until that first backup finishes. Until then, you can't:
+
+* Restore the new branch from a backup or to a point in time.
+* Create a dedicated read replica for the new branch.
+
+The time the first backup takes depends on the size of your data. After it finishes, the new branch follows its normal backup schedule.
 
 ## Manage dedicated read replicas with the API
 
