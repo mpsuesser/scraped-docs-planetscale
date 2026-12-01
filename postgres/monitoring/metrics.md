@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/monitoring/metrics
 title: "Metrics"
 description: ""
-access_date: 2026-11-18T18:23:42.560Z
-current_date: 2026-11-18T18:23:42.560Z
+access_date: 2026-12-01T22:42:12.192Z
+current_date: 2026-12-01T22:42:12.192Z
 ---
 
 > ## Documentation Index
@@ -40,7 +40,7 @@ The primary cluster utilization panel shows your primary database server's resou
 | Metric | Unit | Purpose | Key Insights |
 | :- | :- | :- | :- |
 | **CPU** | Percent | Real-time CPU utilization | Monitor for consistent performance and identify when optimization may be needed |
-| **Memory** | Percent | Current memory consumption | Track memory usage patterns and plan for scaling when approaching limits. Calculated as `(memory in use − inactive file cache) ÷ allocated memory × 100%`, so it can read near 100% on a healthy cluster and is not OOM headroom; see [Out of memory](https://planetscale.com/docs/postgres/troubleshooting/out-of-memory.md) |
+| **Memory** | Percent | Current memory consumption | Track memory usage patterns and plan for scaling when approaching limits. Calculated as `(memory in use − reclaimable cache, such as page cache) ÷ allocated memory × 100%`. The Memory panel includes cache, so the two will not match exactly; see [Out of memory](https://planetscale.com/docs/postgres/troubleshooting/out-of-memory.md) |
 
 ### Replica monitoring
 
