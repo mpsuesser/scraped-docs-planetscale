@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/imports/import-tool-user-requirements
 title: "Import Tool User Requirements"
 description: ""
-access_date: 2026-10-02T19:13:10.531Z
-current_date: 2026-10-02T19:13:10.531Z
+access_date: 2026-12-02T16:00:59.657Z
+current_date: 2026-12-02T16:00:59.657Z
 ---
 
 PlanetScale uses one user for everything it does on your source database: reading your schema, copying rows, replicating changes, and, after you switch primary traffic, replicating writes back to your source database. When you [create the external keyspace](database-imports.md#step-3-create-an-external-keyspace), PlanetScale checks that this user has the grants below and won’t create the keyspace if any are missing.
@@ -31,7 +31,7 @@ PlanetScale creates a database named `ps_import_<ID>` on your source database to
 - Grant the privileges in the table above directly to the user, at the global or database level. The check does not recognize table-level grants or grants through a role.
 - `ALL PRIVILEGES` on a scope covers every grant for that scope.
 
-The descriptions in the table above were taken from the MySQL docs. For a full list of all possible grants and their impact, please refer to the [GRANT Statement page](https://dev.mysql.com/doc/refman/8.0/en/grant.html) of the MySQL docs, and locate the section titled **Privileges Supported by MySQL**.
+The descriptions in the table above were taken from the MySQL docs. For a full list of all possible grants and their impact, please refer to the [GRANT Statement page](https://dev.mysql.com/doc/refman/8.4/en/grant.html) of the MySQL docs, and locate the section titled **Privileges Supported by MySQL**.
 
 ## Script to create user
 

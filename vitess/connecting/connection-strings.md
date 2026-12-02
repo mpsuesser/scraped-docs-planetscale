@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/connecting/connection-strings
 title: "Connection Strings"
 description: ""
-access_date: 2026-09-06T18:18:54.347Z
-current_date: 2026-09-06T18:18:54.347Z
+access_date: 2026-12-02T16:00:59.657Z
+current_date: 2026-12-02T16:00:59.657Z
 ---
 
 ## Postgres
@@ -46,7 +46,7 @@ Any open database connections authenticated with a deleted password will be disc
 
 ## Native MySQL authentication support
 
-Use the tools you’re familiar with to connect to PlanetScale databases. PlanetScale supports both [MySQL native authentication](https://dev.mysql.com/doc/refman/8.0/en/native-pluggable-authentication.html), which is widely used to provide a secure connection to MySQL servers, and [MySQL Caching SHA-2 authentication](https://dev.mysql.com/doc/refman/8.0/en/caching-sha2-pluggable-authentication.html), which is the most secure authentication mechanism to connect to MySQL. Based on your application needs and platform support, you can switch between the authentication modes, with the same password.
+Use the tools you’re familiar with to connect to PlanetScale databases. PlanetScale supports both [MySQL native authentication](https://dev.mysql.com/doc/refman/8.4/en/native-pluggable-authentication.html), which is widely used to provide a secure connection to MySQL servers, and [MySQL Caching SHA-2 authentication](https://dev.mysql.com/doc/refman/8.4/en/caching-sha2-pluggable-authentication.html), which is the most secure authentication mechanism to connect to MySQL. Based on your application needs and platform support, you can switch between the authentication modes, with the same password.
 
 For a list of tested MySQL GUI clients, review our article on [how to connect MySQL GUI applications](../tutorials/connect-mysql-gui.md).
 

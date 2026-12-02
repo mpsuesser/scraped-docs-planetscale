@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/planetscale-environment-setup
 title: "Planetscale Environment Setup"
 description: ""
-access_date: 2026-10-30T18:26:51.105Z
-current_date: 2026-10-30T18:26:51.105Z
+access_date: 2026-12-02T16:00:59.657Z
+current_date: 2026-12-02T16:00:59.657Z
 ---
 
 > ## Documentation Index
@@ -137,7 +137,7 @@ Download the latest [Windows release](https://github.com/planetscale/cli/release
 
 **MySQL client setup:**
 
-The MySQL command-line client is available in the [Windows MySQL Installer](https://dev.mysql.com/doc/refman/8.0/en/windows-installation.html). To launch `pscale shell` you will need to have the `mysql.exe` executable's directory in your shell's PATH.
+The MySQL command-line client is available in the [Windows MySQL Installer](https://dev.mysql.com/doc/refman/8.4/en/windows-installation.html). To launch `pscale shell` you will need to have the `mysql.exe` executable's directory in your shell's PATH.
 
 In PowerShell, add that directory to your current shell's PATH:
 
@@ -173,7 +173,7 @@ bin install https://github.com/planetscale/cli
 
 In either case, the MySQL or PostgreSQL client will need to be installed separately as well.
 
-**MySQL client:** Refer to the [official MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/installing.html) and select the operating system you are working with.
+**MySQL client:** Refer to the [official MySQL documentation](https://dev.mysql.com/doc/refman/8.4/en/installing.html) and select the operating system you are working with.
 
 **PostgreSQL client:** Refer to the [official PostgreSQL documentation](https://www.postgresql.org/download/) and select the operating system you are working with.
 

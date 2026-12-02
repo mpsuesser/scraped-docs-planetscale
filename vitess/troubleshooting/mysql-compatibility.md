@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/troubleshooting/mysql-compatibility
 title: "Mysql Compatibility"
 description: ""
-access_date: 2026-11-24T22:00:06.512Z
-current_date: 2026-11-24T22:00:06.512Z
+access_date: 2026-12-02T16:00:59.657Z
+current_date: 2026-12-02T16:00:59.657Z
 ---
 
 > ## Documentation Index
@@ -44,13 +44,13 @@ If you're importing a database, there are some additional requirements that you 
 | `CREATE DATABASE` | | You cannot `CREATE` a logical database within a PlanetScale Vitess database. |
 | `CREATE USER` | | Vitess does not support MySQL's native user and privilege management. Create database credentials through the PlanetScale dashboard, API, CLI, or [password roles](https://planetscale.com/docs/vitess/security/password-roles.md). |
 | `DROP DATABASE` | | You cannot `DROP` a logical database within a PlanetScale Vitess database. |
-| `JSON_TABLE` | | The [`JSON_TABLE` function](https://dev.mysql.com/doc/refman/8.0/en/json-table-functions.html#function_json-table) is not yet supported. All other [JSON SQL functions](https://dev.mysql.com/doc/refman/8.0/en/json-function-reference.html) should work. |
-| `PROCEDURE` | | We do not support any form of [stored routines](https://dev.mysql.com/doc/refman/8.0/en/stored-routines.html). |
-| `FUNCTION` | | We do not support any form of [stored routines](https://dev.mysql.com/doc/refman/8.0/en/stored-routines.html). |
-| `TRIGGER` | | We do not support any form of [stored routines](https://dev.mysql.com/doc/refman/8.0/en/stored-routines.html). |
-| `EVENT` | | We do not support any form of [stored routines](https://dev.mysql.com/doc/refman/8.0/en/stored-routines.html). |
+| `JSON_TABLE` | | The [`JSON_TABLE` function](https://dev.mysql.com/doc/refman/8.4/en/json-table-functions.html#function_json-table) is not yet supported. All other [JSON SQL functions](https://dev.mysql.com/doc/refman/8.4/en/json-function-reference.html) should work. |
+| `PROCEDURE` | | We do not support any form of [stored routines](https://dev.mysql.com/doc/refman/8.4/en/stored-routines.html). |
+| `FUNCTION` | | We do not support any form of [stored routines](https://dev.mysql.com/doc/refman/8.4/en/stored-routines.html). |
+| `TRIGGER` | | We do not support any form of [stored routines](https://dev.mysql.com/doc/refman/8.4/en/stored-routines.html). |
+| `EVENT` | | We do not support any form of [stored routines](https://dev.mysql.com/doc/refman/8.4/en/stored-routines.html). |
 | `LOAD DATA INFILE` | | Loading data via [`LOAD DATA INFILE` is not supported](https://github.com/vitessio/vitess/issues/2976). |
-| `LOCK TABLES` | | [`LOCK TABLES`](https://dev.mysql.com/doc/refman/8.0/en/lock-tables.html) is not supported. |
+| `LOCK TABLES` | | [`LOCK TABLES`](https://dev.mysql.com/doc/refman/8.4/en/lock-tables.html) is not supported. |
 | `KILL` | | We do not support killing queries or shards from the command line. |
 | `:=` | | The `:=` assignment operator is not yet supported. |
 | `SET GLOBAL time_zone` | | The global time zone is set to UTC and can not be modified. |
@@ -64,7 +64,7 @@ If you're importing a database, there are some additional requirements that you 
 | Action | Support | Description |
 | - | - | - |
 | **Empty schemas** | | Databases with empty schemas are invalid. You cannot deploy a schema change to production if no tables exist. |
-| **Non-InnoDB Storage engine** | | We only support [InnoDB](https://dev.mysql.com/doc/refman/8.0/en/innodb-storage-engine.html) storage engine. |
+| **Non-InnoDB Storage engine** | | We only support [InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-storage-engine.html) storage engine. |
 | **No applicable unique key** | | We require all tables have a [unique, non-null key](https://planetscale.com/docs/vitess/schema-changes/onlineddl-change-unique-keys.md) and that respective covered columns are shared between old and new schema. |
 | **Direct DDL** | | We do [not allow Direct DDL](https://planetscale.com/docs/vitess/schema-changes/how-online-schema-change-tools-work.md) on production branches when [safe migrations](https://planetscale.com/docs/vitess/schema-changes/safe-migrations.md) is enabled. This includes `TRUNCATE` statements. |
 | **Binary log access** | | PlanetScale does not currently support binlog replication to external databases. |

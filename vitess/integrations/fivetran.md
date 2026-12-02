@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/integrations/fivetran
 title: "Fivetran"
 description: ""
-access_date: 2026-10-26T19:24:46.643Z
-current_date: 2026-10-26T19:24:46.643Z
+access_date: 2026-12-02T16:00:59.657Z
+current_date: 2026-12-02T16:00:59.657Z
 ---
 
 > ## Documentation Index
@@ -184,7 +184,7 @@ When the connector encounters [an unparsable value](https://fivetran.com/docs/co
 | DATETIME | 1970-01-01T00:00:00 | null |
 | TIMESTAMP | 1970-01-01T00:00:00Z | null |
 
-Although we may be able to read some values outside the supported DATE, DATETIME, and TIMESTAMP ranges as defined by [MySQL's documentation](https://dev.mysql.com/doc/refman/8.0/en/datetime.html), there is no guarantee. Additionally, the special zero value 0000-00-00 00:00:00 is subject to this rule.
+Although we may be able to read some values outside the supported DATE, DATETIME, and TIMESTAMP ranges as defined by [MySQL's documentation](https://dev.mysql.com/doc/refman/8.4/en/datetime.html), there is no guarantee. Additionally, the special zero value 0000-00-00 00:00:00 is subject to this rule.
 
 ### Excluding source data
 

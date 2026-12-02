@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/schema-changes/handling-table-and-column-renames
 title: "Handling Table And Column Renames"
 description: ""
-access_date: 2026-10-26T19:24:46.643Z
-current_date: 2026-10-26T19:24:46.643Z
+access_date: 2026-12-02T16:00:59.657Z
+current_date: 2026-12-02T16:00:59.657Z
 ---
 
 > ## Documentation Index
@@ -16,7 +16,7 @@ This page covers Vitess.
 
 ## Overview
 
-In SQL, it is possible to `RENAME` either a column or a table using an [`ALTER` statement](https://dev.mysql.com/doc/refman/8.0/en/alter-table.html). This keeps the data and type of the column or entire table the same and changes only the name.
+In SQL, it is possible to `RENAME` either a column or a table using an [`ALTER` statement](https://dev.mysql.com/doc/refman/8.4/en/alter-table.html). This keeps the data and type of the column or entire table the same and changes only the name.
 
 PlanetScale does not support this method of table and column renames.
 
