@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/integrations/debezium
 title: "Debezium"
 description: ""
-access_date: 2026-11-09T16:07:41.444Z
-current_date: 2026-11-09T16:07:41.444Z
+access_date: 2026-12-02T09:33:42.287Z
+current_date: 2026-12-02T09:33:42.287Z
 ---
 
 The [Debezium connector for PlanetScale](https://github.com/planetscale/debezium-connector-planetscale) is based on the [Debezium Vitess connector](https://debezium.io/documentation/reference/stable/connectors/vitess.html) and packages the PlanetScale-specific connector classes, patches, and runtime dependencies for Kafka Connect and Debezium Server. It streams change events from a PlanetScale Vitess database through [VStream](https://vitess.io/docs/concepts/vstream/), including the initial copy of existing rows.
@@ -18,14 +18,16 @@ We publish one connector release line per upstream Debezium minor version, so yo
 
 | Debezium line | Connector release | Debezium Server | Kafka Connect / Confluent |
 | --- | --- | --- | --- |
-| 3.2 | [v3.2.7.Final-r2](https://github.com/planetscale/debezium-connector-planetscale/releases/tag/v3.2.7.Final-r2) | ✅ | ✅ |
-| 3.3 | [v3.3.2.Final-r1](https://github.com/planetscale/debezium-connector-planetscale/releases/tag/v3.3.2.Final-r1) | ✅ | ✅ |
-| 3.4 | [v3.4.3.Final-r1](https://github.com/planetscale/debezium-connector-planetscale/releases/tag/v3.4.3.Final-r1) | ✅ | ✅ |
-| 3.5 | [v3.5.2.Final-r1](https://github.com/planetscale/debezium-connector-planetscale/releases/tag/v3.5.2.Final-r1) | ✅ | ✅ |
-| 3.6 | [v3.6.3.Final-r1](https://github.com/planetscale/debezium-connector-planetscale/releases/tag/v3.6.3.Final-r1) | ✅ | ✅ |
-| 3.7 | [v3.7.1.Final-r1](https://github.com/planetscale/debezium-connector-planetscale/releases/tag/v3.7.1.Final-r1) | ✅ | ✅ |
+| 3.2 | [v3.2.7.Final-r3](https://github.com/planetscale/debezium-connector-planetscale/releases/tag/v3.2.7.Final-r3) | ✅ | ✅ |
+| 3.3 | [v3.3.2.Final-r2](https://github.com/planetscale/debezium-connector-planetscale/releases/tag/v3.3.2.Final-r2) | ✅ | ✅ |
+| 3.4 | [v3.4.3.Final-r2](https://github.com/planetscale/debezium-connector-planetscale/releases/tag/v3.4.3.Final-r2) | ✅ | ✅ |
+| 3.5 | [v3.5.2.Final-r2](https://github.com/planetscale/debezium-connector-planetscale/releases/tag/v3.5.2.Final-r2) | ✅ | ✅ |
+| 3.6 | [v3.6.3.Final-r2](https://github.com/planetscale/debezium-connector-planetscale/releases/tag/v3.6.3.Final-r2) | ✅ | ✅ |
+| 3.7 | [v3.7.1.Final-r2](https://github.com/planetscale/debezium-connector-planetscale/releases/tag/v3.7.1.Final-r2) | ✅ | ✅ |
 
 If you have no existing Debezium deployment, start with the **3.7 line**, the newest one available.
+
+The releases above (December 2026) are rebuilds for the OpenJDK vulnerability CVE-2026-114938 ([RHSA-2026:100567](https://access.redhat.com/errata/RHSA-2026:100567)). Each one publishes a Debezium Server image with the connector preinstalled and OpenJDK 21.0.13.1.2 or later, at `ghcr.io/planetscale/debezium-connector-planetscale:<version>` (for example `3.7.1.Final-r2`) and `:<line>` (for example `3.7`). The official `quay.io/debezium/server` images for the 3.2 to 3.6 lines still ship an affected JDK, so on those lines use our image or update the JDK in your own image.
 
 ## Download the connector
 
@@ -99,9 +101,9 @@ debezium.source.schema.history.internal.file.filename=data/schema_history.dat
 ```
 
 ```shellscript
-# pick the Debezium Server image that matches the connector line, e.g. 3.7.1.Final for v3.7.1.Final-r1
+# pick the Debezium Server image that matches the connector line, e.g. 3.7.1.Final for v3.7.1.Final-r2
 docker run --rm \
-  -v "$PWD/planetscale-debezium-adapter-3.7.1.Final-r1.jar:/debezium/lib/planetscale-debezium-adapter-3.7.1.Final-r1.jar:ro" \
+  -v "$PWD/planetscale-debezium-adapter-3.7.1.Final-r2.jar:/debezium/lib/planetscale-debezium-adapter-3.7.1.Final-r2.jar:ro" \
   -v "$PWD/application.properties:/debezium/config/application.properties:ro" \
   -v "$PWD/data:/debezium/data" \
   quay.io/debezium/server:3.7.1.Final
@@ -111,13 +113,13 @@ Mount `data/` to persist offsets and schema history across restarts. Existing ro
 
 ### Debezium Server on a VM or your laptop
 
-Download the Debezium Server distribution for the same line from Maven Central, unpack it, copy the connector jar into `lib/` and your configuration into `config/application.properties`, then start it with `run.sh`. Requires Java 21.
+Download the Debezium Server distribution for the same line from Maven Central, unpack it, copy the connector jar into `lib/` and your configuration into `config/application.properties`, then start it with `run.sh`. Requires Java 21, with a build that includes the fix for CVE-2026-114938.
 
 ```shellscript
 V=3.7.1.Final
 curl -fLO https://repo1.maven.org/maven2/io/debezium/debezium-server-dist/$V/debezium-server-dist-$V.tar.gz
 tar -xzf debezium-server-dist-$V.tar.gz
-cp planetscale-debezium-adapter-$V-r1.jar debezium-server/lib/
+cp planetscale-debezium-adapter-$V-r2.jar debezium-server/lib/
 cp application.properties debezium-server/config/
 cd debezium-server && ./run.sh
 ```
@@ -129,7 +131,7 @@ The repository’s [`server/`](https://github.com/planetscale/debezium-connector
 Unzip the plugin archive into a directory on the worker’s `plugin.path`, restart the worker, and register the connector:
 
 ```shellscript
-unzip planetscale-debezium-connector-planetscale-3.7.1.Final-r1.zip -d /opt/connect/plugins/
+unzip planetscale-debezium-connector-planetscale-3.7.1.Final-r2.zip -d /opt/connect/plugins/
 ```
 
 ```json
