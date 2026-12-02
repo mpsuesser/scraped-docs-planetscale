@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/security/multiple-admins-required-for-deletion
 title: "Multiple Admins Required For Deletion"
 description: ""
-access_date: 2026-10-29T14:57:53.846Z
-current_date: 2026-10-29T14:57:53.846Z
+access_date: 2026-12-02T23:19:46.345Z
+current_date: 2026-12-02T23:19:46.345Z
 ---
 
 > ## Documentation Index
@@ -18,7 +18,19 @@ Available for Vitess, Neki, and Postgres.
 
 When `multiple_admins_required_for_deletion` is enabled, two different [Organization Administrators](https://planetscale.com/docs/security/access-control.md#organization-administrator) or [Database Administrators](https://planetscale.com/docs/security/access-control.md#database-administrator) must request deletion before the database can be deleted. The first request records intent. The second request, from a different administrator, completes the delete.
 
-To enable this setting, [contact PlanetScale Support](https://planetscale.com/contact?initial=support) and include the branch you want it enabled for.
+Database administrators can turn it on for one database from the database's **Settings** page with **Require two admins to delete this database**, with the [Update database settings](https://planetscale.com/docs/api/reference/update_database_settings.md) API, or with the CLI:
+
+```bash theme={null}
+pscale database update <DATABASE_NAME> --multiple-admins-required-for-deletion
+```
+
+Organization administrators can turn it on for every database in the organization, including databases created later, from the organization's **Settings** page with **Require two admins to delete databases**, with the [Update an organization](https://planetscale.com/docs/api/reference/update_organization.md) API (`multiple_admins_required_for_database_deletion`), or with the CLI:
+
+```bash theme={null}
+pscale org update --org <ORGANIZATION_NAME> --multiple-admins-required-for-database-deletion
+```
+
+While the organization setting is on, each database's own setting is on and can't be changed.
 
 Your organization must have at least two administrators so a second administrator can approve the delete.
 
@@ -51,9 +63,11 @@ The same two-administrator flow appears when deleting a Vitess keyspace.
 
 ## Check whether it is enabled
 
-The [Get a database](https://planetscale.com/docs/api/reference/get_database.md) API response includes `multiple_admins_required_for_deletion`.
+The [Get a database](https://planetscale.com/docs/api/reference/get_database.md) API response includes `multiple_admins_required_for_deletion`, which is true when either the database or its organization requires two administrators.
 
-Terraform database data sources expose the same attribute.
+The [Get an organization](https://planetscale.com/docs/api/reference/get_organization.md) API response includes `multiple_admins_required_for_database_deletion`.
+
+Terraform database data sources expose the database attribute.
 
 ## Need help?
 
