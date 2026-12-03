@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/cluster-configuration/parameters
 title: "Parameters"
 description: ""
-access_date: 2026-10-26T19:24:46.643Z
-current_date: 2026-10-26T19:24:46.643Z
+access_date: 2026-12-03T21:25:30.022Z
+current_date: 2026-12-03T21:25:30.022Z
 ---
 
 > ## Documentation Index
@@ -182,7 +182,7 @@ These SQL-level settings take effect immediately for new sessions and do not req
 
 Some frequently useful parameters that can be set via SQL include:
 
-* **`idle_in_transaction_session_timeout`** — Terminates sessions that sit idle inside an open transaction for too long. This is an important safety net for preventing long-lived transactions from holding locks and blocking writes. See also the PgBouncer [`idle_transaction_timeout`](../connecting/pgbouncer.md#advanced-pgbouncer-settings) setting for a complementary connection-pooler-level control.
+* **`idle_in_transaction_session_timeout`** — Terminates sessions that sit idle inside an open transaction for too long. This is an important safety net for preventing long-lived transactions from holding locks and blocking writes. See also the PgBouncer [`idle_transaction_timeout`](../connecting/pgbouncer.md#advanced-settings) setting for a complementary connection-pooler-level control.
 * **`statement_timeout`** and **`transaction_timeout`** — Bound how long individual queries and transactions can run. See the [connection resilience guide](https://planetscale.com/docs/postgres/connection-resilience.md#postgres-timeouts) for recommended configuration.
 * **`lock_timeout`** — Prevents statements from waiting indefinitely to acquire locks. Particularly useful for DDL operations to avoid blocking other queries.
 * **`application_name`** — Identifies your application in monitoring tools and `pg_stat_activity`.

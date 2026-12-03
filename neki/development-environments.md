@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/development-environments
 title: "Development Environments"
 description: ""
-access_date: 2026-10-22T18:21:49.469Z
-current_date: 2026-10-22T18:21:49.469Z
+access_date: 2026-12-03T21:25:30.022Z
+current_date: 2026-12-03T21:25:30.022Z
 ---
 
 > ## Documentation Index
@@ -79,7 +79,7 @@ in one restore.
 
 Do not use a development branch as a production failover target. To serve
 production traffic from a tested environment, [promote the
-branch](https://planetscale.com/docs/neki/branching.md#promote-a-development-branch) first. Promotion is not a
+branch](https://planetscale.com/docs/neki/promote-branch.md) first. Promotion is not a
 substitute for a production availability and recovery plan.
 
 ## Control cost
