@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/connecting/roles
 title: "Roles"
 description: ""
-access_date: 2026-11-11T21:19:24.875Z
-current_date: 2026-11-11T21:19:24.875Z
+access_date: 2026-12-03T19:42:30.835Z
+current_date: 2026-12-03T19:42:30.835Z
 ---
 
 > ## Documentation Index
@@ -96,7 +96,7 @@ Below is a list of available permissions you can set on user-defined roles.
 
 **Superuser-equivalent permission**
 
-* **postgres** — The default near-superuser role with extensive permissions. This role can create, modify, and drop databases, users, roles, tables, schemas, and all other objects. Use this permission carefully, as it grants broad administrative capabilities.
+* **postgres** — The default near-superuser role with extensive permissions. This role can create, modify, and drop databases, users, roles, tables, schemas, and all other objects it owns or has ownership privileges on. Because managed Postgres does not grant true superuser privileges, altering or dropping tables owned by a separate custom role still requires connecting as that owning role or [reassigning ownership](#reassigning-objects-owned-by-a-role) with `pscale role reassign`. Use this permission carefully, as it grants broad administrative capabilities.
 
 ## Creating new user-defined roles
 
