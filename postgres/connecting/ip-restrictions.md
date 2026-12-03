@@ -2,28 +2,40 @@
 url: https://planetscale.com/docs/postgres/connecting/ip-restrictions
 title: "Ip Restrictions"
 description: ""
-access_date: 2026-08-03T19:45:59.089Z
-current_date: 2026-08-03T19:45:59.089Z
+access_date: 2026-12-03T00:54:45.942Z
+current_date: 2026-12-03T00:54:45.942Z
 ---
 
-You can manage IP address restrictions for database connections in the “ **IP restrictions** ” tab under Settings for your database. IP restrictions control which networks can connect to your database, providing an additional layer of security beyond authentication.
+IP restrictions control which networks can connect to your database, providing an additional layer of security beyond authentication. Manage IP restriction rules in the **IP restrictions** tab under **Settings** for your database, through the [`pscale database ip-restriction`](../../cli/database.md#manage-postgres-ip-restrictions) CLI commands, or through the [IP restrictions API](../../api/reference/list_database_postgres_cidrs.md).
 
-IP restrictions restrict database connections to the specified IP ranges. Rules apply to all roles and schemas unless specified otherwise.
+Rules are configured at the database level and apply to **all branches** of the database. Every rule is copied to all existing branches as well as any branches created later. You cannot scope a rule to a single branch.
+
+## How IP restriction rules work
+
+IP restriction rules act as an **allowlist**:
+
+- **No rules configured**: Connections are allowed from any IP address.
+- **One or more rules configured**: A connection is allowed only if it matches **at least one** rule on all three criteria:
+	- **IP ranges**: The client’s IP address falls within one of the rule’s CIDR ranges.
+		- **Role**: The rule’s **Role** field is empty (matches all roles) or matches the connection’s login username. PlanetScale’s routing layer strips the `.<branch_id>` suffix from the username before matching.
+		- **Database**: The rule’s **Database** field is empty (matches all databases) or matches the PostgreSQL logical database name sent in the connection startup packet. If a client does not send a database name in the startup packet, PostgreSQL defaults it to the username.
+
+Because each rule only grants access, rules combine additively:
+
+- **All roles and all databases**: Leave both **Role** and **Database** empty to allow the specified IP ranges for any role connecting to any logical database.
+- **Specific role**: Set **Role** and leave **Database** empty to allow the specified IP ranges for that role across all logical databases.
+- **Specific database**: Set **Database** and leave **Role** empty to allow the specified IP ranges for any role connecting to that logical database.
+- **Specific role and database**: Set both **Role** and **Database** to allow the specified IP ranges only when that role connects to that logical database.
+
+Adding a rule scoped to a single role does **not** leave other roles unrestricted. Because rules are an allowlist, if your only rule is for role A, every other role is rejected from every IP address.
+
+Similarly, a role-scoped rule cannot restrict a role more than an all-roles rule does, because each rule can only allow connections that match it.
+
+The **Database** field matches the PostgreSQL logical database name from the connection startup packet (for example, `postgres`), not a PostgreSQL schema within a database. In the PlanetScale API and the `pscale` CLI, this field and flag are named `schema` (`--schema`).
 
 ## Creating an IP restriction rule
 
 You must be a database or organization administrator to create or modify an IP restriction rule.
-
-## How IP restriction rules work
-
-IP restrictions restrict database connections to the specified IP ranges. The behavior depends on how you configure each rule:
-
-- **Apply to all roles and schemas**: Leave both the **Role** and **Schema** fields empty
-- **Apply to specific role**: Specify a role name in the **Role** field to restrict connections for that role across all schemas
-- **Apply to specific schema**: Specify a schema name in the **Schema** field to restrict connections to that schema from all roles
-- **Apply to specific role and schema**: Specify both to create a rule that applies only when that role connects to that schema
-
-Multiple rules can be created to build complex access policies for your database cluster.
 
 ## IP range format
 
@@ -37,9 +49,12 @@ The **IP ranges** field accepts:
 
 ## Deleting an IP restriction rule
 
-Deleting an IP restrictions rule is irreversible. After deletion, connections from those IP ranges will no longer be restricted, potentially allowing broader access to your database.
+Deleting an IP restriction rule is irreversible and applies across all branches of the database:
 
-Rule creation and modification only applies to connections established after the change. It does not impact or disconnect existing connections, even if they break the newly-established rules.
+- **Deleting a rule when other rules remain** removes the access that rule granted. New connections relying on that rule will be blocked unless another rule allows them.
+- **Deleting the last remaining rule** removes all IP restrictions for the database and allows connections from all IP addresses on all branches.
+
+Creating, editing, or deleting a rule only applies to connections established after the change. It does not impact or disconnect existing connections, even if they no longer match the configured rules.
 
 ## Using IP restrictions with private connections
 

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/database
 title: "Database"
 description: ""
-access_date: 2026-10-12T23:42:51.316Z
-current_date: 2026-10-12T23:42:51.316Z
+access_date: 2026-12-03T00:54:45.942Z
+current_date: 2026-12-03T00:54:45.942Z
 ---
 
 ## Getting Started
@@ -32,8 +32,8 @@ pscale database <SUB-COMMAND> <FLAG>
 | `dump <DATABASE_NAME> <BRANCH_NAME>` | `--local-addr <ADDRESS>`, `--output <DIRECTORY_NAME>`, `--tables <TABLES_LIST>`, `--columns <TABLE:COLUMN_LIST>`, `--threads <NUMBER_OF_THREADS> (defaults to 16)` | Backup and dump the specified database | Vitess |
 | `ip-restriction list <DATABASE_NAME>` |  | List IP restriction entries | Postgres |
 | `ip-restriction show <DATABASE_NAME> <ENTRY_ID>` |  | Show an IP restriction entry | Postgres |
-| `ip-restriction create <DATABASE_NAME>` | `--cidrs <CIDR>` \*, `--schema <SCHEMA>`, `--role <ROLE>`, `--description <TEXT>` | Create an IP restriction entry | Postgres |
-| `ip-restriction update <DATABASE_NAME> <ENTRY_ID>` | `--cidrs <CIDR>`, `--schema <SCHEMA>`, `--role <ROLE>`, `--description <TEXT>` | Update an IP restriction entry | Postgres |
+| `ip-restriction create <DATABASE_NAME>` | `--cidrs <CIDR>` \*, `--schema <DATABASE>`, `--role <ROLE>`, `--description <TEXT>` | Create an IP restriction entry | Postgres |
+| `ip-restriction update <DATABASE_NAME> <ENTRY_ID>` | `--cidrs <CIDR>`, `--schema <DATABASE>`, `--role <ROLE>`, `--description <TEXT>` | Update an IP restriction entry | Postgres |
 | `ip-restriction delete <DATABASE_NAME> <ENTRY_ID>` | `--force` | Delete an IP restriction entry | Postgres |
 | `list` |  | List all databases in the current org | Postgres, Vitess, Neki |
 | `read-only-regions list <DATABASE_NAME>` | `--page <NUMBER>`, `--per-page <NUMBER>` | List Vitess read-only regions for the database’s default branch | Vitess |
@@ -83,8 +83,8 @@ Some of the sub-commands have additional flags unique to the sub-command. This s
 | `--page <NUMBER>` | Page of results to fetch. | `regions list`, `read-only-regions list` |
 | `--per-page <NUMBER>` | Number of results per page. | `regions list`, `read-only-regions list` |
 | `--cidrs <CIDR>` | IPv4 CIDR ranges to allow. Repeatable or comma-separated. Required on create; replaces the existing list on update. | `ip-restriction create`, `ip-restriction update` |
-| `--schema <SCHEMA>` | Postgres schema to restrict. Omit (or empty on update) for all schemas. | `ip-restriction create`, `ip-restriction update` |
-| `--role <ROLE>` | Postgres role to restrict. Omit (or empty on update) for all roles. | `ip-restriction create`, `ip-restriction update` |
+| `--schema <DATABASE>` | PostgreSQL logical database name to allow (not a schema within a database). Omit (or pass empty on update) to match all databases. | `ip-restriction create`, `ip-restriction update` |
+| `--role <ROLE>` | PostgreSQL role username (without the `.<branch_id>` suffix) to allow. Omit (or pass empty on update) to match all roles. | `ip-restriction create`, `ip-restriction update` |
 | `--description <TEXT>` | Optional description for the IP restriction entry. | `ip-restriction create`, `ip-restriction update` |
 | `--new-name <NAME>` | Rename the database. | `update` |
 | `--default-branch <BRANCH>` | Set the default branch. | `update` |
@@ -264,6 +264,8 @@ pscale database update <DATABASE_NAME> --require-approval-for-deploy=true
 ### Manage Postgres IP restrictions
 
 Aliases: `pscale database cidr` and `pscale database cidrs`. Postgres only.
+
+Rules act as an allowlist across all branches of the database (including branches created later). See [IP restrictions](../postgres/connecting/ip-restrictions.md) for matching behavior.
 
 ```shellscript
 pscale database ip-restriction list <DATABASE_NAME>
