@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/how-we-use-ai
 title: "How We Use Ai"
 description: ""
-access_date: 2026-11-17T17:39:52.141Z
-current_date: 2026-11-17T17:39:52.141Z
+access_date: 2026-12-03T21:58:48.676Z
+current_date: 2026-12-03T21:58:48.676Z
 ---
 
 > ## Documentation Index
@@ -37,7 +37,7 @@ To generate its recommendations, Insights Agent uses:
 * Code from the connected repository.
 * Query and schema information for the database branch, such as query patterns, query statistics and sample executions, query tags, table schemas, and schema recommendations.
 
-Insights Agent can't connect to your database or run queries, so it never reads table rows. This data is processed by PlanetScale and our AI providers, Anthropic and OpenAI, through Cloudflare.
+Insights Agent never reads table rows. This data is processed by PlanetScale and our AI providers, Anthropic and OpenAI, through Cloudflare.
 
 The description of each pull request can include query patterns, table and column names, and performance numbers. If the repository is public, anyone who can see the pull request can see this information.
 
