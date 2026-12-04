@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/scaling/dedicated-read-replicas
 title: "Dedicated Read Replicas"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-04T17:26:14.382Z
+current_date: 2026-12-04T17:26:14.382Z
 ---
 
 > ## Documentation Index
@@ -36,12 +36,11 @@ Dedicated read replicas maintain continuously updated copies of a production bra
 A dedicated read replica differs from the [replicas in your primary cluster](https://planetscale.com/docs/postgres/scaling/replicas.md):
 
 * Primary-cluster replicas provide high availability and read capacity within the primary location.
-* Dedicated read replicas are distincy Postgres nodes from the primary cluster and provide independently sized read capacity in a location you select.
+* Dedicated read replicas are Postgres nodes distinct from the primary cluster and provide independently sized read capacity in a location you select.
 
 Each dedicated read replica has a unique name and contains one or more read-only instances. Configure its location, cluster size, replica count, storage, and supported Postgres parameters independently of the primary cluster. You can create multiple dedicated read replicas in the same location.
 
-Dedicated read replicas can be created in the same cloud region as the primary or different ones from the same cloud privider.
-You may not, for example, have your primary in an AWS region and a dedicated read replica in a GCP region.
+Dedicated read replicas can be created in the same cloud region as the primary or in different regions from the same cloud provider. For example, you cannot have your primary in an AWS region and a dedicated read replica in a GCP region.
 
 Database administrators and organization administrators can create and manage dedicated read replicas.
 
@@ -145,7 +144,7 @@ Prometheus metrics for a dedicated read replica use `planetscale_database_branch
 
 Detaching a dedicated read replica turns it into an independent, writable database branch. The new branch keeps the replica's name, data, cluster size, replica count, and storage settings. It stops replicating from its parent branch.
 
-Use detaching to split a workload onto its own branch, or to keep a writable copy of your data in another location.
+Detach a replica to split a workload onto its own branch or to keep a writable copy of your data in another location.
 
 > [!WARNING]
 >
@@ -156,7 +155,7 @@ Use detaching to split a workload onto its own branch, or to keep a writable cop
 If you need to move your production branch to another region for operational reasons, use a dedicated read replica:
 
 1. [Create a dedicated read replica](#create-a-dedicated-read-replica) in the new region. It stays in sync with your production branch.
-2. Prepare [logical replication](https://planetscale.com/docs/postgres/integrations/logical-cdc.md) on your production branch. Do this before you detach, so that no writes are missed.
+2. Prepare [logical replication](https://planetscale.com/docs/postgres/integrations/logical-cdc.md) on your production branch. Do this before you detach so that no writes are missed.
 3. When the replica has caught up, [detach the replica](#detach-a-replica). It becomes a writable branch in the new region.
 4. Start logical replication from your production branch to the new branch. Writes made after you detach now reach the new branch.
 5. Stop writes on your production branch. When the new branch has caught up, move your application's writes to it.
