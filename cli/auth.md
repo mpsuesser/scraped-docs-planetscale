@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/auth
 title: "Auth"
 description: ""
-access_date: 2026-11-16T23:16:03.247Z
-current_date: 2026-11-16T23:16:03.247Z
+access_date: 2026-12-05T00:56:46.149Z
+current_date: 2026-12-05T00:56:46.149Z
 ---
 
 ## Getting Started
@@ -115,6 +115,12 @@ Confirmation Code: XXXXXXX
 ```
 
 If they match, click “Confirm code”, and you’ll be signed in to the CLI.
+
+### DPoP-bound logins
+
+Starting with v0.360.0, `pscale auth login` automatically requests a [DPoP-bound token](../api/reference/oauth.md#dpop-bound-tokens). The CLI stores a private key alongside the token and uses it to sign every API request, so a stolen token won’t work on its own.
+
+Logins from older versions keep their Bearer tokens until you run `pscale auth logout` followed by `pscale auth login`. Service tokens aren’t affected.
 
 ### The logout sub-command
 
