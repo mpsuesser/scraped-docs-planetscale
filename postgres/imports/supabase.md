@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/imports/supabase
 title: "Supabase"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-07T21:15:07.851Z
+current_date: 2026-12-07T21:15:07.851Z
 ---
 
 > ## Documentation Index
@@ -468,6 +468,33 @@ DROP PUBLICATION IF EXISTS replicate_to_planetscale;
 ```
 
 If you no longer need direct external connections from Supabase, you can also disable the IPv4 add-on from the Supabase dashboard.
+
+## Migrating from Supabase Auth
+
+The steps above migrate your Postgres data, not Supabase Auth (`auth.users`). Many Supabase users use the database product alongside the auth product. If you rely on Supabase Auth, migrate authentication alongside your database cutover using one of the providers below—many provide command line interfaces or agent skills to complete the migration with minimal impact to your application and users.
+
+> [tab] Clerk
+>
+> [Clerk](https://clerk.com) provides a CLI workflow for migrating users directly from Supabase's `auth.users` table while preserving password hashes and storing each Supabase UUID as `external_id`. See [Clerk's Supabase migration guide](https://clerk.com/docs/guides/development/migrating/supabase) for full details.
+>
+> ```bash theme={null}
+> clerk migrate export supabase
+> clerk migrate import <export_run_id> --dry-run
+> clerk migrate import <export_run_id> --yes --instance prod
+> ```
+>
+> **Things to look out for:**
+>
+> * **Preserve user UUIDs** — Map Clerk's `external_id` to your existing `uuid` foreign keys (or a `public.users` table) so you don't have to rewrite foreign keys referencing `auth.users`.
+> * **Sync new sign-ups** — Replace `auth.users` triggers (such as `on_auth_user_created`) with Clerk webhooks.
+
+> [tab] WorkOS
+>
+> [WorkOS AuthKit](https://workos.com) supports importing Supabase users and bcrypt password hashes while preserving Supabase UUIDs via `external_id`. See [WorkOS's Supabase migration guide](https://workos.com/docs/migrate/supabase) for full details.
+
+> [tab] Better Auth
+>
+> [Better Auth](https://www.better-auth.com) stores auth tables directly in your PlanetScale Postgres database and can verify existing Supabase bcrypt hashes. See [Better Auth's Supabase migration guide](https://www.better-auth.com/docs/guides/supabase-migration-guide) for full details.
 
 ## Need help?
 
