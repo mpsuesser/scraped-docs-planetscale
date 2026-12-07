@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/monitoring/metrics
 title: "Metrics"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-07T16:16:25.472Z
+current_date: 2026-12-07T16:16:25.472Z
 ---
 
 > ## Documentation Index
@@ -182,7 +182,7 @@ Storage metrics vary depending on your cluster's storage type:
 ### Normal operating ranges
 
 * **CPU**: 0-30% for typical workloads
-* **Memory**: 20-80% depending on dataset size, or near 100% when most of it is file cache
+* **Memory**: 20-80% depending on dataset size, excluding reclaimable cache
 * **IOPS**: Varies by workload type (OLTP vs. analytics)
 * **Storage Usage**: Keep below 80% for optimal performance (applies to both absolute storage usage and disk usage percentage)
 

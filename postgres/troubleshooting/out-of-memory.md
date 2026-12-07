@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/troubleshooting/out-of-memory
 title: "Out Of Memory"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-07T16:16:25.472Z
+current_date: 2026-12-07T16:16:25.472Z
 ---
 
 > ## Documentation Index
@@ -62,7 +62,7 @@ The [Metrics](https://planetscale.com/docs/postgres/monitoring/metrics.md) page 
 
 When evaluating memory usage, look at RSS as well as cache memory. If your cluster shows high total memory usage but most of it is clean active or inactive cache, the cluster is usually healthy. Clean cache can be released if Postgres needs the memory for other operations, but dirty pages must be written to disk first, and shared memory and huge pages are not released on demand.
 
-The memory percentage on the [Metrics](https://planetscale.com/docs/postgres/monitoring/metrics.md) page includes active cache, so it can sit near 100% on a healthy cluster. It is not OOM headroom; OOM events are shown as annotations on the memory chart.
+The memory percentage on the [Metrics](https://planetscale.com/docs/postgres/monitoring/metrics.md) page excludes reclaimable cache. See the Memory panel for a breakdown that includes cache. It is not OOM headroom; OOM events are shown as annotations on the memory chart.
 
 ## Common causes of high memory usage
 
