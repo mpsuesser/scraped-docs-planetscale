@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/integrations/logical-cdc
 title: "Logical Cdc"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-07T21:57:27.059Z
+current_date: 2026-12-07T21:57:27.059Z
 ---
 
 > ## Documentation Index
@@ -327,6 +327,10 @@ FROM pg_replication_slots;
 **Issue**: Failover breaks CDC stream\
 **Cause**: Replication slot not properly synchronized\
 **Solution**: Verify failover configuration and slot synchronization status
+
+**Issue**: CDC consumer stalls, times out, or repeatedly replays the same WAL after a bulk write\
+**Cause**: Very large single transactions (such as multi-million-row backfills) are delivered as one unit at commit under non-streaming logical decoding, and consumers cannot advance `confirmed_flush_lsn` until the entire transaction is processed\
+**Solution**: Break large writes and backfills into smaller batched transactions; you can also bound transaction duration per role with `transaction_timeout`
 
 ## Best practices
 

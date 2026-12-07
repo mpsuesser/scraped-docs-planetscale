@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/backups
 title: "Backups"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-07T21:57:27.059Z
+current_date: 2026-12-07T21:57:27.059Z
 ---
 
 > ## Documentation Index
@@ -216,7 +216,7 @@ Roles created with `CREATE ROLE` inside Postgres are part of the restored data, 
 
 ## Backup retention
 
-The default, included backup schedule retains backups for 2 days. You can set a custom retention period for custom backup schedules and manual one-off backups.
+The default, included backup schedule retains backups for 2 days. Default automatic backups cannot be manually deleted from the dashboard, CLI, or API, including by organization administrators; however, deleting a branch or database removes access to its backups. For more details on database deletion configuration, see [deletion protection](https://planetscale.com/docs/security/deletion-protection.md) and [requiring multiple administrators for deletion](https://planetscale.com/docs/security/multiple-admins-required-for-deletion.md). You can set a custom retention period for custom backup schedules and manual one-off backups.
 
 Additionally, you can choose to protect any individual backup from deletion. Click on the backup you'd like to protect, and click the "**Prevent backup deletion**" toggle. A protected backup retains both the base backup and the Write-Ahead Log (WAL) files needed for [point-in-time recovery](https://planetscale.com/docs/postgres/backups/point-in-time-recovery.md). Keep in mind that custom backups and included backups that are retained beyond the default retention policy will incur additional charges.
 

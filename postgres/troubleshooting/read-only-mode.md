@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/troubleshooting/read-only-mode
 title: "Read Only Mode"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-07T21:57:27.059Z
+current_date: 2026-12-07T21:57:27.059Z
 ---
 
 > ## Documentation Index
@@ -50,7 +50,7 @@ Here are the reasons we'll put the cluster into read-only mode:
 
 ## Insufficient space
 
-To protect your cluster from crashing, if a cluster has very little space left (typically 5% or less), we will automatically move it into read-only mode. The specific scenarios are:
+To protect your cluster from crashing, if available disk space on the primary (or across all replicas) reaches the smaller of 5% of filesystem capacity or 6 GiB, PlanetScale automatically moves the cluster into read-only mode. The specific scenarios are:
 
 | Storage Type | Scenario | Remediation |
 | - | - | - |

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/scaling/dedicated-read-replicas
 title: "Dedicated Read Replicas"
 description: ""
-access_date: 2026-12-04T17:26:14.382Z
-current_date: 2026-12-04T17:26:14.382Z
+access_date: 2026-12-07T21:57:27.059Z
+current_date: 2026-12-07T21:57:27.059Z
 ---
 
 > ## Documentation Index
@@ -165,7 +165,7 @@ The new region must use the same cloud provider as your current production branc
 ### Before you detach
 
 * **Check replication lag.** Replication is asynchronous, and detaching doesn't wait for the replica to catch up. Writes on the parent branch that the replica hasn't replayed yet aren't on the new branch. To keep every write, pause writes on the parent branch, then confirm that the replica has caught up.
-* **Finish pending changes.** You can't detach a replica while it isn't ready, while one of its changes is still in progress, or while a PgBouncer attached to it is resizing.
+* **Finish pending changes.** You can't detach a replica while it isn't ready, while one of its changes is still in progress, while a major Postgres version upgrade is in progress, or while a PgBouncer attached to it is resizing.
 
 ### Detach a replica
 

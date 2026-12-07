@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/connecting/roles
 title: "Roles"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-07T21:57:27.059Z
+current_date: 2026-12-07T21:57:27.059Z
 ---
 
 > ## Documentation Index
@@ -273,7 +273,7 @@ If you need to transfer ownership of database objects from one role to another w
 pscale role reassign --org <org> <database> <branch> <donor> --successor <recipient>
 ```
 
-This command will prompt for confirmation before transferring ownership of all objects from the donor role to the recipient role.
+This command prompts for confirmation before transferring ownership of all objects owned by the donor role across all non-system databases on the branch to the recipient role. Pass the donor's managed role ID from `pscale role list` (the default `postgres` role cannot be reassigned as a donor). Reassignment acquires exclusive locks on owned objects—avoid running it under heavy traffic—and transfers object ownership only, not `GRANT`ed privileges.
 
 ### Resetting role credentials
 
@@ -344,7 +344,8 @@ For a typical web application that needs to read and write data, you may conside
 > ```
 >
 > To let a role create objects in `public`, grant it explicitly (run this as the
-> default `postgres` role, which has the necessary privileges):
+> default `postgres` role, using the Postgres role name without the
+> `.<branch-id>` connection suffix):
 >
 > ```sql theme={null}
 > GRANT CREATE ON SCHEMA public TO "<role_name>";

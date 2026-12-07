@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/role
 title: "Role"
 description: ""
-access_date: 2026-10-06T20:39:31.314Z
-current_date: 2026-10-06T20:39:31.314Z
+access_date: 2026-12-07T21:57:27.059Z
+current_date: 2026-12-07T21:57:27.059Z
 ---
 
 ## Getting Started
@@ -194,17 +194,18 @@ pscale role list my-database main
 
 Reassign objects owned by one role to any other role:
 
-Be careful with this command. Reassigning objects like databases, tables, or schemas will change who is able to write to them, alter them, or delete them.
+Be careful with this command. Reassigning objects like databases, tables, or schemas will change who is able to write to them, alter them, or delete them. Reassignment runs across all non-system databases on the branch, acquires exclusive locks on owned objects, and transfers ownership only (not `GRANT` ed privileges); the default `postgres` role cannot be used as `<role-id>`. Avoid running under heavy traffic.
 
 **Usage:**
 
 ```shellscript
-pscale role reassign <database> <branch> <role-id> --successor <role-id>
+pscale role reassign <database> <branch> <role-id> --successor <successor>
 ```
 
 **Available flags:**
 
-- `--force` - Force reset without confirmation
+- `--force` - Force reassignment without confirmation
+- `--successor string` - Target role to receive ownership. Accepts a managed role ID, a base Postgres role name (such as `postgres` or the `username` from `pscale role list` without `.<branch-id>`), or the full `username.<branch-id>` routing username for the same branch.
 
 **Example:**
 
