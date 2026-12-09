@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/extensions
 title: "Extensions"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-09T17:27:15.652Z
+current_date: 2026-12-09T17:27:15.652Z
 ---
 
 > ## Documentation Index
@@ -181,6 +181,8 @@ Some extensions depend on others. Install the required dependency first, then re
 > [!NOTE]
 >
 > Newer Postgres versions ship with newer versions of extensions. When upgrading to a newer Postgres version, make sure to test your application for compatibility with those extension versions.\*
+>
+> Postgres 19.0 is currently available as a preview release for testing and is not recommended for production. Extension availability and versions on Postgres 19.0 may differ from the generally available versions listed below.
 
 * **Extension**: Extension name with link to official documentation
 * **Description**: Brief description of extension functionality

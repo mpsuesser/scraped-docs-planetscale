@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/postgres-compatibility
 title: "Postgres Compatibility"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-09T17:27:15.652Z
+current_date: 2026-12-09T17:27:15.652Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ Vitess version: [Vitess](https://planetscale.com/docs/vitess/troubleshooting/mys
 
 ## Overview
 
-PlanetScale Postgres runs on PostgreSQL versions 17 and 18. See our [supported versions](https://planetscale.com/docs/postgres/cluster-configuration/versions.md) documentation for the specific versions available.
+PlanetScale Postgres runs on PostgreSQL versions 17 and 18 for production, with PostgreSQL 19.0 available as a preview release for testing. See our [supported versions](https://planetscale.com/docs/postgres/cluster-configuration/versions.md) documentation for the specific versions available.
 
 PlanetScale Postgres is designed to be fully compatible with standard PostgreSQL. Unlike PlanetScale Vitess, which has [certain MySQL compatibility limitations](https://planetscale.com/docs/vitess/troubleshooting/mysql-compatibility.md), PlanetScale Postgres supports the full PostgreSQL feature set, including stored procedures, triggers, and foreign keys.
 

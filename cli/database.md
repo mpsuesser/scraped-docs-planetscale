@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/database
 title: "Database"
 description: ""
-access_date: 2026-12-03T00:54:45.942Z
-current_date: 2026-12-03T00:54:45.942Z
+access_date: 2026-12-09T17:27:15.652Z
+current_date: 2026-12-09T17:27:15.652Z
 ---
 
 ## Getting Started
@@ -74,7 +74,7 @@ Some of the sub-commands have additional flags unique to the sub-command. This s
 | `--engine <ENGINE>` | Database engine: `mysql` for Vitess, `postgresql` for Postgres (`postgres` is accepted), or `neki` for Neki. Defaults to `mysql`. | `create` |
 | `--region` | Specify the [region](https://planetscale.com/docs/vitess/regions) of the new database. When omitted, the API selects the default region. | `create` |
 | `--cluster-size` | Cluster size for the new database. Use `pscale size cluster list` for Vitess, Neki, and Postgres (`--engine neki`) sizes. See also [Neki cluster sizing](../neki/cluster-configuration/cluster-sizing.md). | `create` |
-| `--major-version` | PostgreSQL major version for a Postgres or Neki database. Defaults to the latest available major version. | `create` |
+| `--major-version` | PostgreSQL major version for a Postgres or Neki database. Defaults to the latest generally available major version. | `create` |
 | `--replicas` | Number of replicas for a Postgres or Neki database. Neki production databases require at least two replicas during Platform Preview. | `create` |
 | `--min-storage` | Minimum storage size in bytes for a Postgres or Neki database. Not available for Vitess. | `create` |
 | `--max-storage` | Maximum storage size in bytes for storage autoscaling on a Postgres or Neki database. Not available for Vitess. | `create` |

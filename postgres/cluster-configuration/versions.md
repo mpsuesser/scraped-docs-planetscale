@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/cluster-configuration/versions
 title: "Versions"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-09T17:27:15.652Z
+current_date: 2026-12-09T17:27:15.652Z
 ---
 
 > ## Documentation Index
@@ -27,14 +27,19 @@ current_date: 2026-12-04T14:46:44.744Z
 
 This page covers Postgres.
 
-PlanetScale Postgres supports versions 17 and 18 of Postgres.
+PlanetScale Postgres supports versions 17 and 18 of Postgres for general availability, and offers Postgres 19.0 as a preview release for testing.
 
-Specifically, the following versions are currently supported:
+Specifically, the following versions are currently available:
 
 * 17.12
 * 18.7
+* 19.0 (Preview)
 
-New databases will be created using the latest version by default and we recommend sticking to that default, but you can choose an older version if you need to.
+New databases are created using the latest generally available version (`18.7`) by default, and we recommend sticking to that default for production workloads. You can choose an older version or select the `19.0` preview when creating a new database to test Postgres 19.0 features.
+
+> [!NOTE]
+>
+> Postgres 19.0 is offered as a preview release for testing and is not recommended for production workloads.
 
 ## Major version upgrades
 

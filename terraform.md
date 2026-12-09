@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/terraform
 title: "Terraform"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-09T17:27:15.652Z
+current_date: 2026-12-09T17:27:15.652Z
 ---
 
 > ## Documentation Index
@@ -652,7 +652,7 @@ resource "planetscale_postgres_redacted_branch_role" "app" {
 | - | - |
 | `cluster_size` | Use the [Clusters API](https://planetscale.com/docs/api/reference/list_cluster_size_skus.md#list-available-cluster-sizes) to get the list of available cluster sizes |
 | `region` | See [available regions](https://planetscale.com/docs/plans/regions.md) |
-| `major_version` (Postgres) | `17`, `18` |
+| `major_version` (Postgres) | `17`, `18`, `19` (preview) |
 | `parameters` (Postgres) | Map of string values nested under `pgconf`, `pgbouncer`, or `patroni` |
 | `parameters` (Neki) | Map of string values nested by namespace on configuration profiles, admin, and sidecars. Enable extensions in `pgconf.session_preload_libraries`. See [Neki parameters](https://planetscale.com/docs/neki/cluster-configuration/parameters.md). |
 | `bouncer_size` (dedicated PgBouncer) | `PGB_5`, `PGB_10`, `PGB_20`, `PGB_40`, `PGB_80`, `PGB_160` |

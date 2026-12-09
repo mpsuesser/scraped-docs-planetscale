@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/imports/postgres-imports
 title: "Postgres Imports"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-09T17:27:15.652Z
+current_date: 2026-12-09T17:27:15.652Z
 ---
 
 > ## Documentation Index
@@ -121,6 +121,7 @@ For major version upgrades, use [pgcopydb](https://planetscale.com/docs/postgres
 
 **Version considerations:**
 
+* **PostgreSQL 19.0 (Preview)**: Available for testing only; not recommended for production
 * **PostgreSQL 18**: Fully supported
 * **PostgreSQL 17**: Fully supported
 * **Earlier versions**: May require additional testing and validation
