@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/error-codes
 title: "Error Codes"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-09T07:20:06.423Z
+current_date: 2026-12-09T07:20:06.423Z
 ---
 
 > ## Documentation Index
@@ -131,14 +131,6 @@ EXPLAIN (NEKI_PLAN, ANALYZE) CREATE TABLE users_copy AS SELECT 1;
 ```
 
 `EXPLAIN (NEKI_PLAN, ANALYZE)` runs the statement to show its router plan, and some statement types, such as `CREATE TABLE AS`, have none to show. The statement itself may still be supported when run directly.
-
-### 31 — Data-modifying CTEs cannot be analyzed with EXPLAIN neki\_plan.
-
-```sql theme={null}
-EXPLAIN (NEKI_PLAN, ANALYZE) WITH u AS (UPDATE users SET name = 'x' WHERE user_id = 1 RETURNING user_id) SELECT * FROM u;
-```
-
-The data-modifying CTE is the rejected part: `EXPLAIN (NEKI_PLAN, ANALYZE)` does not run a statement whose CTE writes.
 
 ### 32 — This EXPLAIN option is unavailable.
 
@@ -726,10 +718,10 @@ The `HAVING` clause tests an aggregate against an `IN` subquery that reads the o
 ### 110 — This correlated-subquery shape cannot be decorrelated safely.
 
 ```sql theme={null}
-SELECT u.user_id FROM users u WHERE u.name = (SELECT min(o.status) FROM orders o WHERE o.total_amount = u.user_id GROUP BY o.status);
+SELECT o.order_id FROM orders o WHERE (SELECT p.price FROM products p WHERE p.product_id = o.order_id) > 60::numeric FOR UPDATE;
 ```
 
-The correlated subquery has its own `GROUP BY`, so decorrelating it would change which groups exist. Rewrite it as an explicit join.
+The correlated subquery sits in a statement with `FOR UPDATE`, and the router cannot decorrelate it while it locks rows. Rewrite the subquery as an explicit join, or drop the locking clause.
 
 ### 111 — This lateral or range-function shape is unavailable.
 
@@ -1060,6 +1052,15 @@ SELECT JSON_ARRAY(SELECT 1);
 
 `JSON_ARRAY` over a subquery, evaluated by the router. Use `json_agg` over the subquery instead.
 
+### 743 — An ARRAY\[] constructor of string literals cast to domain … over … is unavailable.
+
+```sql theme={null}
+CREATE DOMAIN column_numbers AS int2vector;
+SELECT ARRAY['1', '2']::column_numbers FROM users;
+```
+
+The router cannot type the string literals of an `ARRAY[]` constructor that a cast turns into a domain over `int2vector` or `oidvector`. Cast the constructor to the vector type first, then to the domain: `ARRAY['1', '2']::int2vector::column_numbers`.
+
 ### 798 — A record a shard builds is unavailable on the router when the statement builds records of other row types with the same field types: its field names, typmods or collations cannot be told apart.
 
 ```sql theme={null}
@@ -1092,6 +1093,15 @@ SELECT 1 FROM (public.users JOIN orders USING (user_id)) j, pg_catalog.pg_class 
 ```
 
 `public.users` sits inside the aliased join `j`, and the alias `users` names another table. Give the tables distinct names.
+
+### 999 — This foreign key action would write a column the router cannot maintain.
+
+```sql theme={null}
+CREATE TABLE note_comments (comment_id bigint PRIMARY KEY, note_id bigint REFERENCES notes (id) ON UPDATE CASCADE, body text);
+UPDATE notes SET id = 2 WHERE id = 1;
+```
+
+`ON UPDATE CASCADE` makes PostgreSQL write `note_comments.note_id` on the shard when `notes.id` changes, so the router never sees the rows it writes. The data topology does not route `note_comments`, so the router cannot check that this write is safe and rejects the `UPDATE` of the referenced key. Updating other columns of `notes` still works.
 
 ## Evaluation engine
 
