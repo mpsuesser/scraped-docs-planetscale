@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/monitoring/query-insights
 title: "Query Insights"
 description: ""
-access_date: 2026-12-10T15:18:03.162Z
-current_date: 2026-12-10T15:18:03.162Z
+access_date: 2026-12-10T15:57:55.529Z
+current_date: 2026-12-10T15:57:55.529Z
 ---
 
 > ## Documentation Index
@@ -272,7 +272,7 @@ Not every notable query has a plan:
 
 When [raw query collection](https://planetscale.com/docs/postgres/extensions/pginsights.md) is off, literal values are removed from the plan before it leaves your database, the same as for the query text.
 
-Explain plans are also available to AI agents through the [MCP server](https://planetscale.com/docs/mcp-server.md). When you look up a query pattern, the `planetscale_get_insights` tool marks each execution that has a captured plan and includes the plans for the three most recent of them.
+Explain plans are also available to AI agents through the [MCP server](https://planetscale.com/docs/mcp-server.md). When you look up a query pattern, the `get_branch_insights` tool marks each execution that has a captured plan and includes the plans for the three most recent of them.
 
 ## Extension configuration
 
