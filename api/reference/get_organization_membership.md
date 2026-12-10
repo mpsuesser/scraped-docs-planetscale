@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_organization_membership
 title: "Get_organization_membership"
 description: ""
-access_date: 2026-12-09T22:01:15.317Z
-current_date: 2026-12-09T22:01:15.317Z
+access_date: 2026-12-10T20:04:48.421Z
+current_date: 2026-12-10T20:04:48.421Z
 ---
 
 > ## Documentation Index
@@ -24,17 +24,7 @@ current_date: 2026-12-09T22:01:15.317Z
 # Get an organization member
 
 > 
-### Authorization
-A service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:
 
-**Service Token Accesses**
- `read_organization`
-
-**OAuth Scopes**
-
- | Resource | Scopes |
-| :------- | :---------- |
-| Organization | `read_organization` |
 
 
 
@@ -316,23 +306,8 @@ paths:
       tags:
         - Organization members
       summary: Get an organization member
-      description: >-
+      description: |+
 
-        ### Authorization
-
-        A service token or OAuth token must have at least one of the following
-        access or scopes in order to use this API endpoint:
-
-
-        **Service Token Accesses**
-         `read_organization`
-
-        **OAuth Scopes**
-
-         | Resource | Scopes |
-        | :------- | :---------- |
-
-        | Organization | `read_organization` |
       operationId: get_organization_membership
       parameters:
         - name: organization
@@ -487,8 +462,15 @@ components:
           authorizationUrl: https://app.planetscale.com/oauth/authorize
           tokenUrl: https://auth.planetscale.com/oauth/token
           scopes:
+            branch:create_branch_keyspace: >-
+              Create keyspaces, manage keyspace sharding, resize keyspaces and
+              shards, and change branch, keyspace, and shard configuration on
+              this branch
             branch:delete_backups: Delete backups
             branch:delete_branch: Delete a database branch
+            branch:delete_branch_keyspace: >-
+              Delete keyspaces and cancel keyspace deletion requests on this
+              branch
             branch:manage_passwords: Read, write, and delete branch passwords
             branch:manage_read_only_passwords: Read, write, and delete read only branch passwords
             branch:manage_topology: Manage shard primaries and tablet serving for this branch
@@ -497,12 +479,27 @@ components:
             branch:restore_backups: Restore this branch's backups to new branches
             branch:write_backups: Create and update backups
             branch:write_branch: Write a database branch
+            branch:write_vschema: Update VSchemas, routing rules, and data topology on this branch
             database:approve_deploy_requests: Approve deploy requests in a database
+            database:create_branch_keyspaces: >-
+              Create keyspaces, manage keyspace sharding, resize keyspaces and
+              shards, and change branch, keyspace, and shard configuration on
+              development branches in a database
+            database:create_production_branch_keyspaces: >-
+              Create keyspaces, manage keyspace sharding, resize keyspaces and
+              shards, and change branch, keyspace, and shard configuration on
+              production branches in a database
             database:delete_backups: Delete backups
+            database:delete_branch_keyspaces: >-
+              Delete keyspaces and cancel keyspace deletion requests on
+              development branches in a database
             database:delete_branches: Delete database branches
             database:delete_database: Delete a database
             database:delete_members: Delete members
             database:delete_production_branch_backups: Delete production backups
+            database:delete_production_branch_keyspaces: >-
+              Delete keyspaces and cancel keyspace deletion requests on
+              production branches in a database
             database:delete_production_branches: Delete a production database branch
             database:demote_branches: Demote production database branches
             database:deploy_deploy_requests: Deploy deploy requests in a database
@@ -537,24 +534,45 @@ components:
             database:restore_backups: Restore backups to new branches
             database:restore_production_branch_backups: Restore production branch backups to new branches
             database:write_backups: Create and update backups
+            database:write_branch_vschemas: >-
+              Update VSchemas, routing rules, and data topology on development
+              branches in a database
             database:write_branches: Write database branches
             database:write_comments: Create deploy request comments in a database
             database:write_database: Write database
             database:write_deploy_requests: Create and update deploy requests in a database
             database:write_insights_agent: Start Insights Agent runs and change their schedules
             database:write_members: Write members
+            database:write_production_branch_vschemas: >-
+              Update VSchemas, routing rules, and data topology on production
+              branches in a database
             database:write_workflows: Create and manage database workflows
             email: Read user email
             openid: OpenID Connect scope
             organization:approve_deploy_requests: Approve deploy requests in an organization
+            organization:create_branch_keyspaces: >-
+              Create keyspaces, manage keyspace sharding, resize keyspaces and
+              shards, and change branch, keyspace, and shard configuration on
+              development branches in an organization
             organization:create_databases: Create organization databases
+            organization:create_production_branch_keyspaces: >-
+              Create keyspaces, manage keyspace sharding, resize keyspaces and
+              shards, and change branch, keyspace, and shard configuration on
+              production branches in an organization
             organization:delete_backups: Delete backups in an organization
+            organization:delete_branch_keyspaces: >-
+              Delete keyspaces and cancel keyspace deletion requests on
+              development branches in an organization
             organization:delete_branches: Delete branches in an organization
             organization:delete_databases: Delete organization databases
             organization:delete_members: Delete members in an organization
             organization:delete_organization: Delete organization
             organization:delete_production_branch_backups: Delete production backups in an organization
+            organization:delete_production_branch_keyspaces: >-
+              Delete keyspaces and cancel keyspace deletion requests on
+              production branches in an organization
             organization:delete_production_branches: Delete a production branch in an organization
+            organization:delete_teams: Delete teams in an organization
             organization:demote_branches: Demote production database branches
             organization:deploy_deploy_requests: Deploy deploy requests in an organization
             organization:manage_branch_topologies: >-
@@ -577,6 +595,7 @@ components:
             organization:manage_sso: Enable, configure, and disable organization SSO
             organization:promote_branches: Promote branches in an organization
             organization:read_audit_logs: Read organization audit logs
+            organization:read_auth_attempts: Read and export authentication attempts in an organization
             organization:read_backups: Read backups in an organization
             organization:read_branches: Read branches in an organization
             organization:read_comments: Read deploy request comments in an organization
@@ -598,6 +617,9 @@ components:
               organization
             organization:write_backups: Create and update backups in an organization
             organization:write_billing_email: Update the organization billing email
+            organization:write_branch_vschemas: >-
+              Update VSchemas, routing rules, and data topology on development
+              branches in an organization
             organization:write_branches: Write branches in an organization
             organization:write_comments: Create deploy request comments in an organization
             organization:write_databases: Write organization databases
@@ -608,6 +630,9 @@ components:
             organization:write_members: Write members in an organization
             organization:write_organization: Write organization
             organization:write_payment_method: Update and delete the organization payment method
+            organization:write_production_branch_vschemas: >-
+              Update VSchemas, routing rules, and data topology on production
+              branches in an organization
             organization:write_workflows: Create and manage workflows in an organization
             profile: Read user profile
             read_databases: Read organization databases
