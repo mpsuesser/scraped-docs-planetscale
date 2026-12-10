@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/mcp-server
 title: "Mcp Server"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-10T03:33:54.369Z
+current_date: 2026-12-10T03:33:54.369Z
 ---
 
 > ## Documentation Index
@@ -54,6 +54,10 @@ Available for Vitess and Postgres.
 > See instructions
 
 > [card] [Codex](#codex-cli)
+>
+> See instructions
+
+> [card] [Antigravity](#antigravity)
 >
 > See instructions
 
@@ -325,49 +329,39 @@ Connect the PlanetScale MCP server to [Claude Managed Agents](https://platform.c
 6. Click **Connect**
 7. Complete the PlanetScale sign-in flow when prompted
 
-### Gemini CLI
+### Antigravity
 
-1. Ensure [Gemini CLI](https://geminicli.com/) is available in your terminal
+The PlanetScale MCP server is available as an [Antigravity plugin](https://github.com/planetscale/antigravity-plugin). The plugin also installs [PlanetScale Skills](https://github.com/planetscale/skills) and [Database Skills](https://db-skills.com/).
 
-```bash theme={null}
-gemini --version
-```
-
-2. Run the following command to add the PlanetScale MCP server to your Gemini CLI
+1. Ensure [Antigravity CLI](https://antigravity.google/) is available in your terminal
 
 ```bash theme={null}
-gemini mcp add --transport http "planetscale" https://mcp.pscale.dev/mcp/planetscale
+agy --version
 ```
 
-3. Enter Gemini CLI
+2. Install the plugin
 
 ```bash theme={null}
-gemini
+agy plugin install https://github.com/planetscale/antigravity-plugin
 ```
 
-4. List the available MCP servers with the `/mcp` slash command and select "List"
+3. Enter Antigravity CLI and open the plugin manager
 
 ```bash theme={null}
-/mcp list
+agy
 ```
-
-You should see the PlanetScale MCP server listed in need of authentication.
 
 ```bash theme={null}
-🔴 planetscale - Disconnected (OAuth not authenticated)
+/plugin
 ```
 
-Now run the following command to authenticate:
+4. Expand **planetscale** under **Installed** and select **Sign in**. Approve access on the PlanetScale authorization page in your browser.
 
-```bash theme={null}
-/mcp auth planetscale
-```
+5. Ask Antigravity to "List my PlanetScale organizations" to check the connection.
 
-You should see the following message once authenticated:
-
-```bash theme={null}
-ℹ ✅ Successfully authenticated with MCP server 'planetscale'!
-```
+> [!NOTE]
+>
+> If you previously added PlanetScale to `~/.gemini/config/mcp_config.json` by hand, remove that entry after the plugin is signed in so your agent doesn't see two copies of the same tools.
 
 ### Codex CLI
 

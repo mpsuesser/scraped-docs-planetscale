@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/mcp/service-token
 title: "Service Token"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-10T03:33:54.369Z
+current_date: 2026-12-10T03:33:54.369Z
 ---
 
 > ## Documentation Index
@@ -191,15 +191,15 @@ Query, billing, and feedback tools, and the Insights Agent start, cancel, and sc
 > }
 > ```
 
-> [tab] Gemini CLI
+> [tab] Antigravity
 >
 > ```bash theme={null}
-> gemini mcp add --transport http \
+> agy mcp add --type http \
 >   --header "Authorization: Bearer ${PLANETSCALE_API_TOKEN}" \
 >   planetscale https://mcp.pscale.dev/mcp/planetscale
 > ```
 >
-> The shell expands the variable when you run the command, so the token is written into your Gemini MCP config. Don't commit that file.
+> The shell expands the variable when you run the command, so the token is written into `~/.gemini/config/mcp_config.json`. Don't commit that file.
 
 > [tab] OpenCode
 >
