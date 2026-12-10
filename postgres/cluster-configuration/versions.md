@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/cluster-configuration/versions
 title: "Versions"
 description: ""
-access_date: 2026-12-09T17:27:15.652Z
-current_date: 2026-12-09T17:27:15.652Z
+access_date: 2026-12-10T17:28:01.766Z
+current_date: 2026-12-10T17:28:01.766Z
 ---
 
 > ## Documentation Index
@@ -43,9 +43,7 @@ New databases are created using the latest generally available version (`18.7`) 
 
 ## Major version upgrades
 
-PlanetScale doesn't currently offer in-place upgrades between major versions of Postgres. To upgrade from Postgres 17 to 18, create a new Postgres 18 database and perform an online migration from your existing PlanetScale Postgres 17 database using our [import guides](https://planetscale.com/docs/postgres/imports/postgres-imports.md).
-
-The same import process also applies if you're migrating from another provider such as RDS, Aurora, or a self-hosted Postgres instance. You can import into any supported major version regardless of where the source database is hosted.
+PlanetScale Postgres supports upgrading from Postgres 17 to Postgres 18 using [dedicated read replicas](https://planetscale.com/docs/postgres/scaling/dedicated-read-replicas.md). The upgrade runs on the replica while your primary stays online, and you can cut over with logical replication to minimize downtime. See the [Major Version Upgrades](https://planetscale.com/docs/postgres/cluster-configuration/major-version-upgrades.md) guide for the full walkthrough.
 
 ## Benchmarking Postgres 17 vs 18
 
