@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/monitoring/query-insights
 title: "Query Insights"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-10T15:18:03.162Z
+current_date: 2026-12-10T15:18:03.162Z
 ---
 
 > ## Documentation Index
@@ -252,6 +252,27 @@ Underneath the graph, you'll see a table with more information about notable ins
 If any of the selected queries have [query tags](https://planetscale.com/docs/postgres/monitoring/query-tags.md) attached, you'll see the key-value pairs in the table under `Tags`. See [Query tags](https://planetscale.com/docs/postgres/monitoring/query-tags.md) for how to add tags to your queries.
 
 The table also surfaces when the query started, rows returned, rows read, rows affected, the time it took the query to run (in ms), and the user associated with the query.
+
+#### Explain plans
+
+When a notable query runs, Insights also captures its `EXPLAIN` plan, the plan Postgres used for that execution. You can open a captured plan in two places:
+
+* **On the query pattern page:** click **Show explain plan** next to the **Query pattern** heading. The plan opens under the query, with an **Execution** picker that lists each captured execution by start time and duration. The button is unavailable when no execution in the selected time range has a plan.
+* **From the notable queries table:** executions that have a captured plan show an **Explain** link. Click it to open that execution's plan on its own page, under the query, with the same **Execution** picker.
+
+The plan is shown as the JSON output of `EXPLAIN (FORMAT JSON)`. Click the copy button to paste it into a plan visualizer of your choice. Because the plan was captured when the query ran, you can switch between executions to compare plans for the same query pattern. For example, you can see whether a slow execution used a different index than a fast one.
+
+Click **Summarize plan** to display an LLM-generated walkthrough of the plan. It appears next to the plan as numbered annotations that explain each step in plain language. [Learn more about how PlanetScale uses AI here](https://planetscale.com/docs/how-we-use-ai.md).
+
+Not every notable query has a plan:
+
+* Queries that produced an error don't have a plan.
+* Plans are captured for queries that ran after this feature was enabled for your database.
+* Insights caps how many notable queries it collects in each interval, so some notable executions are not recorded at all.
+
+When [raw query collection](https://planetscale.com/docs/postgres/extensions/pginsights.md) is off, literal values are removed from the plan before it leaves your database, the same as for the query text.
+
+Explain plans are also available to AI agents through the [MCP server](https://planetscale.com/docs/mcp-server.md). When you look up a query pattern, the `planetscale_get_insights` tool marks each execution that has a captured plan and includes the plans for the three most recent of them.
 
 ## Extension configuration
 
