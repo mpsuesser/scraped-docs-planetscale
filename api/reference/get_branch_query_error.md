@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_branch_query_error
 title: "Get_branch_query_error"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ Available for Vitess and Postgres.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/branches/{branch}/insights/errors/{fingerprint}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -387,35 +387,41 @@ paths:
                     type: string
                     description: The response type. Always "list" for paginated responses.
                   current_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The current page number
-                    nullable: true
                   per_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The maximum number of results per page
-                    nullable: true
                   next_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The next page number, or null when this is the last page
-                    nullable: true
                   next_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The next page of results, or null when this is the last
                       page
-                    nullable: true
                   prev_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The previous page number, or null when this is the first
                       page
-                    nullable: true
                   prev_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The previous page of results, or null when this is the
                       first page
-                    nullable: true
                   data:
                     type: array
                     items:
@@ -438,9 +444,10 @@ paths:
                           type: string
                           description: The query fingerprint
                         started_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the query started
-                          nullable: true
                         statement_type:
                           type: string
                           description: The type of SQL statement
@@ -489,12 +496,13 @@ paths:
                           type: string
                           description: Syntax highlighted SQL statement
                         formatted_highlighted_sql:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             Formatted syntax highlighted normalized SQL with
                             line numbers, included for individual query
                             executions
-                          nullable: true
                         created_at:
                           type: string
                           description: When the query record was created

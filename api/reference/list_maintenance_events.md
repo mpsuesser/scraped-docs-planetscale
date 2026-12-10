@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_maintenance_events
 title: "List_maintenance_events"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Postgres.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/maintenance-events
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -370,27 +370,31 @@ paths:
                     type: integer
                     description: The maximum number of results per page
                   next_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The next page number, or null when this is the last page
-                    nullable: true
                   next_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The next page of results, or null when this is the last
                       page
-                    nullable: true
                   prev_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The previous page number, or null when this is the first
                       page
-                    nullable: true
                   prev_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The previous page of results, or null when this is the
                       first page
-                    nullable: true
                   data:
                     type: array
                     items:
@@ -423,20 +427,23 @@ paths:
                             Whether the maintenance is urgent and runs without
                             waiting for the maintenance window
                         urgent_reason:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: Why the maintenance is urgent
-                          nullable: true
                         scheduled_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the maintenance is scheduled to run
-                          nullable: true
                         not_after:
                           type: string
                           description: The deadline by which the maintenance must run
                         completed_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the maintenance completed
-                          nullable: true
                         reschedules_remaining:
                           type: integer
                           description: >-
@@ -458,9 +465,10 @@ paths:
                               type: string
                               description: When the resource was last updated
                             deleted_at:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: When the resource was deleted, if deleted
-                              nullable: true
                           required:
                             - id
                             - name

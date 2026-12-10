@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_database_subscription
 title: "Create_database_subscription"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml post /organizations/{organization}/databases/{database}/subscription
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -353,9 +353,10 @@ paths:
                       - monthly
                     description: How often the report is sent
                   delivered_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the last report was sent
-                    nullable: true
                   created_at:
                     type: string
                     description: When the subscription was created
@@ -378,9 +379,10 @@ paths:
                         type: string
                         description: When the resource was last updated
                       deleted_at:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: When the resource was deleted, if deleted
-                        nullable: true
                     required:
                       - id
                       - name

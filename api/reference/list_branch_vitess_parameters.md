@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_branch_vitess_parameters
 title: "List_branch_vitess_parameters"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -34,7 +34,7 @@ This page covers Vitess.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/branches/{branch}/vitess-parameters
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -385,15 +385,17 @@ paths:
                             `bytes`, `duration`, `float`, `integer`, `select`,
                             or `string`
                         default_value:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             The default value of the parameter, which can depend
                             on the cluster size
-                          nullable: true
                         value:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The current value of the parameter
-                          nullable: true
                         override:
                           type: boolean
                           description: >-

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_dedicated_read_replica
 title: "Update_dedicated_read_replica"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Postgres.
 ## OpenAPI
 
 ````yaml patch /organizations/{organization}/databases/{database}/branches/{branch}/dedicated-read-replicas/{dedicated_read_replica}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -418,45 +418,54 @@ paths:
                       The private database connection host for the dedicated
                       read replica
                   private_connection_service_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The service name to set up private connectivity for the
                       dedicated read replica
-                    nullable: true
                   minimum_storage_bytes:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The minimum storage size in bytes
-                    nullable: true
                   maximum_storage_bytes:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The maximum storage size in bytes
-                    nullable: true
                   storage_autoscaling:
-                    type: boolean
+                    type:
+                      - boolean
+                      - 'null'
                     description: Whether storage autoscaling is enabled
-                    nullable: true
                   storage_type:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     enum:
                       - gp3
                       - io2
                       - pd_ssd
                       - hyperdisk_balanced
                       - premium_v2_lrs
+                      - null
                     description: The storage type
-                    nullable: true
                   storage_iops:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The storage IOPS
-                    nullable: true
                   storage_throughput_mibs:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The storage throughput in MiB/s
-                    nullable: true
                   volume_modifications_blocked_until:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When volume modifications will be allowed again
-                    nullable: true
                   created_at:
                     type: string
                     description: When the dedicated read replica was created
@@ -464,9 +473,10 @@ paths:
                     type: string
                     description: When the dedicated read replica was last updated
                   ready_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the dedicated read replica was ready to serve queries
-                    nullable: true
                   ready:
                     type: boolean
                     description: >-
@@ -538,11 +548,14 @@ paths:
                           Whether the region is shared, or private to the
                           organization (single or managed)
                       available:
-                        type: boolean
+                        type:
+                          - boolean
+                          - 'null'
                         description: Whether new databases can be created in the region
-                        nullable: true
                       availability_zones:
-                        type: array
+                        type:
+                          - array
+                          - 'null'
                         items:
                           type: object
                           properties:
@@ -552,11 +565,12 @@ paths:
                                 Provider availability zone name in the account
                                 where the database is deployed (e.g. us-east-1a)
                             id:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: >-
                                 Provider availability zone ID when available
                                 (e.g. AWS use1-az1).
-                              nullable: true
                             default:
                               type: boolean
                               description: >-
@@ -567,7 +581,6 @@ paths:
                             - name
                             - id
                             - default
-                        nullable: true
                     required:
                       - id
                       - provider
@@ -587,9 +600,10 @@ paths:
                       type: object
                       properties:
                         id:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The ID of the parameter
-                          nullable: true
                         name:
                           type: string
                           description: The name of the parameter
@@ -612,9 +626,10 @@ paths:
                             Whether the parameter is internal and cannot be
                             changed
                         category:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The category of the parameter
-                          nullable: true
                         description:
                           type: string
                           description: The description of the parameter
@@ -631,66 +646,76 @@ paths:
                             - time
                           description: The type of the parameter
                         default_value:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The default value of the parameter
-                          nullable: true
                         disabled:
                           type: boolean
                           description: Whether the parameter is disabled
                         requires_update:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           enum:
                             - cluster
+                            - null
                           description: >-
                             The update required before the parameter can be
                             configured
-                          nullable: true
                         value:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The configured value of the parameter
-                          nullable: true
                         required:
                           type: boolean
                           description: Whether the parameter is required
                         created_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the parameter was created
-                          nullable: true
                         updated_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the parameter was last updated
-                          nullable: true
                         restart:
                           type: boolean
                           description: >-
                             Whether processes require a server restart after the
                             parameter changes
                         max:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             The maximum value of the parameter, e.g. `800` or
                             `1h`
-                          nullable: true
                         min:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             The minimum value of the parameter, e.g. `0` or
                             `1ms`
-                          nullable: true
                         options:
-                          type: array
+                          type:
+                            - array
+                            - 'null'
                           description: >-
                             Options, including disabled ones, for the parameter
                             value. Null means unset
                           items:
                             type: string
-                          nullable: true
                         units:
-                          type: array
+                          type:
+                            - array
+                            - 'null'
                           description: The units of the parameter value
                           items:
                             type: string
-                          nullable: true
                         url:
                           type: string
                           description: The URL of the parameter

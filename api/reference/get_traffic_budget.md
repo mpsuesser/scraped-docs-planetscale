@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_traffic_budget
 title: "Get_traffic_budget"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Postgres.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/branches/{branch}/traffic/budgets/{id}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -358,37 +358,42 @@ paths:
                       - 'off'
                     description: The mode of the budget
                   capacity:
-                    type: number
+                    type:
+                      - number
+                      - 'null'
                     description: >-
                       The maximum capacity that can be banked, measured as a
                       percentage of seconds of full server usage (0-6000).
                       Unlimited when not set.
-                    nullable: true
                   rate:
-                    type: number
+                    type:
+                      - number
+                      - 'null'
                     description: >-
                       The rate at which capacity refills, as a percentage of
                       server resources (0-100). Unlimited when not set.
-                    nullable: true
                   burst:
-                    type: number
+                    type:
+                      - number
+                      - 'null'
                     description: >-
                       The maximum capacity a single query can consume, measured
                       as a percentage of seconds of full server usage (0-6000).
                       Unlimited when not set.
-                    nullable: true
                   concurrency:
-                    type: number
+                    type:
+                      - number
+                      - 'null'
                     description: >-
                       The percentage of available worker processes this policy
                       can use (0-100). Unlimited when not set.
-                    nullable: true
                   warning_threshold:
-                    type: number
+                    type:
+                      - number
+                      - 'null'
                     description: >-
                       A percentage of capacity, burst, or concurrency thresholds
                       to emit warnings for enforced budgets (0-100).
-                    nullable: true
                   actor:
                     type: object
                     properties:
@@ -445,13 +450,15 @@ paths:
                               - value
                               - source
                         fingerprint:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The query fingerprint targeted by this rule
-                          nullable: true
                         keyspace:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The keyspace of the fingerprint
-                          nullable: true
                         actor:
                           type: object
                           properties:

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/reschedule_maintenance_event
 title: "Reschedule_maintenance_event"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Postgres.
 ## OpenAPI
 
 ````yaml patch /organizations/{organization}/databases/{database}/maintenance-events/{id}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -378,20 +378,23 @@ paths:
                       Whether the maintenance is urgent and runs without waiting
                       for the maintenance window
                   urgent_reason:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: Why the maintenance is urgent
-                    nullable: true
                   scheduled_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the maintenance is scheduled to run
-                    nullable: true
                   not_after:
                     type: string
                     description: The deadline by which the maintenance must run
                   completed_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the maintenance completed
-                    nullable: true
                   reschedules_remaining:
                     type: integer
                     description: How many more times the maintenance can be rescheduled
@@ -411,9 +414,10 @@ paths:
                         type: string
                         description: When the resource was last updated
                       deleted_at:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: When the resource was deleted, if deleted
-                        nullable: true
                     required:
                       - id
                       - name

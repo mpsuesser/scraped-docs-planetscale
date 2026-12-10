@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_cluster_size_skus
 title: "List_cluster_size_skus"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -34,7 +34,7 @@ SKU names are not a closed enum and vary by organization, engine, and region. Al
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/cluster-size-skus
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -383,9 +383,10 @@ paths:
                       type: string
                       description: The number of CPUs
                     storage:
-                      type: integer
+                      type:
+                        - integer
+                        - 'null'
                       description: The amount of storage in bytes
-                      nullable: true
                     ram:
                       type: integer
                       description: The amount of memory in bytes
@@ -403,41 +404,48 @@ paths:
                         Whether or not the cluster SKU is enabled for the
                         organization
                     provider:
-                      type: string
+                      type:
+                        - string
+                        - 'null'
                       description: The provider of the cluster SKU (nil, AWS or GCP)
-                      nullable: true
                     default_vtgate:
                       type: string
                       description: The default vtgate size for the cluster SKU
                     default_vtgate_rate:
-                      type: number
+                      type:
+                        - number
+                        - 'null'
                       description: The default vtgate rate for the cluster SKU
-                      nullable: true
                     default_neki_router:
-                      type: string
+                      type:
+                        - string
+                        - 'null'
                       description: The recommended Neki router size for the cluster SKU
-                      nullable: true
                     default_neki_router_rate:
-                      type: number
+                      type:
+                        - number
+                        - 'null'
                       description: The default Neki router rate for the cluster SKU
-                      nullable: true
                     replica_rate:
-                      type: number
+                      type:
+                        - number
+                        - 'null'
                       description: The replica rate for the cluster SKU
-                      nullable: true
                     rate:
-                      type: number
+                      type:
+                        - number
+                        - 'null'
                       description: The rate for the cluster SKU
-                      nullable: true
                     sort_order:
                       type: integer
                       description: The sort order of the cluster SKU
                     architecture:
-                      type: string
+                      type:
+                        - string
+                        - 'null'
                       description: >-
                         The architecture of the cluster SKU (null, x86_64 or
                         arm64)
-                      nullable: true
                     development:
                       type: boolean
                       description: Whether or not the cluster SKU is a development SKU

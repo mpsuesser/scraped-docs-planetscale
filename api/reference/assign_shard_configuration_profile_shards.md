@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/assign_shard_configuration_profile_shards
 title: "Assign_shard_configuration_profile_shards"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Neki.
 ## OpenAPI
 
 ````yaml patch /organizations/{organization}/databases/{database}/branches/{branch}/configuration-profiles/{configuration_profile}/shards
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -366,10 +366,11 @@ paths:
                       type: string
                       description: One of assigned, unchanged, or failed
                     error:
-                      type: object
+                      type:
+                        - object
+                        - 'null'
                       additionalProperties: true
                       description: The assignment error
-                      nullable: true
                   required:
                     - id
                     - status

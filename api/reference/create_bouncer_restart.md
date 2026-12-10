@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_bouncer_restart
 title: "Create_bouncer_restart"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -42,7 +42,7 @@ This page covers Postgres.
 ## OpenAPI
 
 ````yaml post /organizations/{organization}/databases/{database}/branches/{branch}/bouncers/{bouncer}/restarts
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -400,19 +400,22 @@ paths:
                       The name of the restarted bouncer, or `primary` for the
                       built-in PgBouncer of the primary instance
                   error:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       Why the restart failed. A failed restart has an
                       unconfirmed outcome: some instances may have restarted.
-                    nullable: true
                   started_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the restart was requested
-                    nullable: true
                   completed_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the restart finished
-                    nullable: true
                   created_at:
                     type: string
                     description: When the restart was created

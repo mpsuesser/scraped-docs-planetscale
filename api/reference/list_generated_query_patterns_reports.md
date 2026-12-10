@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_generated_query_patterns_reports
 title: "List_generated_query_patterns_reports"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ Available for Vitess and Postgres.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/branches/{branch}/query-patterns
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -364,17 +364,19 @@ paths:
                     type: boolean
                     description: Whether there is a previous page of results
                   cursor_start:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The ID of the first object in the current results, or null
                       when there are no results
-                    nullable: true
                   cursor_end:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The ID of the last object in the current results, or null
                       when there are no results
-                    nullable: true
                   data:
                     type: array
                     items:
@@ -394,9 +396,10 @@ paths:
                           type: string
                           description: When the download was created
                         finished_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the download was finished
-                          nullable: true
                         url:
                           type: string
                           description: The URL to access the query patterns download

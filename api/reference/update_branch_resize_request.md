@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_branch_resize_request
 title: "Update_branch_resize_request"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml put /organizations/{organization}/databases/{database}/branches/{branch}/resizes
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -375,13 +375,15 @@ paths:
                       - queued
                     description: The state of the branch resize request
                   started_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the branch resize request started
-                    nullable: true
                   completed_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the branch resize request completed
-                    nullable: true
                   created_at:
                     type: string
                     description: When the branch resize request was created
@@ -401,17 +403,19 @@ paths:
                     type: integer
                     description: The previous number of vtgates in the availability zone
                   vtgate_max_count:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The maximum number of vtgates in an availability zone when
                       autoscaling is enabled
-                    nullable: true
                   previous_vtgate_max_count:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The previous maximum number of vtgates in the availability
                       zone when autoscaling is enabled
-                    nullable: true
                   vtgate_autoscaling:
                     type: boolean
                     description: If autoscaling is enabled for the vtgate cluster
@@ -419,13 +423,15 @@ paths:
                     type: boolean
                     description: The previous autoscaling setting for the vtgate cluster
                   vtgate_target_cpu_utilization:
-                    type: number
+                    type:
+                      - number
+                      - 'null'
                     description: The target CPU utilization for the vtgate cluster
-                    nullable: true
                   previous_vtgate_target_cpu_utilization:
-                    type: number
+                    type:
+                      - number
+                      - 'null'
                     description: The previous target CPU utilization for the vtgate cluster
-                    nullable: true
                   vtgate_name:
                     type: string
                     description: >-

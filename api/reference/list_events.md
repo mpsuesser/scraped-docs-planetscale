@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_events
 title: "List_events"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -34,7 +34,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/events
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -371,17 +371,19 @@ paths:
                     type: boolean
                     description: Whether there is a previous page of results
                   cursor_start:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The ID of the first object in the current results, or null
                       when there are no results
-                    nullable: true
                   cursor_end:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The ID of the last object in the current results, or null
                       when there are no results
-                    nullable: true
                   data:
                     type: array
                     items:

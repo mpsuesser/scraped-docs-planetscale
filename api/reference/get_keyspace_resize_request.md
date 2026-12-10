@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_keyspace_resize_request
 title: "Get_keyspace_resize_request"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Vitess.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/resizes/{id}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -363,13 +363,15 @@ paths:
                       - queued
                     description: The state of the resize request
                   started_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the resize request started
-                    nullable: true
                   completed_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the resize request completed
-                    nullable: true
                   created_at:
                     type: string
                     description: When the resize request was created

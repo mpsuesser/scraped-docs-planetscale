@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/lint_branch_schema
 title: "Lint_branch_schema"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Vitess.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/branches/{branch}/schema/lint
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -360,27 +360,31 @@ paths:
                     type: integer
                     description: The maximum number of results per page
                   next_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The next page number, or null when this is the last page
-                    nullable: true
                   next_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The next page of results, or null when this is the last
                       page
-                    nullable: true
                   prev_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The previous page number, or null when this is the first
                       page
-                    nullable: true
                   prev_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The previous page of results, or null when this is the
                       first page
-                    nullable: true
                   data:
                     type: array
                     items:
@@ -400,64 +404,77 @@ paths:
                           type: string
                           description: The keyspace of the schema with the error
                         table_name:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The table with the error
-                          nullable: true
                         error_description:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: A description for the error that occurred
-                          nullable: true
                         docs_url:
                           type: string
                           description: A link to the documentation related to the error
                         column_name:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The column in a table relevant to the error
-                          nullable: true
                         foreign_key_column_names:
-                          type: array
+                          type:
+                            - array
+                            - 'null'
                           items:
                             type: string
                           description: A list of invalid foreign key columns in a table
-                          nullable: true
                         auto_increment_column_names:
-                          type: array
+                          type:
+                            - array
+                            - 'null'
                           items:
                             type: string
                           description: A list of invalid auto-incremented columns
-                          nullable: true
                         charset_name:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The charset of the schema
-                          nullable: true
                         engine_name:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The engine of the schema
-                          nullable: true
                         vindex_name:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The name of the vindex for the schema
-                          nullable: true
                         json_path:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The path for an invalid JSON column
-                          nullable: true
                         check_constraint_name:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The name of the invalid check constraint
-                          nullable: true
                         enum_value:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The name of the invalid enum value
-                          nullable: true
                         partitioning_type:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The name of the invalid partitioning type
-                          nullable: true
                         partition_name:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The name of the invalid partition in the schema
-                          nullable: true
                       required:
                         - lint_error
                         - subject_type

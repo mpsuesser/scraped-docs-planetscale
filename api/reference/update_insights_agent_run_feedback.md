@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_insights_agent_run_feedback
 title: "Update_insights_agent_run_feedback"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml put /organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs/{number}/feedback
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -377,7 +377,9 @@ paths:
                       - not_useful
                     description: Whether the run was useful
                   reason:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     enum:
                       - wrong_diagnosis
                       - fix_wont_work
@@ -385,12 +387,13 @@ paths:
                       - already_known
                       - doesnt_fit
                       - other
+                      - null
                     description: Why the run was not useful
-                    nullable: true
                   note:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The user's note about the run
-                    nullable: true
                   created_at:
                     type: string
                     description: When the feedback was first given

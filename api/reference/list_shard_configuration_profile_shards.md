@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_shard_configuration_profile_shards
 title: "List_shard_configuration_profile_shards"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Neki.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/branches/{branch}/configuration-profiles/{configuration_profile}/shards
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -371,27 +371,31 @@ paths:
                     type: integer
                     description: The maximum number of results per page
                   next_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The next page number, or null when this is the last page
-                    nullable: true
                   next_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The next page of results, or null when this is the last
                       page
-                    nullable: true
                   prev_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The previous page number, or null when this is the first
                       page
-                    nullable: true
                   prev_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The previous page of results, or null when this is the
                       first page
-                    nullable: true
                   total_count:
                     type: integer
                     description: The total number of matching results
@@ -410,9 +414,10 @@ paths:
                           type: string
                           description: The name of the shard
                         display_name:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The display name of the shard
-                          nullable: true
                         configuration_profile:
                           type: string
                           description: The name of the configuration profile

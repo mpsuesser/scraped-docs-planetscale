@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/duplicate_shard_configuration_profile
 title: "Duplicate_shard_configuration_profile"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Neki.
 ## OpenAPI
 
 ````yaml post /organizations/{organization}/databases/{database}/branches/{branch}/configuration-profiles/{configuration_profile}/duplicate
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -420,25 +420,30 @@ paths:
                     type: object
                     properties:
                       minimum_storage_bytes:
-                        type: integer
+                        type:
+                          - integer
+                          - 'null'
                         description: The minimum storage size in bytes
-                        nullable: true
                       maximum_storage_bytes:
-                        type: integer
+                        type:
+                          - integer
+                          - 'null'
                         description: The maximum storage size in bytes for autoscaling
-                        nullable: true
                       storage_autoscaling:
-                        type: boolean
+                        type:
+                          - boolean
+                          - 'null'
                         description: Whether storage autoscaling is enabled
-                        nullable: true
                       storage_iops:
-                        type: integer
+                        type:
+                          - integer
+                          - 'null'
                         description: The storage IOPS
-                        nullable: true
                       storage_throughput_mibs:
-                        type: integer
+                        type:
+                          - integer
+                          - 'null'
                         description: The storage throughput in MiB/s
-                        nullable: true
                     required:
                       - minimum_storage_bytes
                       - maximum_storage_bytes

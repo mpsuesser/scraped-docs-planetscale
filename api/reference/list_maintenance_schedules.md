@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_maintenance_schedules
 title: "List_maintenance_schedules"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ Available for Vitess and Postgres.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/maintenance-schedules
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -354,27 +354,31 @@ paths:
                     type: integer
                     description: The maximum number of results per page
                   next_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The next page number, or null when this is the last page
-                    nullable: true
                   next_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The next page of results, or null when this is the last
                       page
-                    nullable: true
                   prev_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The previous page number, or null when this is the first
                       page
-                    nullable: true
                   prev_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The previous page of results, or null when this is the
                       first page
-                    nullable: true
                   data:
                     type: array
                     items:
@@ -427,32 +431,38 @@ paths:
                           type: boolean
                           description: Whether the maintenance schedule is enabled
                         expires_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When a one-time maintenance schedule expires
-                          nullable: true
                         deadline_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The deadline for a required maintenance schedule
-                          nullable: true
                         required:
                           type: boolean
                           description: Whether the maintenance schedule is required
                         pending_vitess_version_update:
-                          type: boolean
+                          type:
+                            - boolean
+                            - 'null'
                           description: Whether there is a pending Vitess version update
-                          nullable: true
                         pending_vitess_version:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The pending Vitess version, if any
-                          nullable: true
                         pending_mysql_version_update:
-                          type: boolean
+                          type:
+                            - boolean
+                            - 'null'
                           description: Whether there is a pending MySQL version update
-                          nullable: true
                         pending_mysql_version:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The pending MySQL version, if any
-                          nullable: true
                       required:
                         - id
                         - name

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/reset_default_role
 title: "Reset_default_role"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Postgres.
 ## OpenAPI
 
 ````yaml post /organizations/{organization}/databases/{database}/branches/{branch}/roles/reset-default
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -351,16 +351,18 @@ paths:
                     type: string
                     description: The database connection string for private connections
                   public_access_host_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The public database host. Not affected by private-only
                       connection string settings. Null when the database only
                       accepts private connections.
-                    nullable: true
                   private_connection_service_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The service name to set up private connectivity
-                    nullable: true
                   username:
                     type: string
                     description: The database user name
@@ -368,9 +370,10 @@ paths:
                     type: string
                     description: The base username without branch routing suffix
                   password:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The plaintext password, available only after create
-                    nullable: true
                   database_name:
                     type: string
                     description: The database name
@@ -381,25 +384,30 @@ paths:
                     type: string
                     description: When the role was updated
                   deleted_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the role was deleted
-                    nullable: true
                   expires_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the role expires
-                    nullable: true
                   dropped_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the role was dropped
-                    nullable: true
                   disabled_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the role was disabled
-                    nullable: true
                   drop_failed:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: Error message available when dropping the role fails
-                    nullable: true
                   ready:
                     type: boolean
                     description: Whether the role is ready to accept connections
@@ -410,9 +418,10 @@ paths:
                     type: boolean
                     description: Whether the role is the default postgres user
                   ttl:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: Number of seconds before the credentials expire
-                    nullable: true
                   inherited_roles:
                     type: array
                     description: Database roles these credentials inherit
@@ -450,9 +459,10 @@ paths:
                         type: string
                         description: When the resource was last updated
                       deleted_at:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: When the resource was deleted, if deleted
-                        nullable: true
                     required:
                       - id
                       - name

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_keyspace_approval_requests
 title: "List_keyspace_approval_requests"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -36,7 +36,7 @@ This page covers Vitess.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/approval-requests
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -370,27 +370,31 @@ paths:
                     type: integer
                     description: The maximum number of results per page
                   next_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The next page number, or null when this is the last page
-                    nullable: true
                   next_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The next page of results, or null when this is the last
                       page
-                    nullable: true
                   prev_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The previous page number, or null when this is the first
                       page
-                    nullable: true
                   prev_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The previous page of results, or null when this is the
                       first page
-                    nullable: true
                   data:
                     type: array
                     items:
@@ -410,9 +414,10 @@ paths:
                           type: string
                           description: When the request expires
                         approved_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the request was approved
-                          nullable: true
                         created_at:
                           type: string
                           description: When the request was created
@@ -435,9 +440,10 @@ paths:
                               type: string
                               description: When the resource was last updated
                             deleted_at:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: When the resource was deleted, if deleted
-                              nullable: true
                           required:
                             - id
                             - name
@@ -461,7 +467,9 @@ paths:
                             - display_name
                             - avatar_url
                         approved_by:
-                          type: object
+                          type:
+                            - object
+                            - 'null'
                           properties:
                             id:
                               type: string
@@ -476,7 +484,6 @@ paths:
                             - id
                             - display_name
                             - avatar_url
-                          nullable: true
                       required:
                         - id
                         - action

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_organization_sso_changes
 title: "List_organization_sso_changes"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/sso/changes
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -373,17 +373,19 @@ paths:
                     type: boolean
                     description: Whether there is a previous page of results
                   cursor_start:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The ID of the first object in the current results, or null
                       when there are no results
-                    nullable: true
                   cursor_end:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The ID of the last object in the current results, or null
                       when there are no results
-                    nullable: true
                   data:
                     type: array
                     items:
@@ -411,12 +413,13 @@ paths:
                             - directory_sync
                           description: Where the identity provider data came from
                         identity_provider:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             The organization's current identity provider for
                             this source, such as Okta. Null for generic SAML,
                             OIDC, or SCIM providers.
-                          nullable: true
                         outcome:
                           type: string
                           enum:
@@ -431,50 +434,59 @@ paths:
                             What happened to the member's role. Team changes are
                             always changed.
                         previous_role:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             The member's role before the sync: admin, member,
                             analyst, or a custom role slug
-                          nullable: true
                         previous_role_name:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: Display name of the previous role
-                          nullable: true
                         resulting_role:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The member's role after the sync
-                          nullable: true
                         resulting_role_name:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: Display name of the resulting role
-                          nullable: true
                         role_attribute_key:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             Where the role was read from, such as
                             custom_attributes.planetscale_role or role.slug
-                          nullable: true
                         role_attribute_value:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             The value exactly as the identity provider sent it,
                             before matching
-                          nullable: true
                         role_attribute_missing:
                           type: boolean
                           description: >-
                             Whether the identity provider sent no
                             planetscale_role attribute
                         idp_groups:
-                          type: array
+                          type:
+                            - array
+                            - 'null'
                           items:
                             type: string
                           description: >-
                             Group names the identity provider sent, when the
                             role came from the WorkOS role
-                          nullable: true
                         team:
-                          type: object
+                          type:
+                            - object
+                            - 'null'
                           properties:
                             id:
                               type: string
@@ -489,7 +501,6 @@ paths:
                             - id
                             - name
                             - slug
-                          nullable: true
                         user:
                           type: object
                           properties:
@@ -522,11 +533,12 @@ paths:
                           type: string
                           description: Why the sync set this role or team, in plain words
                         reason_detail:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             A secondary detail to show muted under the reason,
                             such as an empty planetscale_role
-                          nullable: true
                         created_at:
                           type: string
                           description: When the sync happened

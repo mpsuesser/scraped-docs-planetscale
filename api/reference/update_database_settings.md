@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_database_settings
 title: "Update_database_settings"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ Available for Vitess and Postgres.
 ## OpenAPI
 
 ````yaml patch /organizations/{organization}/databases/{database}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -427,9 +427,10 @@ paths:
                     type: integer
                     description: The total number of database production branches
                   issues_count:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The total number of ongoing issues within a database
-                    nullable: true
                   multiple_admins_required_for_deletion:
                     type: boolean
                     description: If the database requires multiple admins for deletion
@@ -494,11 +495,14 @@ paths:
                           Whether the region is shared, or private to the
                           organization (single or managed)
                       available:
-                        type: boolean
+                        type:
+                          - boolean
+                          - 'null'
                         description: Whether new databases can be created in the region
-                        nullable: true
                       availability_zones:
-                        type: array
+                        type:
+                          - array
+                          - 'null'
                         items:
                           type: object
                           properties:
@@ -508,11 +512,12 @@ paths:
                                 Provider availability zone name in the account
                                 where the database is deployed (e.g. us-east-1a)
                             id:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: >-
                                 Provider availability zone ID when available
                                 (e.g. AWS use1-az1).
-                              nullable: true
                             default:
                               type: boolean
                               description: >-
@@ -523,7 +528,6 @@ paths:
                             - name
                             - id
                             - default
-                        nullable: true
                     required:
                       - id
                       - provider
@@ -598,11 +602,12 @@ paths:
                     type: boolean
                     description: Whether foreign key constraints are enabled
                   automatic_migrations:
-                    type: boolean
+                    type:
+                      - boolean
+                      - 'null'
                     description: >-
                       Whether to automatically manage Rails migrations during
                       deploy requests.
-                    nullable: true
                   restrict_branch_region:
                     type: boolean
                     description: Whether to restrict branch creation to one region
@@ -624,13 +629,15 @@ paths:
                     type: boolean
                     description: Whether web console is enabled for production branches
                   migration_table_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: Table name to use for copying schema migration data.
-                    nullable: true
                   migration_framework:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: Framework used for applying migrations.
-                    nullable: true
                   created_at:
                     type: string
                     description: When the database was created
@@ -638,9 +645,10 @@ paths:
                     type: string
                     description: When the database was last updated
                   schema_last_updated_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the default branch schema was last changed.
-                    nullable: true
                   kind:
                     type: string
                     enum:
@@ -649,13 +657,14 @@ paths:
                       - neki
                     description: The kind of database
                   encryption_key_id:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       Beta: the ARN of the multi-region KMS key that encrypts
                       the database's backups and EBS volumes (on Metal, backups
                       only)
                     x-experimental: true
-                    nullable: true
                 required:
                   - id
                   - url

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_organization_teams
 title: "List_organization_teams"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/teams
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -352,27 +352,31 @@ paths:
                     type: integer
                     description: The maximum number of results per page
                   next_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The next page number, or null when this is the last page
-                    nullable: true
                   next_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The next page of results, or null when this is the last
                       page
-                    nullable: true
                   prev_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The previous page number, or null when this is the first
                       page
-                    nullable: true
                   prev_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The previous page of results, or null when this is the
                       first page
-                    nullable: true
                   total_count:
                     type: integer
                     description: The total number of matching results
@@ -418,9 +422,10 @@ paths:
                                 type: string
                                 description: The display name of the user
                               name:
-                                type: string
+                                type:
+                                  - string
+                                  - 'null'
                                 description: The name of the user
-                                nullable: true
                               email:
                                 type: string
                                 description: The email of the user
@@ -439,7 +444,9 @@ paths:
                                   Whether or not the user has configured two
                                   factor authentication
                               default_organization:
-                                type: object
+                                type:
+                                  - object
+                                  - 'null'
                                 properties:
                                   id:
                                     type: string
@@ -454,36 +461,40 @@ paths:
                                     type: string
                                     description: When the resource was last updated
                                   deleted_at:
-                                    type: string
+                                    type:
+                                      - string
+                                      - 'null'
                                     description: When the resource was deleted, if deleted
-                                    nullable: true
                                 required:
                                   - id
                                   - name
                                   - created_at
                                   - updated_at
                                   - deleted_at
-                                nullable: true
                               sso:
-                                type: boolean
+                                type:
+                                  - boolean
+                                  - 'null'
                                 description: Whether or not the user is managed by SSO.
-                                nullable: true
                               managed:
-                                type: boolean
+                                type:
+                                  - boolean
+                                  - 'null'
                                 description: >-
                                   Whether or not the user is managed by an
                                   authentication provider.
-                                nullable: true
                               directory_managed:
-                                type: boolean
+                                type:
+                                  - boolean
+                                  - 'null'
                                 description: >-
                                   Whether or not the user is managed by a SSO
                                   directory.
-                                nullable: true
                               email_verified:
-                                type: boolean
+                                type:
+                                  - boolean
+                                  - 'null'
                                 description: Whether or not the user is verified by email.
-                                nullable: true
                             required:
                               - id
                               - display_name
@@ -554,9 +565,10 @@ paths:
                           type: string
                           description: When the team was last updated
                         description:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The description of the team
-                          nullable: true
                         managed:
                           type: boolean
                           description: >-

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_auth_attempt_export
 title: "Create_auth_attempt_export"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml post /organizations/{organization}/auth-attempt-exports
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -408,40 +408,47 @@ paths:
                     type: object
                     properties:
                       source_ips:
-                        type: array
+                        type:
+                          - array
+                          - 'null'
                         description: Source IP addresses or CIDR ranges
                         items:
                           type: string
-                        nullable: true
                       branches:
-                        type: array
+                        type:
+                          - array
+                          - 'null'
                         description: Branch public IDs or database/branch names
                         items:
                           type: string
-                        nullable: true
                       outcomes:
-                        type: array
+                        type:
+                          - array
+                          - 'null'
                         description: Authentication outcomes
                         items:
                           type: string
                           enum:
                             - allow
                             - deny
-                        nullable: true
                       usernames:
-                        type: array
+                        type:
+                          - array
+                          - 'null'
                         description: Authentication usernames
                         items:
                           type: string
-                        nullable: true
                       startup_databases:
-                        type: array
+                        type:
+                          - array
+                          - 'null'
                         description: Startup database names
                         items:
                           type: string
-                        nullable: true
                       failure_reasons:
-                        type: array
+                        type:
+                          - array
+                          - 'null'
                         description: Public authentication failure reasons
                         items:
                           type: string
@@ -451,9 +458,10 @@ paths:
                             - authorization_failed
                             - ip_not_allowed
                             - other
-                        nullable: true
                       backend_routes:
-                        type: array
+                        type:
+                          - array
+                          - 'null'
                         description: Authentication backend routes
                         items:
                           type: string
@@ -462,7 +470,6 @@ paths:
                             - pgbouncer
                             - vtgate
                             - unknown
-                        nullable: true
                   format:
                     type: string
                     enum:
@@ -479,41 +486,49 @@ paths:
                     type: string
                     description: When the export was created
                   started_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When export execution first started
-                    nullable: true
                   generated_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When export generation started
-                    nullable: true
                   finished_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When export generation finished
-                    nullable: true
                   expires_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the generated artifact expires
-                    nullable: true
                   expired:
                     type: boolean
                     description: Whether access to the generated artifact has expired
                   failure_reason:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     enum:
                       - query_too_large
                       - too_large
                       - generation_failed
                       - storage_failed
+                      - null
                     description: The stable failure reason when failed
-                    nullable: true
                   failure_detail:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: A sanitized explanation of the failure when failed
-                    nullable: true
                   recovery_hint:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: Actionable recovery guidance when failed or expired
-                    nullable: true
                 required:
                   - type
                   - id

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/promote_branch
 title: "Promote_branch"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ Available for Vitess, Neki, and Postgres.
 ## OpenAPI
 
 ````yaml post /organizations/{organization}/databases/{database}/branches/{branch}/promote
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -372,19 +372,22 @@ paths:
                     type: string
                     description: When the branch was last updated
                   deleted_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the branch was deleted
-                    nullable: true
                   restore_checklist_completed_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       When a user last marked a backup restore checklist as
                       completed
-                    nullable: true
                   schema_last_updated_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the schema for the branch was last updated
-                    nullable: true
                   kind:
                     type: string
                     enum:
@@ -393,13 +396,15 @@ paths:
                       - neki
                     description: The kind of branch
                   mysql_address:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The MySQL address for the branch
-                    nullable: true
                   mysql_edge_address:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The address of the MySQL provider for the branch
-                    nullable: true
                   state:
                     type: string
                     enum:
@@ -410,51 +415,60 @@ paths:
                       - ready
                     description: The current state of the branch
                   direct_vtgate:
-                    type: boolean
+                    type:
+                      - boolean
+                      - 'null'
                     description: >-
                       True if the branch allows passwords to connect directly to
                       a vtgate, bypassing load balancers
-                    nullable: true
                   vtgate_size:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The size of the vtgate cluster for the branch
-                    nullable: true
                   vtgate_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The public SKU representing the VTGate size
-                    nullable: true
                   vtgate_count:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The number of vtgate instances in the branch
-                    nullable: true
                   vtgate_autoscaling:
-                    type: boolean
+                    type:
+                      - boolean
+                      - 'null'
                     description: Whether VTGate autoscaling is enabled
-                    nullable: true
                   vtgate_max_count:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The maximum number of VTGate instances when autoscaling is
                       enabled
-                    nullable: true
                   vtgate_target_cpu_utilization:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The target CPU utilization for VTGate autoscaling
-                    nullable: true
                   cluster_name:
                     type: string
                     description: The SKU representing the branch's cluster size
                   cluster_iops:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: IOPS for the cluster
-                    nullable: true
                   ready:
                     type: boolean
                     description: Whether or not the branch is ready to serve queries
                   schema_ready:
-                    type: boolean
+                    type:
+                      - boolean
+                      - 'null'
                     description: Whether or not the schema is ready for queries
-                    nullable: true
                   metal:
                     type: boolean
                     description: Whether or not this is a metal database
@@ -471,9 +485,10 @@ paths:
                     type: boolean
                     description: Whether or not the branch is sharded
                   shard_count:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The number of shards in the branch
-                    nullable: true
                   keyspace_count:
                     type: integer
                     description: The number of keyspaces in the branch
@@ -481,7 +496,9 @@ paths:
                     type: boolean
                     description: Whether or not the branch has a stale schema
                   actor:
-                    type: object
+                    type:
+                      - object
+                      - 'null'
                     properties:
                       id:
                         type: string
@@ -496,9 +513,10 @@ paths:
                       - id
                       - display_name
                       - avatar_url
-                    nullable: true
                   restored_from_branch:
-                    type: object
+                    type:
+                      - object
+                      - 'null'
                     properties:
                       id:
                         type: string
@@ -513,16 +531,16 @@ paths:
                         type: string
                         description: When the resource was last updated
                       deleted_at:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: When the resource was deleted, if deleted
-                        nullable: true
                     required:
                       - id
                       - name
                       - created_at
                       - updated_at
                       - deleted_at
-                    nullable: true
                   private_edge_connectivity:
                     type: boolean
                     description: True if private connections are enabled
@@ -588,11 +606,14 @@ paths:
                           Whether the region is shared, or private to the
                           organization (single or managed)
                       available:
-                        type: boolean
+                        type:
+                          - boolean
+                          - 'null'
                         description: Whether new databases can be created in the region
-                        nullable: true
                       availability_zones:
-                        type: array
+                        type:
+                          - array
+                          - 'null'
                         items:
                           type: object
                           properties:
@@ -602,11 +623,12 @@ paths:
                                 Provider availability zone name in the account
                                 where the database is deployed (e.g. us-east-1a)
                             id:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: >-
                                 Provider availability zone ID when available
                                 (e.g. AWS use1-az1).
-                              nullable: true
                             default:
                               type: boolean
                               description: >-
@@ -617,7 +639,6 @@ paths:
                             - name
                             - id
                             - default
-                        nullable: true
                     required:
                       - id
                       - provider
@@ -632,30 +653,34 @@ paths:
                       - neki_supported
                       - tenancy
                   parent_branch:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The name of the parent branch from which the branch was
                       created
-                    nullable: true
                   encryption_key_id:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       Beta: for PostgreSQL branches, the ARN of the multi-region
                       KMS key that encrypts the database's backups and EBS
                       volumes (on Metal, backups only)
                     x-experimental: true
-                    nullable: true
                   default_configuration_profile:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The name of the default configuration profile for a Neki
                       branch
-                    nullable: true
                   vtgate_options:
-                    type: object
+                    type:
+                      - object
+                      - 'null'
                     additionalProperties: true
                     description: VTGate configuration options
-                    nullable: true
                 required:
                   - id
                   - name

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_dedicated_read_replica_change_requests
 title: "List_dedicated_read_replica_change_requests"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Postgres.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/branches/{branch}/dedicated-read-replica-changes
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -380,27 +380,31 @@ paths:
                     type: integer
                     description: The maximum number of results per page
                   next_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The next page number, or null when this is the last page
-                    nullable: true
                   next_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The next page of results, or null when this is the last
                       page
-                    nullable: true
                   prev_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The previous page number, or null when this is the first
                       page
-                    nullable: true
                   prev_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The previous page of results, or null when this is the
                       first page
-                    nullable: true
                   data:
                     type: array
                     items:
@@ -434,35 +438,42 @@ paths:
                           additionalProperties: true
                           description: The new parameters
                         minimum_storage_bytes:
-                          type: integer
+                          type:
+                            - integer
+                            - 'null'
                           description: The new minimum storage size in bytes
-                          nullable: true
                         maximum_storage_bytes:
-                          type: integer
+                          type:
+                            - integer
+                            - 'null'
                           description: The new maximum storage size in bytes
-                          nullable: true
                         storage_autoscaling:
-                          type: boolean
+                          type:
+                            - boolean
+                            - 'null'
                           description: Whether storage autoscaling is enabled
-                          nullable: true
                         storage_type:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           enum:
                             - gp3
                             - io2
                             - pd_ssd
                             - hyperdisk_balanced
                             - premium_v2_lrs
+                            - null
                           description: The new storage type
-                          nullable: true
                         storage_iops:
-                          type: integer
+                          type:
+                            - integer
+                            - 'null'
                           description: The new storage IOPS
-                          nullable: true
                         storage_throughput_mibs:
-                          type: integer
+                          type:
+                            - integer
+                            - 'null'
                           description: The new storage throughput in MiB/s
-                          nullable: true
                         previous_cluster_name:
                           type: string
                           description: The previous cluster size SKU
@@ -480,37 +491,45 @@ paths:
                           additionalProperties: true
                           description: The previous parameters
                         previous_minimum_storage_bytes:
-                          type: integer
+                          type:
+                            - integer
+                            - 'null'
                           description: The previous minimum storage size in bytes
-                          nullable: true
                         previous_maximum_storage_bytes:
-                          type: integer
+                          type:
+                            - integer
+                            - 'null'
                           description: The previous maximum storage size in bytes
-                          nullable: true
                         previous_storage_autoscaling:
-                          type: boolean
+                          type:
+                            - boolean
+                            - 'null'
                           description: Whether storage autoscaling was previously enabled
-                          nullable: true
                         previous_storage_type:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The previous storage type
-                          nullable: true
                         previous_storage_iops:
-                          type: integer
+                          type:
+                            - integer
+                            - 'null'
                           description: The previous storage IOPS
-                          nullable: true
                         previous_storage_throughput_mibs:
-                          type: integer
+                          type:
+                            - integer
+                            - 'null'
                           description: The previous storage throughput in MiB/s
-                          nullable: true
                         started_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the change started
-                          nullable: true
                         completed_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the change completed
-                          nullable: true
                         created_at:
                           type: string
                           description: When the change request was created
@@ -549,9 +568,10 @@ paths:
                               type: string
                               description: When the resource was last updated
                             deleted_at:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: When the resource was deleted, if deleted
-                              nullable: true
                           required:
                             - id
                             - name

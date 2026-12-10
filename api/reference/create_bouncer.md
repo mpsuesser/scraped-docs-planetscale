@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_bouncer
 title: "Create_bouncer"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Postgres.
 ## OpenAPI
 
 ````yaml post /organizations/{organization}/databases/{database}/branches/{branch}/bouncers
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -348,7 +348,9 @@ paths:
                   type: integer
                   description: The number of replica servers per cell
                 replicas_per_zone:
-                  type: array
+                  type:
+                    - array
+                    - 'null'
                   items:
                     type: object
                     properties:
@@ -367,7 +369,6 @@ paths:
                     list replaces the counts for those zones; [] clears every
                     count; omitted or null leaves them unchanged.
                   x-experimental: true
-                  nullable: true
                 dedicated_read_replica_id:
                   type: string
                   description: >-
@@ -423,7 +424,9 @@ paths:
                     type: integer
                     description: The count of replicas in each cell
                   replicas_per_zone:
-                    type: array
+                    type:
+                      - array
+                      - 'null'
                     items:
                       type: object
                       properties:
@@ -437,7 +440,6 @@ paths:
                         - zone
                         - replicas
                     x-experimental: true
-                    nullable: true
                   created_at:
                     type: string
                     description: When the bouncer was created
@@ -445,9 +447,10 @@ paths:
                     type: string
                     description: When the bouncer was updated
                   deleted_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the bouncer was deleted
-                    nullable: true
                   actor:
                     type: object
                     properties:
@@ -480,9 +483,10 @@ paths:
                         type: string
                         description: When the resource was last updated
                       deleted_at:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: When the resource was deleted, if deleted
-                        nullable: true
                     required:
                       - id
                       - name
@@ -495,9 +499,10 @@ paths:
                       type: object
                       properties:
                         id:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The ID of the parameter
-                          nullable: true
                         name:
                           type: string
                           description: The name of the parameter
@@ -520,9 +525,10 @@ paths:
                             Whether the parameter is internal and cannot be
                             changed
                         category:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The category of the parameter
-                          nullable: true
                         description:
                           type: string
                           description: The description of the parameter
@@ -539,66 +545,76 @@ paths:
                             - time
                           description: The type of the parameter
                         default_value:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The default value of the parameter
-                          nullable: true
                         disabled:
                           type: boolean
                           description: Whether the parameter is disabled
                         requires_update:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           enum:
                             - cluster
+                            - null
                           description: >-
                             The update required before the parameter can be
                             configured
-                          nullable: true
                         value:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The configured value of the parameter
-                          nullable: true
                         required:
                           type: boolean
                           description: Whether the parameter is required
                         created_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the parameter was created
-                          nullable: true
                         updated_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the parameter was last updated
-                          nullable: true
                         restart:
                           type: boolean
                           description: >-
                             Whether processes require a server restart after the
                             parameter changes
                         max:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             The maximum value of the parameter, e.g. `800` or
                             `1h`
-                          nullable: true
                         min:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             The minimum value of the parameter, e.g. `0` or
                             `1ms`
-                          nullable: true
                         options:
-                          type: array
+                          type:
+                            - array
+                            - 'null'
                           description: >-
                             Options, including disabled ones, for the parameter
                             value. Null means unset
                           items:
                             type: string
-                          nullable: true
                         units:
-                          type: array
+                          type:
+                            - array
+                            - 'null'
                           description: The units of the parameter value
                           items:
                             type: string
-                          nullable: true
                         url:
                           type: string
                           description: The URL of the parameter

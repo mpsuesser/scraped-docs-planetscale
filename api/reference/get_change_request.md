@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_change_request
 title: "Get_change_request"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/branches/{branch}/change-requests/{id}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -369,13 +369,15 @@ paths:
                     type: boolean
                     description: Whether the change request can be deleted
                   started_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The time the change request started
-                    nullable: true
                   completed_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The time the change request completed
-                    nullable: true
                   created_at:
                     type: string
                     description: The time the change request was created
@@ -399,9 +401,10 @@ paths:
                       - display_name
                       - avatar_url
                   target_id:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The ID of the resource being changed
-                    nullable: true
                   target_type:
                     type: string
                     enum:
@@ -416,229 +419,282 @@ paths:
                     type: string
                     description: The name of the resource being changed
                   admin_size:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The name of the admin size SKU
-                    nullable: true
                   admin_size_display_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The display name of the admin size SKU
-                    nullable: true
                   parameters:
-                    type: object
+                    type:
+                      - object
+                      - 'null'
                     additionalProperties: true
                     description: The parameters requested for the target resource
-                    nullable: true
                   previous_admin_size:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The previous name of the admin size SKU
-                    nullable: true
                   previous_admin_size_display_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The previous display name of the admin size SKU
-                    nullable: true
                   previous_parameters:
-                    type: object
+                    type:
+                      - object
+                      - 'null'
                     additionalProperties: true
                     description: The target resource parameters before the change
-                    nullable: true
                   replicas:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The number of replicas
-                    nullable: true
                   previous_replicas:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The previous number of replicas
-                    nullable: true
                   cluster_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The SKU representing the external sidecar size
-                    nullable: true
                   cluster_display_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The display name of the cluster size SKU
-                    nullable: true
                   previous_cluster_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The SKU representing the previous external sidecar size
-                    nullable: true
                   previous_cluster_display_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The previous display name of the cluster size SKU
-                    nullable: true
                   router_size:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The name of the router size SKU
-                    nullable: true
                   router_size_display_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The display name of the router size SKU
-                    nullable: true
                   replicas_per_cell:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The number of replicas in each cell
-                    nullable: true
                   autoscaling:
-                    type: boolean
+                    type:
+                      - boolean
+                      - 'null'
                     description: Whether the router scales horizontally within each cell
-                    nullable: true
                   max_replicas_per_cell:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The maximum number of replicas in each cell when
                       autoscaling
-                    nullable: true
                   target_cpu_utilization:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The target average CPU utilization percentage when
                       autoscaling, one of 40, 50, 60 or 70
-                    nullable: true
                   previous_router_size:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The previous name of the router size SKU
-                    nullable: true
                   previous_router_size_display_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The previous display name of the router size SKU
-                    nullable: true
                   previous_replicas_per_cell:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The previous number of replicas in each cell
-                    nullable: true
                   previous_autoscaling:
-                    type: boolean
+                    type:
+                      - boolean
+                      - 'null'
                     description: The previous autoscaling state of the router
-                    nullable: true
                   previous_max_replicas_per_cell:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The previous maximum number of replicas in each cell
-                    nullable: true
                   previous_target_cpu_utilization:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The previous target average CPU utilization percentage
-                    nullable: true
                   name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The name of the configuration profile
-                    nullable: true
                   previous_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The previous name of the configuration profile
-                    nullable: true
                   cluster_size:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The name of the cluster size SKU
-                    nullable: true
                   metal:
-                    type: boolean
+                    type:
+                      - boolean
+                      - 'null'
                     description: Whether the cluster size SKU uses metal instances
-                    nullable: true
                   cluster_rank:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The display order of the cluster size SKU
-                    nullable: true
                   shards:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The number of shards
-                    nullable: true
                   postgres_image_version:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The PostgreSQL image
-                    nullable: true
                   storage:
-                    type: object
+                    type:
+                      - object
+                      - 'null'
                     properties:
                       minimum_storage_bytes:
-                        type: integer
+                        type:
+                          - integer
+                          - 'null'
                         description: The minimum storage size in bytes
-                        nullable: true
                       maximum_storage_bytes:
-                        type: integer
+                        type:
+                          - integer
+                          - 'null'
                         description: The maximum storage size in bytes for autoscaling
-                        nullable: true
                       storage_autoscaling:
-                        type: boolean
+                        type:
+                          - boolean
+                          - 'null'
                         description: Whether storage autoscaling is enabled
-                        nullable: true
                       storage_iops:
-                        type: integer
+                        type:
+                          - integer
+                          - 'null'
                         description: The storage IOPS
-                        nullable: true
                       storage_throughput_mibs:
-                        type: integer
+                        type:
+                          - integer
+                          - 'null'
                         description: The storage throughput in MiB/s
-                        nullable: true
                     required:
                       - minimum_storage_bytes
                       - maximum_storage_bytes
                       - storage_autoscaling
                       - storage_iops
                       - storage_throughput_mibs
-                    nullable: true
                   previous_cluster_size:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The previous name of the cluster size SKU
-                    nullable: true
                   previous_metal:
-                    type: boolean
+                    type:
+                      - boolean
+                      - 'null'
                     description: Whether the previous cluster size SKU used metal instances
-                    nullable: true
                   previous_cluster_rank:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The previous display order of the cluster size SKU
-                    nullable: true
                   previous_shards:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The previous number of shards
-                    nullable: true
                   previous_postgres_image_version:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The previous PostgreSQL image
-                    nullable: true
                   previous_storage:
-                    type: object
+                    type:
+                      - object
+                      - 'null'
                     properties:
                       minimum_storage_bytes:
-                        type: integer
+                        type:
+                          - integer
+                          - 'null'
                         description: The minimum storage size in bytes
-                        nullable: true
                       maximum_storage_bytes:
-                        type: integer
+                        type:
+                          - integer
+                          - 'null'
                         description: The maximum storage size in bytes for autoscaling
-                        nullable: true
                       storage_autoscaling:
-                        type: boolean
+                        type:
+                          - boolean
+                          - 'null'
                         description: Whether storage autoscaling is enabled
-                        nullable: true
                       storage_iops:
-                        type: integer
+                        type:
+                          - integer
+                          - 'null'
                         description: The storage IOPS
-                        nullable: true
                       storage_throughput_mibs:
-                        type: integer
+                        type:
+                          - integer
+                          - 'null'
                         description: The storage throughput in MiB/s
-                        nullable: true
                     required:
                       - minimum_storage_bytes
                       - maximum_storage_bytes
                       - storage_autoscaling
                       - storage_iops
                       - storage_throughput_mibs
-                    nullable: true
                   bouncer_size:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The name of the bouncer size SKU
-                    nullable: true
                   bouncer_size_display_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The display name of the bouncer size SKU
-                    nullable: true
                   bouncer_rank:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The display order of the bouncer size SKU
-                    nullable: true
                   replicas_per_zone:
-                    type: array
+                    type:
+                      - array
+                      - 'null'
                     items:
                       type: object
                       properties:
@@ -652,29 +708,35 @@ paths:
                         - zone
                         - replicas
                     x-experimental: true
-                    nullable: true
                   target:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     enum:
                       - primary
                       - replica
                       - replica_az_affinity
+                      - null
                     description: The type of server the bouncer targets
-                    nullable: true
                   previous_bouncer_size:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The previous name of the bouncer size SKU
-                    nullable: true
                   previous_bouncer_size_display_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The previous display name of the bouncer size SKU
-                    nullable: true
                   previous_bouncer_rank:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The previous display order of the bouncer size SKU
-                    nullable: true
                   previous_replicas_per_zone:
-                    type: array
+                    type:
+                      - array
+                      - 'null'
                     items:
                       type: object
                       properties:
@@ -688,15 +750,16 @@ paths:
                         - zone
                         - replicas
                     x-experimental: true
-                    nullable: true
                   previous_target:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     enum:
                       - primary
                       - replica
                       - replica_az_affinity
+                      - null
                     description: The previous type of server the bouncer targets
-                    nullable: true
                 required:
                   - type
                   - id

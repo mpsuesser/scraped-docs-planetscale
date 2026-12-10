@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_vtctld_operation
 title: "Get_vtctld_operation"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Vitess.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/branches/{branch}/vtctld/operations/{id}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -362,11 +362,12 @@ paths:
                     type: string
                     description: When the operation was created
                   completed_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       When the operation completed, or null while it is still
                       running
-                    nullable: true
                   state:
                     type: string
                     enum:

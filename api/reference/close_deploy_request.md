@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/close_deploy_request
 title: "Close_deploy_request"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Vitess.
 ## OpenAPI
 
 ````yaml patch /organizations/{organization}/databases/{database}/deploy-requests/{number}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -372,7 +372,9 @@ paths:
                       - display_name
                       - avatar_url
                   closed_by:
-                    type: object
+                    type:
+                      - object
+                      - 'null'
                     properties:
                       id:
                         type: string
@@ -387,7 +389,6 @@ paths:
                       - id
                       - display_name
                       - avatar_url
-                    nullable: true
                   branch:
                     type: string
                     description: The name of the branch the deploy request was created from
@@ -398,7 +399,9 @@ paths:
                     type: boolean
                     description: Whether or not the deploy request branch was deleted
                   branch_deleted_by:
-                    type: object
+                    type:
+                      - object
+                      - 'null'
                     properties:
                       id:
                         type: string
@@ -413,11 +416,11 @@ paths:
                       - id
                       - display_name
                       - avatar_url
-                    nullable: true
                   branch_deleted_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the deploy request branch was deleted
-                    nullable: true
                   into_branch:
                     type: string
                     description: >-
@@ -499,45 +502,53 @@ paths:
                         type: string
                         description: When the deployment was created
                       cutover_at:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: When the cutover for the deployment was initiated
-                        nullable: true
                       cutover_expiring:
                         type: boolean
                         description: Whether or not the deployment cutover will expire soon
                       deploy_check_errors:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: Deploy check errors for the deployment.
-                        nullable: true
                       finished_at:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: When the deployment was finished
-                        nullable: true
                       force_cutover_requested_at:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: When force cutover was triggered for the deployment
-                        nullable: true
                       retry_requested:
                         type: boolean
                         description: >-
                           Whether a retry of failed operations was requested
                           within the retry window
                       retry_requested_at:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: When a retry of failed operations was last requested
-                        nullable: true
                       queued_at:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: When the deployment was queued
-                        nullable: true
                       ready_to_cutover_at:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: When the deployment was ready for cutover
-                        nullable: true
                       started_at:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: When the deployment was started
-                        nullable: true
                       state:
                         type: string
                         enum:
@@ -563,9 +574,10 @@ paths:
                           - error
                         description: The state the deployment is in
                       submitted_at:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: When the deployment was submitted
-                        nullable: true
                       updated_at:
                         type: string
                         description: When the deployment was last updated
@@ -618,21 +630,24 @@ paths:
                               type: string
                               description: The operation name of the deploy operation
                             eta_seconds:
-                              type: number
+                              type:
+                                - number
+                                - 'null'
                               description: >-
                                 The estimated seconds until completion for the
                                 deploy operation
-                              nullable: true
                             progress_percentage:
-                              type: number
+                              type:
+                                - number
+                                - 'null'
                               description: The percent completion for the deploy operation
-                              nullable: true
                             deploy_error_docs_url:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: >-
                                 A link to documentation explaining the deploy
                                 error, if present
-                              nullable: true
                             ddl_statement:
                               type: string
                               description: The DDL statement for the deploy operation
@@ -648,9 +663,10 @@ paths:
                               type: string
                               description: When the deploy operation was last updated
                             throttled_at:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: When the deploy operation was last throttled
-                              nullable: true
                             can_drop_data:
                               type: boolean
                               description: >-
@@ -667,38 +683,44 @@ paths:
                                 Whether or not the table modified by the deploy
                                 operation was recently used
                             table_recently_used_at:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: >-
                                 When the table modified by the deploy operation
                                 was last used
-                              nullable: true
                             removed_foreign_key_names:
-                              type: array
+                              type:
+                                - array
+                                - 'null'
                               items:
                                 type: string
                               description: Names of foreign keys removed by this operation
-                              nullable: true
                             deploy_errors:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: Deploy errors for the deploy operation
-                              nullable: true
                             lock_failure_phase:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               enum:
                                 - copy_start
                                 - cut_over
                                 - foreign_key_shadow
+                                - null
                               description: >-
                                 The phase that failed waiting on a table lock:
                                 copy_start, cut_over or foreign_key_shadow. Null
                                 when the failure was not a lock wait timeout
-                              nullable: true
                             locked_table:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: >-
                                 The table the failed lock wait was for. Null
                                 when the failure was not a lock wait timeout
-                              nullable: true
                           required:
                             - id
                             - state
@@ -744,30 +766,34 @@ paths:
                                     type: string
                                     description: The deploy error message
                                   docs_url:
-                                    type: string
+                                    type:
+                                      - string
+                                      - 'null'
                                     description: >-
                                       A link to documentation explaining the
                                       deploy error, if present
-                                    nullable: true
                                   lock_failure_phase:
-                                    type: string
+                                    type:
+                                      - string
+                                      - 'null'
                                     enum:
                                       - copy_start
                                       - cut_over
                                       - foreign_key_shadow
+                                      - null
                                     description: >-
                                       The phase that failed waiting on a table
                                       lock: copy_start, cut_over or
                                       foreign_key_shadow. Null when the failure
                                       was not a lock wait timeout
-                                    nullable: true
                                   locked_table:
-                                    type: string
+                                    type:
+                                      - string
+                                      - 'null'
                                     description: >-
                                       The table the failed lock wait was for.
                                       Null when the failure was not a lock wait
                                       timeout
-                                    nullable: true
                                 required:
                                   - shard
                                   - message
@@ -780,11 +806,12 @@ paths:
                                 The DDL statement for the deploy operation
                                 summary
                             eta_seconds:
-                              type: integer
+                              type:
+                                - integer
+                                - 'null'
                               description: >-
                                 The estimated seconds until completion for the
                                 deploy operation summary
-                              nullable: true
                             keyspace_name:
                               type: string
                               description: >-
@@ -820,17 +847,19 @@ paths:
                                 The name of the table modifed by the deploy
                                 operation summary
                             table_recently_used_at:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: >-
                                 When the table modified by the deploy operation
                                 summary was last used
-                              nullable: true
                             throttled_at:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: >-
                                 When the deploy operation summary was last
                                 throttled
-                              nullable: true
                             removed_foreign_key_names:
                               type: array
                               description: >-
@@ -889,17 +918,19 @@ paths:
                                       - error
                                     description: The state of the deploy operation
                                   progress_percentage:
-                                    type: number
+                                    type:
+                                      - number
+                                      - 'null'
                                     description: >-
                                       The percent completion for the deploy
                                       operation
-                                    nullable: true
                                   eta_seconds:
-                                    type: integer
+                                    type:
+                                      - integer
+                                      - 'null'
                                     description: >-
                                       The estimated seconds until completion for
                                       the deploy operation
-                                    nullable: true
                                 required:
                                   - id
                                   - shard
@@ -948,19 +979,23 @@ paths:
                           type: object
                           additionalProperties: true
                       throttler_configurations:
-                        type: object
+                        type:
+                          - object
+                          - 'null'
                         additionalProperties: true
                         description: Deployment throttling configurations.
-                        nullable: true
                       deployment_revert_request:
-                        type: object
+                        type:
+                          - object
+                          - 'null'
                         additionalProperties: true
                         description: >-
                           The request to revert the schema operations in this
                           deployment
-                        nullable: true
                       actor:
-                        type: object
+                        type:
+                          - object
+                          - 'null'
                         properties:
                           id:
                             type: string
@@ -975,9 +1010,10 @@ paths:
                           - id
                           - display_name
                           - avatar_url
-                        nullable: true
                       cutover_actor:
-                        type: object
+                        type:
+                          - object
+                          - 'null'
                         properties:
                           id:
                             type: string
@@ -992,9 +1028,10 @@ paths:
                           - id
                           - display_name
                           - avatar_url
-                        nullable: true
                       cancelled_actor:
-                        type: object
+                        type:
+                          - object
+                          - 'null'
                         properties:
                           id:
                             type: string
@@ -1009,20 +1046,21 @@ paths:
                           - id
                           - display_name
                           - avatar_url
-                        nullable: true
                       schema_last_updated_at:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: When the schema was last updated for the deployment
-                        nullable: true
                       table_locked:
                         type: boolean
                         description: Whether or not the deployment has a table locked
                       locked_table_name:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: >-
                           The name of the table that is locked by the
                           deployment.
-                        nullable: true
                       instant_ddl:
                         type: boolean
                         description: >-
@@ -1039,11 +1077,12 @@ paths:
                           Whether the deploy queue for the target branch is
                           currently paused
                       queue_pause_reason:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: >-
                           A human-readable reason the deploy queue is paused, if
                           known
-                        nullable: true
                     required:
                       - id
                       - auto_cutover
@@ -1097,13 +1136,15 @@ paths:
                     type: string
                     description: When the deploy request was last updated
                   closed_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the deploy request was closed
-                    nullable: true
                   deployed_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the deploy request was deployed
-                    nullable: true
                 required:
                   - id
                   - number

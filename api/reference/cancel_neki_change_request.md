@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/cancel_neki_change_request
 title: "Cancel_neki_change_request"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Neki.
 ## OpenAPI
 
 ````yaml delete /organizations/{organization}/databases/{database}/branches/{branch}/neki-changes/{id}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.

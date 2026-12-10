@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_keyspace_config_change_request
 title: "Create_keyspace_config_change_request"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -34,7 +34,7 @@ This page covers Vitess.
 ## OpenAPI
 
 ````yaml post /organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/config-changes
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -403,17 +403,20 @@ paths:
                     additionalProperties: true
                     description: The new option values
                   error_message:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: Error message if the change failed
-                    nullable: true
                   started_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the config change started applying
-                    nullable: true
                   completed_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the config change completed
-                    nullable: true
                   created_at:
                     type: string
                     description: When the config change request was created
@@ -421,15 +424,17 @@ paths:
                     type: string
                     description: When the config change request was last updated
                   keyspace_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The keyspace name for keyspace-level config changes
-                    nullable: true
                   queued_until:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       When the config change is expected to be applied (only set
                       when queued)
-                    nullable: true
                   actor:
                     type: object
                     properties:

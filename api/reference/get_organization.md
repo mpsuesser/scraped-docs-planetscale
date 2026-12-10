@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_organization
 title: "Get_organization"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml get /organizations/{organization}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -363,18 +363,20 @@ paths:
                       Whether or not the organization has managed tenancy
                       enabled
                   has_past_due_invoices:
-                    type: boolean
+                    type:
+                      - boolean
+                      - 'null'
                     description: >-
                       Whether or not the organization has past due billing
                       invoices.
-                    nullable: true
                   database_count:
                     type: integer
                     description: The number of databases in the organization
                   sso_portal_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The URL of the organization's SSO portal.
-                    nullable: true
                   features:
                     type: object
                     additionalProperties: true

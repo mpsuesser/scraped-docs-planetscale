@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_insights_agent_runs
 title: "List_insights_agent_runs"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -408,27 +408,31 @@ paths:
                     type: integer
                     description: The maximum number of results per page
                   next_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The next page number, or null when this is the last page
-                    nullable: true
                   next_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The next page of results, or null when this is the last
                       page
-                    nullable: true
                   prev_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The previous page number, or null when this is the first
                       page
-                    nullable: true
                   prev_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The previous page of results, or null when this is the
                       first page
-                    nullable: true
                   total_count:
                     type: integer
                     description: The total number of matching results
@@ -466,37 +470,44 @@ paths:
                             - skipped
                           description: The run state
                         outcome:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           enum:
                             - changed
                             - no_change
                             - suggestions
+                            - null
                           description: >-
                             What a completed run produced: changed code, branch
                             tuning suggestions, or no change
-                          nullable: true
                         title:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The agent result title
-                          nullable: true
                         summary:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The summary of the run
-                          nullable: true
                         html_summary:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The summary rendered as sanitized HTML
-                          nullable: true
                         failure_message:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: Why the run failed or was cancelled
-                          nullable: true
                         deploy_request_error:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             Why no deploy request could be opened for the
                             migration in the run's pull request
-                          nullable: true
                         html_url:
                           type: string
                           description: The PlanetScale app URL for the run
@@ -532,9 +543,10 @@ paths:
                               type: string
                               description: When the resource was last updated
                             deleted_at:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: When the resource was deleted, if deleted
-                              nullable: true
                           required:
                             - id
                             - name
@@ -542,7 +554,9 @@ paths:
                             - updated_at
                             - deleted_at
                         schedule:
-                          type: object
+                          type:
+                            - object
+                            - 'null'
                           properties:
                             id:
                               type: string
@@ -571,28 +585,32 @@ paths:
                               type: string
                               description: The IANA time zone
                             day_of_week:
-                              type: integer
+                              type:
+                                - integer
+                                - 'null'
                               description: >-
                                 The day of the week for weekly schedules, from 0
                                 (Sunday) to 6 (Saturday)
-                              nullable: true
                             day_of_month:
-                              type: integer
+                              type:
+                                - integer
+                                - 'null'
                               description: >-
                                 The day of the month for monthly schedules, from
                                 1 to 31. Shorter months run on their last day.
-                              nullable: true
                             next_run_at:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: When the schedule will run next
-                              nullable: true
                             paused_at:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: >-
                                 When the schedule was paused after repeated
                                 publish failures. Enabling the schedule clears
                                 it.
-                              nullable: true
                             actor:
                               type: object
                               properties:
@@ -621,14 +639,14 @@ paths:
                             - next_run_at
                             - paused_at
                             - actor
-                          nullable: true
                         repository:
-                          type: object
+                          type:
+                            - object
+                            - 'null'
                           additionalProperties: true
                           description: >-
                             The repository snapshot and analyzed commit, null
                             when the run has no repository
-                          nullable: true
                         query_patterns:
                           type: array
                           items:
@@ -641,17 +659,19 @@ paths:
                                 type: string
                                 description: The keyspace the query pattern runs against
                               normalized_sql:
-                                type: string
+                                type:
+                                  - string
+                                  - 'null'
                                 description: >-
                                   The query pattern's normalized SQL, once it
                                   has been read from Insights
-                                nullable: true
                               normalized_sql_highlighted:
-                                type: string
+                                type:
+                                  - string
+                                  - 'null'
                                 description: >-
                                   The query pattern's normalized SQL rendered as
                                   syntax-highlighted HTML
-                                nullable: true
                               html_url:
                                 type: string
                                 description: >-
@@ -703,7 +723,9 @@ paths:
                               - state
                               - html_url
                         pull_request:
-                          type: object
+                          type:
+                            - object
+                            - 'null'
                           properties:
                             number:
                               type: integer
@@ -720,15 +742,19 @@ paths:
                                 - inaccessible
                               description: The pull request state
                             merged_at:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: When the pull request was merged
-                              nullable: true
                             closed_at:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: When the pull request was closed
-                              nullable: true
                             deploy_request:
-                              type: object
+                              type:
+                                - object
+                                - 'null'
                               properties:
                                 id:
                                   type: string
@@ -745,7 +771,6 @@ paths:
                                 - id
                                 - number
                                 - html_url
-                              nullable: true
                           required:
                             - number
                             - url
@@ -753,7 +778,6 @@ paths:
                             - merged_at
                             - closed_at
                             - deploy_request
-                          nullable: true
                         suggestions:
                           type: array
                           items:
@@ -777,23 +801,27 @@ paths:
                                   suggestion changes. Keyspace targets include
                                   the keyspace name.
                               parameter:
-                                type: object
+                                type:
+                                  - object
+                                  - 'null'
                                 additionalProperties: true
                                 description: >-
                                   The parameter's namespace and name, for
                                   parameter suggestions
-                                nullable: true
                               current_value:
-                                type: string
+                                type:
+                                  - string
+                                  - 'null'
                                 description: The value when the suggestion was last checked
-                                nullable: true
                               proposed_value:
                                 type: string
                                 description: >-
                                   The suggested value. A cluster size name, a
                                   replica count, or a parameter value.
                               current_cluster:
-                                type: object
+                                type:
+                                  - object
+                                  - 'null'
                                 properties:
                                   display_name:
                                     type: string
@@ -812,9 +840,10 @@ paths:
                                   - display_name
                                   - sort_order
                                   - metal
-                                nullable: true
                               proposed_cluster:
-                                type: object
+                                type:
+                                  - object
+                                  - 'null'
                                 properties:
                                   display_name:
                                     type: string
@@ -833,7 +862,6 @@ paths:
                                   - display_name
                                   - sort_order
                                   - metal
-                                nullable: true
                               rationale:
                                 type: string
                                 description: Why the agent suggests the change
@@ -862,9 +890,10 @@ paths:
                                   database or fails it over, interrupting open
                                   connections
                               monthly_cost_delta_cents:
-                                type: integer
+                                type:
+                                  - integer
+                                  - 'null'
                                 description: The estimated change in monthly cost, in cents
-                                nullable: true
                               state:
                                 type: string
                                 enum:
@@ -881,17 +910,19 @@ paths:
                                 type: string
                                 description: When the suggestion can no longer be accepted
                               error:
-                                type: string
+                                type:
+                                  - string
+                                  - 'null'
                                 description: >-
                                   Why the suggestion was skipped or could not be
                                   applied
-                                nullable: true
                               superseded_by_run_number:
-                                type: integer
+                                type:
+                                  - integer
+                                  - 'null'
                                 description: >-
                                   The number of the newer branch tuning run on
                                   the same branch that superseded the suggestion
-                                nullable: true
                               created_at:
                                 type: string
                                 description: When the suggestion was created
@@ -920,20 +951,24 @@ paths:
                               - created_at
                               - updated_at
                         cost:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The run cost
-                          nullable: true
                         agent_model:
                           type: string
                           description: The model the agent used
                         attempt:
-                          type: integer
+                          type:
+                            - integer
+                            - 'null'
                           description: >-
                             The run's latest attempt, starting at 1, once it has
                             reported a stage
-                          nullable: true
                         stages:
-                          type: array
+                          type:
+                            - array
+                            - 'null'
                           items:
                             type: object
                             properties:
@@ -956,31 +991,35 @@ paths:
                                   - failed
                                 description: The stage status
                               message:
-                                type: string
+                                type:
+                                  - string
+                                  - 'null'
                                 description: >-
                                   Why the stage ended the way it did, such as
                                   why a deploy request couldn't be opened
-                                nullable: true
                               started_at:
                                 type: string
                                 description: When the stage started
                               finished_at:
-                                type: string
+                                type:
+                                  - string
+                                  - 'null'
                                 description: When the stage finished
-                                nullable: true
                             required:
                               - name
                               - status
                               - message
                               - started_at
                               - finished_at
-                          nullable: true
                         feedback_requested:
-                          type: boolean
+                          type:
+                            - boolean
+                            - 'null'
                           description: Whether the caller can rate the run
-                          nullable: true
                         feedback:
-                          type: object
+                          type:
+                            - object
+                            - 'null'
                           properties:
                             rating:
                               type: string
@@ -989,7 +1028,9 @@ paths:
                                 - not_useful
                               description: Whether the run was useful
                             reason:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               enum:
                                 - wrong_diagnosis
                                 - fix_wont_work
@@ -997,12 +1038,13 @@ paths:
                                 - already_known
                                 - doesnt_fit
                                 - other
+                                - null
                               description: Why the run was not useful
-                              nullable: true
                             note:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: The user's note about the run
-                              nullable: true
                             created_at:
                               type: string
                               description: When the feedback was first given
@@ -1015,19 +1057,21 @@ paths:
                             - note
                             - created_at
                             - updated_at
-                          nullable: true
                         submitted_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the run was sent to the agent
-                          nullable: true
                         started_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When execution started
-                          nullable: true
                         finished_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When execution finished
-                          nullable: true
                         created_at:
                           type: string
                           description: When the run was created

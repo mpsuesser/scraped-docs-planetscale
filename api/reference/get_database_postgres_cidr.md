@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_database_postgres_cidr
 title: "Get_database_postgres_cidr"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Postgres.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/cidrs/{id}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -362,9 +362,10 @@ paths:
                     items:
                       type: string
                   description:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: An optional description for the IP restriction rule
-                    nullable: true
                   created_at:
                     type: string
                     description: When the entry was created
@@ -372,9 +373,10 @@ paths:
                     type: string
                     description: When the entry was updated
                   deleted_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the entry was deleted
-                    nullable: true
                   actor:
                     type: object
                     properties:

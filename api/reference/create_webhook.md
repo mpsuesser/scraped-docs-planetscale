@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_webhook
 title: "Create_webhook"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ Available for Vitess and Postgres.
 ## OpenAPI
 
 ````yaml post /organizations/{organization}/databases/{database}/webhooks
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -361,9 +361,10 @@ paths:
                     type: string
                     description: The URL the webhook will send events to
                   secret:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The secret used to sign the webhook payloads
-                    nullable: true
                   authorization_header_configured:
                     type: boolean
                     description: Whether the webhook sends an Authorization header
@@ -374,17 +375,20 @@ paths:
                     type: boolean
                     description: Whether the webhook is an MCP client's event subscription
                   last_sent_result:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The last result sent by the webhook
-                    nullable: true
                   last_sent_success:
-                    type: boolean
+                    type:
+                      - boolean
+                      - 'null'
                     description: Whether the last sent was successful
-                    nullable: true
                   last_sent_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the last event was sent
-                    nullable: true
                   created_at:
                     type: string
                     description: When the webhook was created
@@ -392,9 +396,10 @@ paths:
                     type: string
                     description: When the webhook was updated
                   expires_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the webhook expires
-                    nullable: true
                   events:
                     type: array
                     description: The events this webhook subscribes to
@@ -433,7 +438,9 @@ paths:
                         - maintenance.canceled
                         - webhook.test
                   actor:
-                    type: object
+                    type:
+                      - object
+                      - 'null'
                     properties:
                       id:
                         type: string
@@ -448,7 +455,6 @@ paths:
                       - id
                       - display_name
                       - avatar_url
-                    nullable: true
                 required:
                   - id
                   - url

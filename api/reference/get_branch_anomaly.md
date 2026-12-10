@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_branch_anomaly
 title: "Get_branch_anomaly"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ Available for Vitess and Postgres.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/branches/{branch}/insights/anomalies/{id}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -371,7 +371,9 @@ paths:
                     type: string
                     description: End of the metrics window surrounding the anomaly
                   correlations:
-                    type: array
+                    type:
+                      - array
+                      - 'null'
                     items:
                       type: object
                       properties:
@@ -410,7 +412,6 @@ paths:
                         - normalized_sql
                         - syntax_highlighted_sql
                         - tablet_type
-                    nullable: true
                 required:
                   - id
                   - period_start

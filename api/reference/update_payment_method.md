@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_payment_method
 title: "Update_payment_method"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml post /organizations/{organization}/billing/payment-method-setups
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -343,25 +343,30 @@ paths:
                       - expired
                     description: The setup state
                   checkout_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The hosted checkout URL while the setup is pending
-                    nullable: true
                   error:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The failure message when the setup failed
-                    nullable: true
                   expires_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the pending setup expires
-                    nullable: true
                   completed_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the setup completed
-                    nullable: true
                   failed_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the setup failed
-                    nullable: true
                 required:
                   - type
                   - id

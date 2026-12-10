@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_organization_custom_role
 title: "Update_organization_custom_role"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml patch /organizations/{organization}/custom-roles/{id}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -494,9 +494,10 @@ paths:
                     type: string
                     description: The unique slug of the custom role in the organization
                   description:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The description of the custom role
-                    nullable: true
                   permissions:
                     type: array
                     items:

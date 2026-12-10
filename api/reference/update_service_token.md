@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_service_token
 title: "Update_service_token"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml patch /organizations/{organization}/service-tokens/{id}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -359,28 +359,32 @@ paths:
                     type: string
                     description: The ID of the service token
                   name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The name of the service token
-                    nullable: true
                   cidrs:
-                    type: array
+                    type:
+                      - array
+                      - 'null'
                     items:
                       type: string
                     description: >-
                       List of IP addresses or CIDR ranges that can use this
                       service token. Empty means unrestricted.
-                    nullable: true
                   display_name:
                     type: string
                     description: The display name of the service token
                   token:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The plaintext token. Available only after create.
-                    nullable: true
                   plain_text_refresh_token:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The plaintext refresh token. Available only after create.
-                    nullable: true
                   avatar_url:
                     type: string
                     description: The image source for the avatar of the service token
@@ -391,53 +395,64 @@ paths:
                     type: string
                     description: When the service token was last updated
                   expires_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the service token will expire
-                    nullable: true
                   last_used_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the service token was last used
-                    nullable: true
                   last_used_ip:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The IP address from the service token's latest use
-                    nullable: true
                   last_used_location:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The location of the service token's latest use
-                    nullable: true
                   last_used_asn:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The autonomous system number for the service token's
                       latest use
-                    nullable: true
                   last_used_asn_organization:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The autonomous system organization for the service token's
                       latest use
-                    nullable: true
                   actor_id:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The ID of the actor on whose behalf the service token was
                       created
-                    nullable: true
                   actor_display_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The name of the actor on whose behalf the service token
                       was created
-                    nullable: true
                   actor_type:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The type of the actor on whose behalf the service token
                       was created
-                    nullable: true
                   service_token_accesses:
-                    type: array
+                    type:
+                      - array
+                      - 'null'
                     items:
                       type: object
                       properties:
@@ -481,9 +496,10 @@ paths:
                               type: string
                               description: When the resource was last updated
                             deleted_at:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: When the resource was deleted, if deleted
-                              nullable: true
                           required:
                             - id
                             - name
@@ -498,9 +514,10 @@ paths:
                         - resource_id
                         - resource_type
                         - resource
-                    nullable: true
                   oauth_accesses_by_resource:
-                    type: object
+                    type:
+                      - object
+                      - 'null'
                     properties:
                       database:
                         type: object
@@ -675,7 +692,6 @@ paths:
                       - organization
                       - branch
                       - user
-                    nullable: true
                 required:
                   - id
                   - name

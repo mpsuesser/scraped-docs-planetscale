@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_schema_recommendations
 title: "List_schema_recommendations"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ Available for Vitess and Postgres.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/schema-recommendations
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -367,27 +367,31 @@ paths:
                     type: integer
                     description: The maximum number of results per page
                   next_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The next page number, or null when this is the last page
-                    nullable: true
                   next_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The next page of results, or null when this is the last
                       page
-                    nullable: true
                   prev_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The previous page number, or null when this is the first
                       page
-                    nullable: true
                   prev_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The previous page of results, or null when this is the
                       first page
-                    nullable: true
                   total_count:
                     type: integer
                     description: The total number of matching results
@@ -448,15 +452,19 @@ paths:
                           type: string
                           description: When the recommendation was last updated
                         applied_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the recommendation was applied
-                          nullable: true
                         dismissed_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the recommendation was dismissed
-                          nullable: true
                         closed_by_deploy_request:
-                          type: object
+                          type:
+                            - object
+                            - 'null'
                           properties:
                             id:
                               type: string
@@ -471,9 +479,10 @@ paths:
                             - id
                             - branch_id
                             - number
-                          nullable: true
                         dismissed_by:
-                          type: object
+                          type:
+                            - object
+                            - 'null'
                           properties:
                             id:
                               type: string
@@ -488,7 +497,6 @@ paths:
                             - id
                             - display_name
                             - avatar_url
-                          nullable: true
                       required:
                         - id
                         - html_url

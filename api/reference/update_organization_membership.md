@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_organization_membership
 title: "Update_organization_membership"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml patch /organizations/{organization}/members/{id}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -358,9 +358,10 @@ paths:
                         type: string
                         description: The display name of the user
                       name:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: The name of the user
-                        nullable: true
                       email:
                         type: string
                         description: The email of the user
@@ -379,7 +380,9 @@ paths:
                           Whether or not the user has configured two factor
                           authentication
                       default_organization:
-                        type: object
+                        type:
+                          - object
+                          - 'null'
                         properties:
                           id:
                             type: string
@@ -394,34 +397,38 @@ paths:
                             type: string
                             description: When the resource was last updated
                           deleted_at:
-                            type: string
+                            type:
+                              - string
+                              - 'null'
                             description: When the resource was deleted, if deleted
-                            nullable: true
                         required:
                           - id
                           - name
                           - created_at
                           - updated_at
                           - deleted_at
-                        nullable: true
                       sso:
-                        type: boolean
+                        type:
+                          - boolean
+                          - 'null'
                         description: Whether or not the user is managed by SSO.
-                        nullable: true
                       managed:
-                        type: boolean
+                        type:
+                          - boolean
+                          - 'null'
                         description: >-
                           Whether or not the user is managed by an
                           authentication provider.
-                        nullable: true
                       directory_managed:
-                        type: boolean
+                        type:
+                          - boolean
+                          - 'null'
                         description: Whether or not the user is managed by a SSO directory.
-                        nullable: true
                       email_verified:
-                        type: boolean
+                        type:
+                          - boolean
+                          - 'null'
                         description: Whether or not the user is verified by email.
-                        nullable: true
                     required:
                       - id
                       - display_name

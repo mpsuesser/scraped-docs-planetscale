@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_keyspace
 title: "Create_keyspace"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Vitess.
 ## OpenAPI
 
 ````yaml post /organizations/{organization}/databases/{database}/branches/{branch}/keyspaces
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -423,11 +423,12 @@ paths:
                     type: boolean
                     description: Is this keyspace used in an import
                   vector_pool_allocation:
-                    type: number
+                    type:
+                      - number
+                      - 'null'
                     description: >-
                       Percentage of buffer pool memory allocated to vector
                       indexes
-                    nullable: true
                   node_ttl_strategy:
                     type: string
                     enum:
@@ -466,23 +467,26 @@ paths:
                       - max_storage_bytes_managed_by_staff
                       - disk_scaling_strategy
                   max_rollout:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The maximum number of shards rolled out in parallel. Null
                       uses the infrastructure default of 1. Effective
                       concurrency is capped at 32.
-                    nullable: true
                   replication_durability_constraints:
                     type: object
                     properties:
                       strategy:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         enum:
                           - available
                           - lag
                           - always
+                          - null
                         description: The replication durability strategy
-                        nullable: true
                   vreplication_flags:
                     type: object
                     properties:
@@ -506,9 +510,10 @@ paths:
                         type: boolean
                         description: Whether the keyspace throttler is enabled
                       threshold:
-                        type: number
+                        type:
+                          - number
+                          - 'null'
                         description: Replication lag in seconds that trips the throttler
-                        nullable: true
                     required:
                       - enabled
                       - threshold

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_regions_for_organization
 title: "List_regions_for_organization"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ Call this before `create_database` to discover valid `region` slugs. Pick a regi
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/regions
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -348,27 +348,31 @@ paths:
                     type: integer
                     description: The maximum number of results per page
                   next_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The next page number, or null when this is the last page
-                    nullable: true
                   next_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The next page of results, or null when this is the last
                       page
-                    nullable: true
                   prev_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The previous page number, or null when this is the first
                       page
-                    nullable: true
                   prev_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The previous page of results, or null when this is the
                       first page
-                    nullable: true
                   data:
                     type: array
                     items:
@@ -421,11 +425,14 @@ paths:
                             Whether the region is shared, or private to the
                             organization (single or managed)
                         available:
-                          type: boolean
+                          type:
+                            - boolean
+                            - 'null'
                           description: Whether new databases can be created in the region
-                          nullable: true
                         availability_zones:
-                          type: array
+                          type:
+                            - array
+                            - 'null'
                           items:
                             type: object
                             properties:
@@ -436,11 +443,12 @@ paths:
                                   where the database is deployed (e.g.
                                   us-east-1a)
                               id:
-                                type: string
+                                type:
+                                  - string
+                                  - 'null'
                                 description: >-
                                   Provider availability zone ID when available
                                   (e.g. AWS use1-az1).
-                                nullable: true
                               default:
                                 type: boolean
                                 description: >-
@@ -451,7 +459,6 @@ paths:
                               - name
                               - id
                               - default
-                          nullable: true
                       required:
                         - id
                         - provider

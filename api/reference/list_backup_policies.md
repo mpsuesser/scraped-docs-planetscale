@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_backup_policies
 title: "List_backup_policies"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ Available for Vitess and Postgres.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/backup-policies
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -354,27 +354,31 @@ paths:
                     type: integer
                     description: The maximum number of results per page
                   next_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The next page number, or null when this is the last page
-                    nullable: true
                   next_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The next page of results, or null when this is the last
                       page
-                    nullable: true
                   prev_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The previous page number, or null when this is the first
                       page
-                    nullable: true
                   prev_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The previous page of results, or null when this is the
                       first page
-                    nullable: true
                   data:
                     type: array
                     items:
@@ -416,23 +420,26 @@ paths:
                           type: string
                           description: The unit for the frequency of the backup policy
                         schedule_time:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             The time of day that the backup is scheduled, in
                             HH:MM format
-                          nullable: true
                         schedule_day:
-                          type: integer
+                          type:
+                            - integer
+                            - 'null'
                           description: >-
                             Day of the week that the backup is scheduled. 0 is
                             Sunday, 6 is Saturday
-                          nullable: true
                         schedule_week:
-                          type: integer
+                          type:
+                            - integer
+                            - 'null'
                           description: >-
                             Week of the month that the backup is scheduled. 0 is
                             the first week, 3 is the fourth week
-                          nullable: true
                         created_at:
                           type: string
                           description: When the backup policy was created
@@ -440,13 +447,15 @@ paths:
                           type: string
                           description: When the backup policy was last updated
                         last_ran_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the backup was last run
-                          nullable: true
                         next_run_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: When the backup will next run
-                          nullable: true
                         required:
                           type: boolean
                           description: Whether the policy is a required system backup

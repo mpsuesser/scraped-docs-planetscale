@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_router
 title: "Update_router"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Neki.
 ## OpenAPI
 
 ````yaml patch /organizations/{organization}/databases/{database}/branches/{branch}/routers/{router}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -401,9 +401,10 @@ paths:
                         type: integer
                         description: The sort order of the Neki router SKU
                       rate:
-                        type: number
+                        type:
+                          - number
+                          - 'null'
                         description: The monthly rate for the SKU
-                        nullable: true
                       enabled:
                         type: boolean
                         description: >-
@@ -427,17 +428,19 @@ paths:
                     type: boolean
                     description: Whether the router scales horizontally within each cell
                   max_replicas_per_cell:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The maximum count of replicas in each cell when
                       autoscaling
-                    nullable: true
                   target_cpu_utilization:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The target average CPU utilization percentage when
                       autoscaling, one of 40, 50, 60 or 70
-                    nullable: true
                   state:
                     type: string
                     enum:

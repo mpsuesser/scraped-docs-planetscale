@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/renew_password
 title: "Renew_password"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -46,7 +46,7 @@ Postgres version: [Postgres](https://planetscale.com/docs/api/reference/renew_ro
 ## OpenAPI
 
 ````yaml post /organizations/{organization}/databases/{database}/branches/{branch}/passwords/{id}/renew
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -373,28 +373,32 @@ paths:
                       - readwriter
                     description: The role for the password
                   cidrs:
-                    type: array
+                    type:
+                      - array
+                      - 'null'
                     items:
                       type: string
                     description: >-
                       List of IP addresses or CIDR ranges that can use this
                       password
-                    nullable: true
                   created_at:
                     type: string
                     description: When the password was created
                   deleted_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the password was deleted
-                    nullable: true
                   expires_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the password will expire
-                    nullable: true
                   last_used_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the password last connected
-                    nullable: true
                   expired:
                     type: boolean
                     description: True if the credentials are expired
@@ -411,11 +415,12 @@ paths:
                     items:
                       type: string
                   ttl_seconds:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       Time to live (in seconds) for the password. The password
                       will be invalid when TTL has passed
-                    nullable: true
                   access_host_url:
                     type: string
                     description: The host URL for the password
@@ -428,7 +433,9 @@ paths:
                     items:
                       type: string
                   actor:
-                    type: object
+                    type:
+                      - object
+                      - 'null'
                     properties:
                       id:
                         type: string
@@ -443,7 +450,6 @@ paths:
                       - id
                       - display_name
                       - avatar_url
-                    nullable: true
                   region:
                     type: object
                     properties:
@@ -494,11 +500,14 @@ paths:
                           Whether the region is shared, or private to the
                           organization (single or managed)
                       available:
-                        type: boolean
+                        type:
+                          - boolean
+                          - 'null'
                         description: Whether new databases can be created in the region
-                        nullable: true
                       availability_zones:
-                        type: array
+                        type:
+                          - array
+                          - 'null'
                         items:
                           type: object
                           properties:
@@ -508,11 +517,12 @@ paths:
                                 Provider availability zone name in the account
                                 where the database is deployed (e.g. us-east-1a)
                             id:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: >-
                                 Provider availability zone ID when available
                                 (e.g. AWS use1-az1).
-                              nullable: true
                             default:
                               type: boolean
                               description: >-
@@ -523,7 +533,6 @@ paths:
                             - name
                             - id
                             - default
-                        nullable: true
                     required:
                       - id
                       - provider

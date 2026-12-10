@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_query_summary
 title: "Get_query_summary"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ Available for Vitess and Postgres.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/branches/{branch}/insights/{fingerprint}/summary
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -484,9 +484,10 @@ paths:
                     type: number
                     description: Percentage of total IO time
                   last_run_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When this query was last executed
-                    nullable: true
                   time_per_query:
                     type: number
                     description: Average time per query execution

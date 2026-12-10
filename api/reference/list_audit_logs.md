@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_audit_logs
 title: "List_audit_logs"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/audit-log
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -351,17 +351,19 @@ paths:
                     type: boolean
                     description: Whether there is a previous page of results
                   cursor_start:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The ID of the first object in the current results, or null
                       when there are no results
-                    nullable: true
                   cursor_end:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The ID of the last object in the current results, or null
                       when there are no results
-                    nullable: true
                   data:
                     type: array
                     items:
@@ -371,55 +373,65 @@ paths:
                           type: string
                           description: The ID for the audit log
                         actor_id:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The ID of the actor
-                          nullable: true
                         actor_type:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             The type of the actor. Such as 'User' or
                             'ServiceToken'
-                          nullable: true
                         auditable_id:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The ID of the auditable object
-                          nullable: true
                         auditable_type:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             The type of the auditable. Such as 'Organization' or
                             'Database'
-                          nullable: true
                         target_id:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The ID of the target
-                          nullable: true
                         target_type:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             The type of the target. Such as 'DatabaseBranch' or
                             'DatabaseBranchPassword'
-                          nullable: true
                         location:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The location of the actor based on their IP address
-                          nullable: true
                         asn:
-                          type: integer
+                          type:
+                            - integer
+                            - 'null'
                           description: >-
                             The autonomous system number for the actor's IP
                             address
-                          nullable: true
                         asn_organization:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: >-
                             The autonomous system organization for the actor's
                             IP address
-                          nullable: true
                         target_display_name:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The name of the target
-                          nullable: true
                         audit_action:
                           type: string
                           description: The action that was taken
@@ -433,9 +445,10 @@ paths:
                           type: string
                           description: The name of the auditable object
                         remote_ip:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The IP address of the actor
-                          nullable: true
                         created_at:
                           type: string
                           description: When the audit log was created
@@ -443,12 +456,13 @@ paths:
                           type: string
                           description: When the audit log was last updated
                         metadata:
-                          type: object
+                          type:
+                            - object
+                            - 'null'
                           additionalProperties: true
                           description: >-
                             Additional metadata containing details about the
                             change
-                          nullable: true
                       required:
                         - id
                         - actor_id

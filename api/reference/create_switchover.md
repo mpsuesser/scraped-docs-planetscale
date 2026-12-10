@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_switchover
 title: "Create_switchover"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -43,7 +43,7 @@ This page covers Postgres.
 ## OpenAPI
 
 ````yaml post /organizations/{organization}/databases/{database}/branches/{branch}/switchovers
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -386,31 +386,36 @@ paths:
                       - canceled
                     description: The state of the switchover
                   method:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     enum:
                       - switchover
                       - restart
+                      - null
                     description: >-
                       How the primary was moved. `switchover` promotes a replica
                       on a highly available branch; `restart` restarts the
                       single instance of a branch that has no replicas. Absent
                       until the operator selects one.
-                    nullable: true
                   error:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       Why the switchover failed. A failed switchover has an
                       unconfirmed outcome and does not imply the primary stayed
                       put.
-                    nullable: true
                   started_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the switchover was requested
-                    nullable: true
                   completed_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the switchover finished
-                    nullable: true
                   created_at:
                     type: string
                     description: When the switchover was created

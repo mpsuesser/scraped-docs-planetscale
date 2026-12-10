@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/delete_keyspace
 title: "Delete_keyspace"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -35,7 +35,7 @@ This page covers Vitess.
 ## OpenAPI
 
 ````yaml delete /organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -364,9 +364,10 @@ paths:
                     type: string
                     description: When the request expires
                   approved_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the request was approved
-                    nullable: true
                   created_at:
                     type: string
                     description: When the request was created
@@ -389,9 +390,10 @@ paths:
                         type: string
                         description: When the resource was last updated
                       deleted_at:
-                        type: string
+                        type:
+                          - string
+                          - 'null'
                         description: When the resource was deleted, if deleted
-                        nullable: true
                     required:
                       - id
                       - name
@@ -415,7 +417,9 @@ paths:
                       - display_name
                       - avatar_url
                   approved_by:
-                    type: object
+                    type:
+                      - object
+                      - 'null'
                     properties:
                       id:
                         type: string
@@ -430,7 +434,6 @@ paths:
                       - id
                       - display_name
                       - avatar_url
-                    nullable: true
                 required:
                   - id
                   - action

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_branch_bouncer_resize_requests
 title: "List_branch_bouncer_resize_requests"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Postgres.
 ## OpenAPI
 
 ````yaml get /organizations/{organization}/databases/{database}/branches/{branch}/bouncer-resizes
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -360,27 +360,31 @@ paths:
                     type: integer
                     description: The maximum number of results per page
                   next_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: The next page number, or null when this is the last page
-                    nullable: true
                   next_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The next page of results, or null when this is the last
                       page
-                    nullable: true
                   prev_page:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The previous page number, or null when this is the first
                       page
-                    nullable: true
                   prev_page_url:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       The previous page of results, or null when this is the
                       first page
-                    nullable: true
                   data:
                     type: array
                     items:
@@ -403,7 +407,9 @@ paths:
                             The number of replicas per cell for the bouncer
                             after the resize
                         replicas_per_zone:
-                          type: array
+                          type:
+                            - array
+                            - 'null'
                           items:
                             type: object
                             properties:
@@ -417,7 +423,6 @@ paths:
                               - zone
                               - replicas
                           x-experimental: true
-                          nullable: true
                         target:
                           type: string
                           enum:
@@ -435,7 +440,9 @@ paths:
                             The number of replicas per cell for the bouncer
                             before the resize
                         previous_replicas_per_zone:
-                          type: array
+                          type:
+                            - array
+                            - 'null'
                           items:
                             type: object
                             properties:
@@ -449,7 +456,6 @@ paths:
                               - zone
                               - replicas
                           x-experimental: true
-                          nullable: true
                         previous_target:
                           type: string
                           enum:
@@ -462,13 +468,15 @@ paths:
                           additionalProperties: true
                           description: The previous bouncer parameters
                         started_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The time the bouncer resize started
-                          nullable: true
                         completed_at:
-                          type: string
+                          type:
+                            - string
+                            - 'null'
                           description: The time the bouncer resize completed
-                          nullable: true
                         created_at:
                           type: string
                           description: The time the bouncer resize was created
@@ -507,9 +515,10 @@ paths:
                               type: string
                               description: When the resource was last updated
                             deleted_at:
-                              type: string
+                              type:
+                                - string
+                                - 'null'
                               description: When the resource was deleted, if deleted
-                              nullable: true
                           required:
                             - id
                             - name

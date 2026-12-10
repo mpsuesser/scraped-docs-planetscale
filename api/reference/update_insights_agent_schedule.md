@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_insights_agent_schedule
 title: "Update_insights_agent_schedule"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ current_date: 2026-12-10T20:04:48.421Z
 ## OpenAPI
 
 ````yaml patch /organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/schedules/{run_type}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -406,27 +406,31 @@ paths:
                     type: string
                     description: The IANA time zone
                   day_of_week:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The day of the week for weekly schedules, from 0 (Sunday)
                       to 6 (Saturday)
-                    nullable: true
                   day_of_month:
-                    type: integer
+                    type:
+                      - integer
+                      - 'null'
                     description: >-
                       The day of the month for monthly schedules, from 1 to 31.
                       Shorter months run on their last day.
-                    nullable: true
                   next_run_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: When the schedule will run next
-                    nullable: true
                   paused_at:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: >-
                       When the schedule was paused after repeated publish
                       failures. Enabling the schedule clears it.
-                    nullable: true
                   actor:
                     type: object
                     properties:

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_shard_configuration_profile_shard
 title: "Update_shard_configuration_profile_shard"
 description: ""
-access_date: 2026-12-10T20:04:48.421Z
-current_date: 2026-12-10T20:04:48.421Z
+access_date: 2026-12-10T20:34:53.264Z
+current_date: 2026-12-10T20:34:53.264Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Neki.
 ## OpenAPI
 
 ````yaml patch /organizations/{organization}/databases/{database}/branches/{branch}/configuration-profiles/{configuration_profile}/shards/{id}
-openapi: 3.0.1
+openapi: 3.1.2
 info:
   title: PlanetScale API
   description: PlanetScale API - Copyright Planetscale, Inc.
@@ -366,9 +366,10 @@ paths:
                     type: string
                     description: The name of the shard
                   display_name:
-                    type: string
+                    type:
+                      - string
+                      - 'null'
                     description: The display name of the shard
-                    nullable: true
                   configuration_profile:
                     type: string
                     description: The name of the configuration profile
