@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/insights-agent
 title: "Insights Agent"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-10T19:06:57.907Z
+current_date: 2026-12-10T19:06:57.907Z
 ---
 
 > ## Documentation Index
@@ -116,7 +116,7 @@ pscale insights agent runs create <database> <branch> --org <org> --schema-recom
 ```
 
 See [`pscale insights agent`](cli/insights.md#the-agent-sub-command) for list, show, and cancel.
-From MCP, use `planetscale_start_insights_agent_run`, `planetscale_list_insights_agent_runs`, `planetscale_get_insights_agent_run`, and `planetscale_cancel_insights_agent_run`.
+From MCP, use `start_insights_agent_run`, `list_insights_agent_runs`, `get_insights_agent_run`, and `cancel_insights_agent_run`.
 
 ### On a schedule
 
@@ -134,7 +134,7 @@ pscale insights agent schedules update <database> <branch> slow_query --org <org
 pscale insights agent schedules update <database> <branch> schema_recommendation --org <org> --enabled=false
 ```
 
-From MCP, `planetscale_update_insights_agent_schedule` changes a schedule and `planetscale_get_insights_agent_schedules` lists them.
+From MCP, `update_insights_agent_schedule` changes a schedule and `list_insights_agent_schedules` lists them.
 
 Scheduled runs choose their own targets.
 A scheduled run is skipped, at no cost, when there is nothing to work on:
@@ -191,7 +191,7 @@ From the CLI, pass `--rating useful` or `--rating not_useful`, with an optional 
 pscale insights agent runs feedback <database> <branch> <number> --org <org> --rating not_useful --reason too_risky --note "Touches a hot table"
 ```
 
-From MCP, use `planetscale_submit_insights_agent_run_feedback`.
+From MCP, use `submit_insights_agent_feedback`.
 From the API, send `rating` (required), `reason`, and `note` in a `PUT` to `/v1/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs/{number}/feedback`. A `GET` on the same path returns your feedback.
 
 ## Review the pull request
@@ -260,7 +260,7 @@ The [PlanetScale MCP server](https://planetscale.com/docs/mcp-server.md) and [Pl
 Use your own agent when you want to choose the model, write the prompt and house rules, benchmark changes before opening a pull request, or work across repositories that aren't connected to a database.
 
 Use Insights Agent when you want the same loop without managing prompts, credentials, schedules, or deploy requests yourself.
-Start a hosted run with `pscale insights agent runs create` or `planetscale_start_insights_agent_run` once a repository is connected.
+Start a hosted run with `pscale insights agent runs create` or `start_insights_agent_run` once a repository is connected.
 Insights agent is a low-friction way to get better code and a faster database.
 
 ## Need help?

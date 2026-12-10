@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/mcp-server
 title: "Mcp Server"
 description: ""
-access_date: 2026-12-10T03:33:54.369Z
-current_date: 2026-12-10T03:33:54.369Z
+access_date: 2026-12-10T19:06:57.907Z
+current_date: 2026-12-10T19:06:57.907Z
 ---
 
 > ## Documentation Index
@@ -464,7 +464,7 @@ The PlanetScale MCP server includes several built-in behaviors to help ensure sa
 ### Read queries
 
 * Read queries route to a replica when your branch has replicas configured, reducing load on the primary. This is the default behavior.
-* Set `use_replica` to `false` on `planetscale_execute_read_query` to run against the primary instead. Works for Vitess, Neki, and Postgres databases.
+* Set `use_replica` to `false` on `execute_read_query` to run against the primary instead. Works for Vitess, Neki, and Postgres databases.
 * All queries include a `source=planetscale-mcp` comment, making them easy to identify and track in [Insights](https://planetscale.com/docs/what-is-planetscale.md#insights).
 
 #### Postgres row-level security
@@ -485,7 +485,7 @@ To help prevent accidental data loss, the MCP server blocks certain operations:
 
 For PlanetScale Postgres databases, the MCP server connects to the default `postgres` database by default. If you have created additional databases in the same cluster using `CREATE DATABASE`, you can specify which database to query using the `postgres_database_name` parameter.
 
-This parameter is available on both the `planetscale_execute_read_query` and `planetscale_execute_write_query` tools. When omitted, queries run against the default `postgres` database for your branch.
+This parameter is available on both the `execute_read_query` and `execute_write_query` tools. When omitted, queries run against the default `postgres` database for your branch.
 
 ## Example workflows
 
@@ -509,44 +509,50 @@ The hosted PlanetScale MCP server includes a curated set of tools designed for d
 
 The available tools are:
 
-1. `planetscale_list_organizations` - List all PlanetScale organizations you have access to.
-2. `planetscale_list_databases` - List all databases within an organization.
-3. `planetscale_list_branches` - List all branches within a database.
-4. `planetscale_get_organization` - Get details about a specific organization.
-5. `planetscale_get_database` - Get details about a specific database.
-6. `planetscale_get_branch` - Get details about a database branch.
-7. `planetscale_get_branch_schema` - Get the schema for a database branch.
-8. `planetscale_execute_read_query` - Execute a read-only SQL query (SELECT, SHOW, DESCRIBE, EXPLAIN) against a PlanetScale database. Optionally accepts `use_replica` to route to a replica (default) or primary. For Postgres, optionally accepts `postgres_database_name` to target a non-default database. Returns RLS warnings when policies may filter results.
-9. `planetscale_execute_write_query` - Execute a write SQL query (INSERT, UPDATE, DELETE, or DDL) against a PlanetScale database. For Postgres, optionally accepts `postgres_database_name` to target a non-default database.
-10. `planetscale_get_insights` - Get query performance insights for a PlanetScale database branch.
-11. `planetscale_list_regions_for_organization` - List all available regions for an organization.
-12. `planetscale_list_cluster_sizes` - List the cluster sizes available to an organization for Vitess, Postgres, or Neki, with rates.
-13. `planetscale_list_invoices` - List all invoices for an organization.
-14. `planetscale_get_invoice_line_items` - Get all line items for an invoice, with prorated costs broken down by database branch.
-15. `planetscale_get_organization_billing_payment_method` - Show the organization's current payment method.
-16. `planetscale_update_payment_method` - Start Stripe Checkout to add or replace the organization's card. Returns a `checkout_url` and `setup_id`. Requires Payment method full access.
-17. `planetscale_get_payment_method_setup` - Check a Checkout setup by `setup_id`. Does not poll; do not start a second update while one is pending.
-18. `planetscale_search_documentation` - Search the PlanetScale documentation.
-19. `planetscale_list_schema_recommendations` - List schema recommendations for a database, including suggestions for adding indexes, removing redundant indexes, and preventing primary key exhaustion.
-20. `planetscale_list_query_error_patterns` - List failing queries for a database branch, aggregated by error fingerprint, with the error message, occurrence count, last run, and total and average duration. Optionally search by error text, sort, and filter by tablet type.
-21. `planetscale_list_query_error_executions` - List the individual failed executions behind an `error_fingerprint` from `planetscale_list_query_error_patterns`, including the normalized SQL, tables, keyspace, user, row counts, duration, and query tags.
-22. `planetscale_get_postgres_logs` - Fetch server logs for a Postgres or Neki database branch, newest first. Filter by log level, time range, server role (primary or replica), and pod name, or pass a raw LogsQL query for advanced filtering. Not available for Vitess databases.
-23. `planetscale_list_query_tags` - List the [query tags](https://planetscale.com/docs/postgres/monitoring/query-tags.md) seen on a database branch's queries, with their values and query counts. Optionally filter by tag name, fingerprint, keyspace, or tablet type.
-24. `planetscale_get_query_tag` - Get a single query tag and its values, using a tag ID from `planetscale_list_query_tags`.
-25. `planetscale_list_query_tag_summaries` - Group query statistics by the values of one or more query tags, attributing total time, latency, rows read, and errors to an application, route, job, or user. Takes tag IDs from `planetscale_list_query_tags`.
-26. `planetscale_get_branch_metrics` - Infrastructure metrics for a branch: CPU, memory, disk, replication lag, and connections, for Vitess, Postgres, and Neki. The default summary covers the last hour (latest, min, average, p95, and max) plus current disk and connection counts. Memory utilization includes page cache, so the summary also includes RSS and cache. Use `view` `series` or `instant` to drill into specific metrics. Query stats stay on `planetscale_get_insights`.
-27. `planetscale_list_insights_agent_runs` - List [Insights Agent](https://planetscale.com/docs/insights-agent.md) runs on a branch. Optionally filter by query fingerprint and keyspace, or by schema recommendation number.
-28. `planetscale_get_insights_agent_run` - Get an Insights Agent run by number: its state, outcome, summary, pull request, and the stages of its latest attempt.
-29. `planetscale_start_insights_agent_run` - Start an Insights Agent run that reviews up to five slow queries or implements up to five schema recommendations. The database needs a connected repository. Call again with `confirm: true` after the user approves the billed run.
-30. `planetscale_cancel_insights_agent_run` - Cancel an Insights Agent run that is pending, submitting, or running.
-31. `planetscale_get_insights_agent_schedules` - Get the Insights Agent schedules on a branch: whether each is enabled, how often it runs, and when it runs next.
-32. `planetscale_update_insights_agent_schedule` - Turn an Insights Agent `slow_query` or `schema_recommendation` schedule on or off, or change when it runs. Turning a schedule on, or changing how often an enabled schedule runs, needs `confirm: true`.
-33. `planetscale_submit_insights_agent_run_feedback` - Rate a completed Insights Agent run as `useful` or `not_useful`, with an optional `reason` for a `not_useful` rating and an optional `note`. Rating again replaces the earlier rating.
-34. `planetscale_list_live_connections` - List the [live connections](https://planetscale.com/docs/postgres/monitoring/connections.md) on a branch for Vitess, Postgres, and Neki, with a summary by state, user, and application, the longest query, the oldest transaction, and blocked sessions. Filter by `state` or `min_duration_ms`. Query text is left out unless you set `include_query_text`. On Vitess, it reads one primary tablet; a branch with more than one keyspace or shard asks for `keyspace` and `shard`. Read-only: it does not cancel queries or terminate connections.
-35. `planetscale_get_branch_backups` - Show how a branch is backed up: the backup policies that apply to it (frequency, schedule, retention, last and next run), its most recent backups (state, size, expiry, and whether each is protected from deletion), and when the last successful backup completed. Works for Vitess, Postgres, and Neki. Read-only: it does not create, delete, protect, or restore backups.
-36. `planetscale_update_billing_email` - Change the email address that receives invoices and billing notices. Requires the **Update billing email** permission.
-37. `planetscale_submit_feedback` - Send PlanetScale a problem your agent ran into, such as a wrong result, a confusing error, a documentation gap, or a missing tool. Submissions include your PlanetScale user ID and email address.
-38. `planetscale_ask_question` - Send PlanetScale a question the documentation and tools could not answer. No answer is returned to the agent.
+1. `list_organizations` - List all PlanetScale organizations you have access to.
+2. `list_databases` - List all databases within an organization.
+3. `list_branches` - List all branches within a database.
+4. `get_organization` - Get details about a specific organization.
+5. `get_database` - Get details about a specific database.
+6. `get_branch` - Get details about a database branch.
+7. `list_dedicated_read_replicas` - List the dedicated read replicas on a branch.
+8. `get_dedicated_read_replica` - Get details about a dedicated read replica.
+9. `list_dedicated_read_replica_changes` - List changes to a branch's dedicated read replicas. Optionally filter by period or completion time.
+10. `get_branch_schema` - Get the schema for a database branch.
+11. `list_deploy_requests` - List deploy requests for a Vitess database. Filter by state, source branch, target branch, or when they deployed or ran. Not available for Postgres or Neki.
+12. `get_deploy_request` - Get a Vitess deploy request by number: its state, approval, branches, and the deployment's queue and cutover timestamps, whether a table is locked, and per-keyspace progress. Not available for Postgres or Neki.
+13. `list_deploy_operations` - List the online DDL operations behind a Vitess deploy request, one per table and keyspace, with state, progress, ETA, table locks, and errors. Not available for Postgres or Neki.
+14. `execute_read_query` - Execute a read-only SQL query (SELECT, SHOW, DESCRIBE, EXPLAIN) against a PlanetScale database. Optionally accepts `use_replica` to route to a replica (default) or primary. For Postgres, optionally accepts `postgres_database_name` to target a non-default database. Returns RLS warnings when policies may filter results.
+15. `execute_write_query` - Execute a write SQL query (INSERT, UPDATE, DELETE, or DDL) against a PlanetScale database. For Postgres, optionally accepts `postgres_database_name` to target a non-default database.
+16. `get_branch_insights` - Get query performance insights for a PlanetScale database branch.
+17. `list_organization_regions` - List all available regions for an organization.
+18. `list_organization_cluster_sizes` - List the cluster sizes available to an organization for Vitess, Postgres, or Neki, with rates.
+19. `list_invoices` - List all invoices for an organization.
+20. `list_invoice_line_items` - Get all line items for an invoice, with prorated costs broken down by database branch.
+21. `get_payment_method` - Show the organization's current payment method.
+22. `update_payment_method` - Start Stripe Checkout to add or replace the organization's card. Returns a `checkout_url` and `setup_id`. Requires Payment method full access.
+23. `get_payment_method_setup` - Check a Checkout setup by `setup_id`. Does not poll; do not start a second update while one is pending.
+24. `search_documentation` - Search the PlanetScale documentation.
+25. `list_schema_recommendations` - List schema recommendations for a database, including suggestions for adding indexes, removing redundant indexes, and preventing primary key exhaustion.
+26. `list_query_error_patterns` - List failing queries for a database branch, aggregated by error fingerprint, with the error message, occurrence count, last run, and total and average duration. Optionally search by error text, sort, and filter by tablet type.
+27. `list_query_error_executions` - List the individual failed executions behind an `error_fingerprint` from `list_query_error_patterns`, including the normalized SQL, tables, keyspace, user, row counts, duration, and query tags.
+28. `get_postgres_logs` - Fetch server logs for a Postgres or Neki database branch, newest first. Filter by log level, time range, server role (primary or replica), and pod name, or pass a raw LogsQL query for advanced filtering. Not available for Vitess databases.
+29. `list_query_tags` - List the [query tags](https://planetscale.com/docs/postgres/monitoring/query-tags.md) seen on a database branch's queries, with their values and query counts. Optionally filter by tag name, fingerprint, keyspace, or tablet type.
+30. `get_query_tag` - Get a single query tag and its values, using a tag ID from `list_query_tags`.
+31. `list_query_tag_summaries` - Group query statistics by the values of one or more query tags, attributing total time, latency, rows read, and errors to an application, route, job, or user. Takes tag IDs from `list_query_tags`.
+32. `get_branch_metrics` - Infrastructure metrics for a branch: CPU, memory, disk, replication lag, and connections, for Vitess, Postgres, and Neki. The default summary covers the last hour (latest, min, average, p95, and max) plus current disk and connection counts. Memory utilization includes page cache, so the summary also includes RSS and cache. Use `view` `series` or `instant` to drill into specific metrics. Query stats stay on `get_branch_insights`.
+33. `list_insights_agent_runs` - List [Insights Agent](https://planetscale.com/docs/insights-agent.md) runs on a branch. Optionally filter by query fingerprint and keyspace, or by schema recommendation number.
+34. `get_insights_agent_run` - Get an Insights Agent run by number: its state, outcome, summary, pull request, and the stages of its latest attempt.
+35. `start_insights_agent_run` - Start an Insights Agent run that reviews up to five slow queries or implements up to five schema recommendations. The database needs a connected repository. Call again with `confirm: true` after the user approves the billed run.
+36. `cancel_insights_agent_run` - Cancel an Insights Agent run that is pending, submitting, or running.
+37. `list_insights_agent_schedules` - Get the Insights Agent schedules on a branch: whether each is enabled, how often it runs, and when it runs next.
+38. `update_insights_agent_schedule` - Turn an Insights Agent `slow_query` or `schema_recommendation` schedule on or off, or change when it runs. Turning a schedule on, or changing how often an enabled schedule runs, needs `confirm: true`.
+39. `submit_insights_agent_feedback` - Rate a completed Insights Agent run as `useful` or `not_useful`, with an optional `reason` for a `not_useful` rating and an optional `note`. Rating again replaces the earlier rating.
+40. `list_branch_live_connections` - List the [live connections](https://planetscale.com/docs/postgres/monitoring/connections.md) on a branch for Vitess, Postgres, and Neki, with a summary by state, user, and application, the longest query, the oldest transaction, and blocked sessions. Filter by `state` or `min_duration_ms`. Query text is left out unless you set `include_query_text`. On Vitess, it reads one primary tablet; a branch with more than one keyspace or shard asks for `keyspace` and `shard`. Read-only: it does not cancel queries or terminate connections.
+41. `list_branch_backups` - Show how a branch is backed up: the backup policies that apply to it (frequency, schedule, retention, last and next run), its most recent backups (state, size, expiry, and whether each is protected from deletion), and when the last successful backup completed. Works for Vitess, Postgres, and Neki. Read-only: it does not create, delete, protect, or restore backups.
+42. `update_billing_email` - Change the email address that receives invoices and billing notices. Requires the **Update billing email** permission.
+43. `submit_mcp_feedback` - Send PlanetScale a problem your agent ran into, such as a wrong result, a confusing error, a documentation gap, or a missing tool. Submissions include your PlanetScale user ID and email address.
+44. `ask_documentation_question` - Send PlanetScale a question the documentation and tools could not answer. No answer is returned to the agent.
 
 ## Troubleshooting
 

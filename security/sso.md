@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/security/sso
 title: "Sso"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-10T19:06:57.907Z
+current_date: 2026-12-10T19:06:57.907Z
 ---
 
 > ## Documentation Index
@@ -175,6 +175,28 @@ On the [custom roles](https://planetscale.com/docs/security/access-control.md#cu
 ## Admin failsafe
 
 When PlanetScale roles are managed through SSO or Directory Sync, PlanetScale keeps at least one `admin` in the organization. This failsafe helps prevent identity provider or directory role mapping misconfiguration from removing every admin, so an admin can update settings and fix the configuration.
+
+## Debugging SSO and role sync
+
+### SSO log
+
+Under **Settings** → **Authentication**, the **SSO log** shows each SSO login and directory sync from the last 90 days, along with any role or team changes it made and why. You can filter the log by **Member** or select **Hide syncs with no changes** to focus on events that updated a role or team.
+
+The SSO log is available to organization administrators (requires `manage_sso` and `list_members` permissions).
+
+### Member role reasons
+
+When roles are managed through your identity provider, the **Settings** → **Members** page displays an info icon next to each member's role. Select it to see why the member has that role and when it was last synced.
+
+Organization administrators can open this popover for any member and follow the **View SSO log for this member** link. Other members can view the popover for their own role.
+
+### Admin demotion emails
+
+Organization administrators are emailed when an SSO login or directory sync removes someone's `admin` role, or tries to demote the last admin (who is kept as `admin` by the [admin failsafe](#admin-failsafe)). Events within a 15-minute window are batched into a single email with the reason for each change and links to the SSO log.
+
+### SSO changes API
+
+You can also read the 90-day SSO sync history using the [List SSO changes](https://planetscale.com/docs/api/reference/list_organization_sso_changes.md) API endpoint. Calling it requires `manage_sso` plus member read access (`read_organization` on a service token or `read_members` on an OAuth token). Signed-in members can also list their own changes by passing their own `user_id`.
 
 ## Using Okta to manage organization admins
 

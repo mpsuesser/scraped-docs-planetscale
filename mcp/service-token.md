@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/mcp/service-token
 title: "Service Token"
 description: ""
-access_date: 2026-12-10T03:33:54.369Z
-current_date: 2026-12-10T03:33:54.369Z
+access_date: 2026-12-10T19:06:57.907Z
+current_date: 2026-12-10T19:06:57.907Z
 ---
 
 > ## Documentation Index
@@ -71,6 +71,8 @@ This covers listing organizations, databases, branches, schema, Insights, schema
 
 `read_databases` lets the token list every database in the organization. If you only want one database, skip `read_databases` and grant `read_database` plus `read_branch` on that database only.
 
+Add `read_deploy_request` on the database if you want the deploy request tools.
+
 Add `read_invoices` on the organization if you want the invoice tools. Add `read_payment_method` to view the saved card, and `write_payment_method` to start Checkout or confirm a setup.
 
 ### Read queries
@@ -88,7 +90,7 @@ Do not grant `connect_production_branch`. That permission can create write crede
 
 ### Write queries
 
-`planetscale_execute_write_query` creates an admin or write role, so it needs the full connect permissions, not the read-only ones.
+`execute_write_query` creates an admin or write role, so it needs the full connect permissions, not the read-only ones.
 
 Add these on top of the read-only set:
 
@@ -107,23 +109,25 @@ The full connect permissions can also run read queries. You do not need the read
 
 | Tools | Organization permissions | Database permissions |
 | - | - | - |
-| `planetscale_list_organizations` | None. Any valid token can list the organization it belongs to. | |
-| `planetscale_get_organization`, `planetscale_list_regions_for_organization`, `planetscale_list_cluster_sizes` | `read_organization` | |
-| `planetscale_list_databases`, `planetscale_get_database` | `read_databases` to see every database. Otherwise grant `read_database` on each database. | `read_database` |
-| `planetscale_list_branches`, `planetscale_get_branch`, `planetscale_get_branch_schema`, `planetscale_get_branch_metrics`, `planetscale_get_postgres_logs` | | `read_branch` |
-| `planetscale_get_branch_backups` | `read_backups` also works on the organization | `read_database`, `read_branch`, and `read_backups` |
-| `planetscale_list_live_connections`, `planetscale_update_billing_email` | Not available with service tokens. Use OAuth. | |
-| `planetscale_get_insights`, `planetscale_list_schema_recommendations` | `read_databases` also works in place of `read_database` | `read_database` and `read_branch` |
-| `planetscale_list_query_error_patterns`, `planetscale_list_query_error_executions` | `read_databases` also works in place of `read_database` | `read_database` and `read_branch` |
-| `planetscale_list_query_tags`, `planetscale_get_query_tag`, `planetscale_list_query_tag_summaries` | `read_databases` also works in place of `read_database` | `read_database` and `read_branch` |
-| `planetscale_list_invoices`, `planetscale_get_invoice_line_items` | `read_invoices` | |
-| `planetscale_get_organization_billing_payment_method` | `read_payment_method` | |
-| `planetscale_update_payment_method`, `planetscale_get_payment_method_setup` | `write_payment_method` | |
-| `planetscale_execute_read_query` | | Read-only set, plus the read-query connect and delete permissions above |
-| `planetscale_execute_write_query` | | Read-only set, plus the write-query connect and delete permissions above |
-| `planetscale_search_documentation`, `planetscale_submit_feedback`, `planetscale_ask_question` | None | None |
-| `planetscale_list_insights_agent_runs`, `planetscale_get_insights_agent_run`, `planetscale_get_insights_agent_schedules` | | `read_insights_agent` |
-| `planetscale_start_insights_agent_run`, `planetscale_cancel_insights_agent_run`, `planetscale_update_insights_agent_schedule` | | `write_insights_agent` |
+| `list_organizations` | None. Any valid token can list the organization it belongs to. | |
+| `get_organization`, `list_organization_regions`, `list_organization_cluster_sizes` | `read_organization` | |
+| `list_databases`, `get_database` | `read_databases` to see every database. Otherwise grant `read_database` on each database. | `read_database` |
+| `list_branches`, `get_branch`, `get_branch_schema`, `get_branch_metrics`, `get_postgres_logs` | | `read_branch` |
+| `list_dedicated_read_replicas`, `get_dedicated_read_replica`, `list_dedicated_read_replica_changes` | | `read_branch` |
+| `list_deploy_requests`, `get_deploy_request`, `list_deploy_operations` | | `read_deploy_request` |
+| `list_branch_backups` | `read_backups` also works on the organization | `read_database`, `read_branch`, and `read_backups` |
+| `list_branch_live_connections`, `update_billing_email` | Not available with service tokens. Use OAuth. | |
+| `get_branch_insights`, `list_schema_recommendations` | `read_databases` also works in place of `read_database` | `read_database` and `read_branch` |
+| `list_query_error_patterns`, `list_query_error_executions` | `read_databases` also works in place of `read_database` | `read_database` and `read_branch` |
+| `list_query_tags`, `get_query_tag`, `list_query_tag_summaries` | `read_databases` also works in place of `read_database` | `read_database` and `read_branch` |
+| `list_invoices`, `list_invoice_line_items` | `read_invoices` | |
+| `get_payment_method` | `read_payment_method` | |
+| `update_payment_method`, `get_payment_method_setup` | `write_payment_method` | |
+| `execute_read_query` | | Read-only set, plus the read-query connect and delete permissions above |
+| `execute_write_query` | | Read-only set, plus the write-query connect and delete permissions above |
+| `search_documentation`, `submit_mcp_feedback`, `ask_documentation_question` | None | None |
+| `list_insights_agent_runs`, `get_insights_agent_run`, `list_insights_agent_schedules`, `submit_insights_agent_feedback` | | `read_insights_agent` |
+| `start_insights_agent_run`, `cancel_insights_agent_run`, `update_insights_agent_schedule` | | `write_insights_agent` |
 
 Query, billing, and feedback tools, and the Insights Agent start, cancel, and schedule tools, are on the full MCP server only. The insights-only server still lists and shows Insights Agent runs and schedules.
 
