@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_keyspace_resize_request
 title: "Update_keyspace_resize_request"
 description: ""
-access_date: 2026-12-10T20:34:53.264Z
-current_date: 2026-12-10T20:34:53.264Z
+access_date: 2026-12-11T17:30:34.516Z
+current_date: 2026-12-11T17:30:34.516Z
 ---
 
 > ## Documentation Index
@@ -354,6 +354,13 @@ paths:
                   description: >-
                     The percentage of the buffer pool allocated to vector
                     indexes
+                rdonly_replicas:
+                  type: integer
+                  description: >-
+                    The number of rdonly replicas per shard in the primary
+                    region. Omit to keep the current count. Set to 0 to remove
+                    them. Can be set for production branches without read-only
+                    regions. Not available for imported or external keyspaces
       responses:
         '200':
           headers: {}
@@ -424,6 +431,18 @@ paths:
                   previous_replicas:
                     type: integer
                     description: Total number of replicas in the keyspace before resize
+                  rdonly_replicas:
+                    type:
+                      - integer
+                      - 'null'
+                    description: >-
+                      Number of rdonly replicas per shard requested in the
+                      primary region. Null if not specified in the request
+                  previous_rdonly_replicas:
+                    type: integer
+                    description: >-
+                      Number of rdonly replicas per shard in the primary region
+                      before resize
                   actor:
                     type: object
                     properties:
@@ -456,6 +475,8 @@ paths:
                   - previous_cluster_display_name
                   - replicas
                   - previous_replicas
+                  - rdonly_replicas
+                  - previous_rdonly_replicas
                   - actor
         '401':
           description: Unauthorized

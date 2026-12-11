@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_role
 title: "Get_role"
 description: ""
-access_date: 2026-12-10T20:34:53.264Z
-current_date: 2026-12-10T20:34:53.264Z
+access_date: 2026-12-11T17:30:34.516Z
+current_date: 2026-12-11T17:30:34.516Z
 ---
 
 > ## Documentation Index
@@ -587,17 +587,9 @@ paths:
         - oauth2:
             - database:manage_passwords
         - oauth2:
-            - database:manage_production_branch_passwords
-        - oauth2:
-            - database:manage_production_read_only_passwords
-        - oauth2:
             - database:manage_read_only_passwords
         - oauth2:
             - organization:manage_passwords
-        - oauth2:
-            - organization:manage_production_branch_passwords
-        - oauth2:
-            - organization:manage_production_read_only_passwords
         - oauth2:
             - organization:manage_read_only_passwords
         - service_token:

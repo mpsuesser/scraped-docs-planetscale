@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_keyspace_resize_requests
 title: "List_keyspace_resize_requests"
 description: ""
-access_date: 2026-12-10T20:34:53.264Z
-current_date: 2026-12-10T20:34:53.264Z
+access_date: 2026-12-11T17:30:34.516Z
+current_date: 2026-12-11T17:30:34.516Z
 ---
 
 > ## Documentation Index
@@ -472,6 +472,18 @@ paths:
                           description: >-
                             Total number of replicas in the keyspace before
                             resize
+                        rdonly_replicas:
+                          type:
+                            - integer
+                            - 'null'
+                          description: >-
+                            Number of rdonly replicas per shard requested in the
+                            primary region. Null if not specified in the request
+                        previous_rdonly_replicas:
+                          type: integer
+                          description: >-
+                            Number of rdonly replicas per shard in the primary
+                            region before resize
                         actor:
                           type: object
                           properties:
@@ -504,6 +516,8 @@ paths:
                         - previous_cluster_display_name
                         - replicas
                         - previous_replicas
+                        - rdonly_replicas
+                        - previous_rdonly_replicas
                         - actor
                 required:
                   - type

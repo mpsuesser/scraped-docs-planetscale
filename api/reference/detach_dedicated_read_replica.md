@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/detach_dedicated_read_replica
 title: "Detach_dedicated_read_replica"
 description: ""
-access_date: 2026-12-10T20:34:53.264Z
-current_date: 2026-12-10T20:34:53.264Z
+access_date: 2026-12-11T17:30:34.516Z
+current_date: 2026-12-11T17:30:34.516Z
 ---
 
 > ## Documentation Index
@@ -724,9 +724,7 @@ paths:
             - organization:write_databases
         - service_token:
             - create_branch
-        - service_token:
             - restore_production_branch_backup
-        - service_token:
             - write_database
 components:
   securitySchemes:

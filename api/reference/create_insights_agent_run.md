@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_insights_agent_run
 title: "Create_insights_agent_run"
 description: ""
-access_date: 2026-12-10T20:34:53.264Z
-current_date: 2026-12-10T20:34:53.264Z
+access_date: 2026-12-11T17:30:34.516Z
+current_date: 2026-12-11T17:30:34.516Z
 ---
 
 > ## Documentation Index
@@ -401,6 +401,28 @@ paths:
                     description: >-
                       What a completed run produced: changed code, branch tuning
                       suggestions, or no change
+                  superseded_by_run_number:
+                    type:
+                      - integer
+                      - 'null'
+                    description: >-
+                      The number of the newer branch tuning run on the same
+                      branch that superseded all of the run's suggestions
+                  suggestion_states:
+                    type: array
+                    description: The states of the run's suggestions, each listed once
+                    items:
+                      type: string
+                      enum:
+                        - open
+                        - queued
+                        - applying
+                        - applied
+                        - dismissed
+                        - expired
+                        - superseded
+                        - failed
+                        - skipped
                   title:
                     type:
                       - string
@@ -714,8 +736,8 @@ paths:
                           type: object
                           additionalProperties: true
                           description: >-
-                            The cluster, keyspace, or VTGates the suggestion
-                            changes. Keyspace targets include the keyspace name.
+                            The cluster, keyspace, shard, or VTGates the
+                            suggestion changes
                         parameter:
                           type:
                             - object
@@ -815,6 +837,7 @@ paths:
                           enum:
                             - open
                             - queued
+                            - applying
                             - applied
                             - dismissed
                             - expired
@@ -1000,6 +1023,8 @@ paths:
                   - run_type
                   - state
                   - outcome
+                  - superseded_by_run_number
+                  - suggestion_states
                   - title
                   - summary
                   - html_summary

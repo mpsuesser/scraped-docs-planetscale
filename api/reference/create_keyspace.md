@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_keyspace
 title: "Create_keyspace"
 description: ""
-access_date: 2026-12-10T20:34:53.264Z
-current_date: 2026-12-10T20:34:53.264Z
+access_date: 2026-12-11T17:30:34.516Z
+current_date: 2026-12-11T17:30:34.516Z
 ---
 
 > ## Documentation Index
@@ -386,6 +386,9 @@ paths:
                   extra_replicas:
                     type: integer
                     description: Number of extra replicas in the keyspace
+                  rdonly_replicas:
+                    type: integer
+                    description: Number of rdonly replicas per shard in the primary region
                   created_at:
                     type: string
                     description: When the keyspace was created
@@ -533,6 +536,7 @@ paths:
                   - external
                   - replicas
                   - extra_replicas
+                  - rdonly_replicas
                   - created_at
                   - updated_at
                   - cluster_name

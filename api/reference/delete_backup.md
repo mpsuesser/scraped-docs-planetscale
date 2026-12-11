@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/delete_backup
 title: "Delete_backup"
 description: ""
-access_date: 2026-12-10T20:34:53.264Z
-current_date: 2026-12-10T20:34:53.264Z
+access_date: 2026-12-11T17:30:34.516Z
+current_date: 2026-12-11T17:30:34.516Z
 ---
 
 > ## Documentation Index
@@ -354,8 +354,6 @@ paths:
         '500':
           description: Internal Server Error
       security:
-        - oauth2:
-            - branch:delete_backups
         - oauth2:
             - database:delete_backups
         - oauth2:

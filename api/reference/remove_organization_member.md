@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/remove_organization_member
 title: "Remove_organization_member"
 description: ""
-access_date: 2026-12-10T20:34:53.264Z
-current_date: 2026-12-10T20:34:53.264Z
+access_date: 2026-12-11T17:30:34.516Z
+current_date: 2026-12-11T17:30:34.516Z
 ---
 
 > ## Documentation Index
@@ -358,9 +358,7 @@ paths:
           description: Internal Server Error
       security:
         - oauth2:
-            - organization:write_organization
-        - service_token:
-            - write_organization
+            - organization:delete_members
 components:
   securitySchemes:
     oauth2:

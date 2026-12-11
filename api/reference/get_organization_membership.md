@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_organization_membership
 title: "Get_organization_membership"
 description: ""
-access_date: 2026-12-10T20:34:53.264Z
-current_date: 2026-12-10T20:34:53.264Z
+access_date: 2026-12-11T17:30:34.516Z
+current_date: 2026-12-11T17:30:34.516Z
 ---
 
 > ## Documentation Index
@@ -457,7 +457,7 @@ paths:
           description: Internal Server Error
       security:
         - oauth2:
-            - organization:read_organization
+            - organization:read_members
         - service_token:
             - read_organization
 components:

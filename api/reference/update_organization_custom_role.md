@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_organization_custom_role
 title: "Update_organization_custom_role"
 description: ""
-access_date: 2026-12-10T20:34:53.264Z
-current_date: 2026-12-10T20:34:53.264Z
+access_date: 2026-12-11T17:30:34.516Z
+current_date: 2026-12-11T17:30:34.516Z
 ---
 
 > ## Documentation Index
@@ -367,6 +367,7 @@ paths:
                       - list_organization_invoices
                       - list_planetscale_admin_access_requests
                       - manage_all_service_tokens
+                      - manage_organization_webhooks
                       - pay_organization_invoice
                       - read_oauth_authorizations
                       - read_oidc_trusts
@@ -399,6 +400,7 @@ paths:
                       - read_metrics_endpoints
                       - read_oauth_applications
                       - read_oauth_tokens
+                      - read_organization_webhooks
                       - read_schema_recommendations
                       - show_database
                       - show_organization
@@ -531,6 +533,7 @@ paths:
                             - list_organization_invoices
                             - list_planetscale_admin_access_requests
                             - manage_all_service_tokens
+                            - manage_organization_webhooks
                             - pay_organization_invoice
                             - read_oauth_authorizations
                             - read_oidc_trusts
@@ -563,6 +566,7 @@ paths:
                             - read_metrics_endpoints
                             - read_oauth_applications
                             - read_oauth_tokens
+                            - read_organization_webhooks
                             - read_schema_recommendations
                             - show_database
                             - show_organization
