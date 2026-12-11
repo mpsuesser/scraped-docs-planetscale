@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/database
 title: "Database"
 description: ""
-access_date: 2026-12-09T17:27:15.652Z
-current_date: 2026-12-09T17:27:15.652Z
+access_date: 2026-12-11T17:10:19.200Z
+current_date: 2026-12-11T17:10:19.200Z
 ---
 
 ## Getting Started
@@ -106,7 +106,7 @@ Some of the sub-commands have additional flags unique to the sub-command. This s
 | `--columns <TABLE:COLUMN_LIST>` | Specify which columns to include when dumping specific tables. Use format `table:col1,col2`. Can be specified multiple times. | `dump` |
 | `--wheres string` | Comma separated string of WHERE clauses to filter the tables to dump. | `dump` |
 | `--replica` | Dump from a replica tablet in the primary region (if available; will fail if not). | `dump` |
-| `--rdonly` | Dump from a rdonly tablet in the primary region (if available; will fail if not). Not for separate read-only regions. Use `--read-only-region` instead. | `dump` |
+| `--rdonly` | Dump from a [read-only replica](../vitess/scaling/rdonly-replicas.md) in the primary region (if available; will fail if not). Not for separate read-only regions. Use `--read-only-region` instead. | `dump` |
 | `--read-only-region <REGION>` | Dump from a Vitess [read-only region](../vitess/scaling/read-only-regions.md) (region slug, display name, or id). List regions with `pscale keyspace read-only-regions`. Cannot be combined with `--replica` or `--rdonly`. | `dump` |
 | `--keyspace <KEYSPACE_NAME>` | Optionally target a specific keyspace to be dumped. Useful for sharded databases. | `dump` |
 | `--shard <SHARD_NAME>` | Optional shard to target, must be used with keyspace | `dump` |

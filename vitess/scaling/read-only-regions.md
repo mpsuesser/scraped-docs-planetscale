@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/scaling/read-only-regions
 title: "Read Only Regions"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-11T17:10:19.200Z
+current_date: 2026-12-11T17:10:19.200Z
 ---
 
 > ## Documentation Index
@@ -34,6 +34,8 @@ Replicate your production database across the globe by creating read-only region
 This feature supports globally distributed applications by enabling your database to perform low latency reads in the regions closest to your applications and users.
 
 Read-only regions are configured per [keyspace](https://planetscale.com/docs/vitess/sharding/keyspaces.md). Each read-only region runs a single replica by default, and you can choose the cluster size and number of replicas for each region independently of your primary region.
+
+A branch can't have read-only regions and [read-only replicas](https://planetscale.com/docs/vitess/scaling/rdonly-replicas.md) at the same time.
 
 ## How to create a read-only region
 

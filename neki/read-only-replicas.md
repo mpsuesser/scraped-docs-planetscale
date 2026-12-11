@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/read-only-replicas
 title: "Read Only Replicas"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-11T17:10:19.200Z
+current_date: 2026-12-11T17:10:19.200Z
 ---
 
 > ## Documentation Index
@@ -24,6 +24,10 @@ current_date: 2026-12-04T14:46:44.744Z
 # Read-only replicas
 
 > Add Neki read-only replicas to serve long-running reads without using the replicas that take over during failover.
+
+This page covers Neki.
+
+Vitess version: [Vitess](https://planetscale.com/docs/vitess/scaling/rdonly-replicas.md)
 
 A read-only replica is a Postgres instance in a shard that copies changes from
 the primary and serves reads. Neki never promotes a read-only replica to

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/keyspace
 title: "Keyspace"
 description: ""
-access_date: 2026-10-21T12:54:15.756Z
-current_date: 2026-10-21T12:54:15.756Z
+access_date: 2026-12-11T17:10:19.200Z
+current_date: 2026-12-11T17:10:19.200Z
 ---
 
 ## Getting started
@@ -35,7 +35,7 @@ pscale keyspace <SUB-COMMAND> <FLAG>
 | `parameters changes cancel <DATABASE_NAME> <BRANCH_NAME> <KEYSPACE_NAME> <CHANGE_ID>` |  | Vitess | Cancel a parameter change that hasn’t started applying. |
 | `show <DATABASE_NAME> <BRANCH_NAME> <KEYSPACE_NAME>` |  | Vitess | Show a specific keyspace within a database branch. |
 | `read-only-regions <DATABASE_NAME> <BRANCH_NAME> <KEYSPACE_NAME>` |  | Vitess | List [read-only regions](../vitess/scaling/read-only-regions.md) for a keyspace. |
-| `resize <DATABASE_NAME> <BRANCH_NAME> <KEYSPACE_NAME>` | `--cluster-size <SIZE>`, `--additional-replicas <NUMBER>` | Vitess | Resize a keyspace, including external keyspaces. |
+| `resize <DATABASE_NAME> <BRANCH_NAME> <KEYSPACE_NAME>` | `--cluster-size <SIZE>`, `--additional-replicas <NUMBER>`, `--rdonly-replicas <NUMBER>` | Vitess | Resize a keyspace, including external keyspaces. |
 | `resize cancel <DATABASE_NAME> <BRANCH_NAME> <KEYSPACE_NAME>` |  | Vitess | Cancel an ongoing keyspace resize. |
 | `resize status <DATABASE_NAME> <BRANCH_NAME> <KEYSPACE_NAME>` |  | Vitess | Show the status of the keyspace’s last resize. |
 | `settings <DATABASE_NAME> <BRANCH_NAME> <KEYSPACE_NAME>` |  | Vitess | Show the settings for a keyspace. |
@@ -57,6 +57,7 @@ pscale keyspace <SUB-COMMAND> <FLAG>
 | `--min-tls-version <VERSION>` | Minimum TLS version for the external connection. | `create-external` |
 | `--password <PASSWORD>` | Password for the external MySQL user. | `create-external` |
 | `--port <PORT>` | Port of the external MySQL server. Default is `3306`. | `create-external` |
+| `--rdonly-replicas <NUMBER>` | `<NUMBER>` is the number of [read-only replicas](../vitess/scaling/rdonly-replicas.md) per shard. Set it to `0` to remove them. Only available on production branches without read-only regions. Not available for external keyspaces. | `resize` |
 | `--skip-lint-errors` | Create even if datasource lint reports errors, when the organization allows it. | `create-external` |
 | `--source-database <NAME>` | Name of the database on the external MySQL server, not the PlanetScale database. | `create-external` |
 | `--ssl-certificate-authority <CA>` | CA certificate chain, or a path to a PEM file. | `create-external` |

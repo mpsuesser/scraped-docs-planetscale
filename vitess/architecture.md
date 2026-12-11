@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/architecture
 title: "Architecture"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-11T17:10:19.200Z
+current_date: 2026-12-11T17:10:19.200Z
 ---
 
 > ## Documentation Index
@@ -77,11 +77,11 @@ You can add [read-only regions](https://planetscale.com/docs/vitess/scaling/read
 This can help reduce read latency for application servers that are distributed around the world.
 Each read-only region's cluster size and number of replicas are configured per keyspace on the [Clusters page](https://planetscale.com/docs/vitess/cluster-configuration.md).
 
-Below, you can see our database has the primary and two replicas in `us-east-2` with read-only replicas added in both `us-west-2` and `eu-central-1`.
+Below, you can see our database has the primary and two replicas in `us-east-2` with read-only regions added in both `us-west-2` and `eu-central-1`.
 
 ![Production branch with read-only regions architecture](https://mintcdn.com/planetscale-2/pncBnOWnwAfGxG1f/images/architecture/read-only-regions.png?fit=max\&auto=format\&n=pncBnOWnwAfGxG1f\&q=85\&s=e04cbb60812049bae0cd8e02d6ecfea0)
 
-The read-only replicas can be identified by the blue globe icon.
+The read-only region replicas can be identified by the blue globe icon.
 
 ## Infrastructure metrics
 

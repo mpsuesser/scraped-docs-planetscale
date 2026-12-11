@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/scaling/replicas
 title: "Replicas"
 description: ""
-access_date: 2026-11-24T22:00:06.512Z
-current_date: 2026-11-24T22:00:06.512Z
+access_date: 2026-12-11T17:10:19.200Z
+current_date: 2026-12-11T17:10:19.200Z
 ---
 
 ## Overview
@@ -15,7 +15,7 @@ Replicas serve two main purposes:
 
 Before utilizing replicas for reducing load on the primary, it’s important to understand the trade-offs. For more information, see the [Data consistency and replication lag](#data-consistency-and-replication-lag) section.
 
-For information on replicas running in additional regions, see: [Read-only regions](read-only-regions.md).
+For information on replicas running in additional regions, see: [Read-only regions](read-only-regions.md). To run analytics and other long-running queries away from these replicas, see: [Read-only replicas](rdonly-replicas.md).
 
 ## How to query replicas
 
