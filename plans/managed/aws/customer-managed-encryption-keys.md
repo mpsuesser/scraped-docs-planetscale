@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/plans/managed/aws/customer-managed-encryption-keys
 title: "Customer Managed Encryption Keys"
 description: ""
-access_date: 2026-12-07T18:16:50.788Z
-current_date: 2026-12-07T18:16:50.788Z
+access_date: 2026-12-11T01:22:11.073Z
+current_date: 2026-12-11T01:22:11.073Z
 ---
 
 > ## Documentation Index
@@ -63,58 +63,66 @@ We recommend turning on automatic rotation on the primary key.
 
 ## Add PlanetScale to the key policy
 
-Add the statements below to your key's policy before you create a database with the key. Your Solutions Engineer will send you the values for `<backups-tag>` and `<ebs-driver-role>`. Replace `<key-account-id>` with the ID of the account that holds the key, `<deployment-account-id>` with the ID of the account your PlanetScale Managed deployment runs in, and `<region>` with your database's region. If the key is in your deployment account, both IDs are the same.
+Replace your key's policy with the one below before you create a database with the key. Make the change as one of the admin roles the policy names, or AWS rejects it. Your Solutions Engineer sends you `<backups-tag>` and `<ebs-driver-role>`. Fill in the rest:
 
-Give key administration to your own admin roles, not the account root, and leave out actions that use the key, such as `kms:Encrypt` and `kms:Decrypt`. AWS's default key policy grants the account root `kms:*`, which lets any role in the account with KMS permissions use and manage the key, including PlanetScale's roles in your account. Make sure the admin roles you name stay in place. If they're deleted, no one can manage the key.
+* `<your-admin-role>`: the role that manages the key
+* `<key-account-id>`: the account that holds the key
+* `<deployment-account-id>`: the account your PlanetScale Managed deployment runs in. If the key is in that account, both IDs are the same.
+* `<region>`: your database's AWS region, such as `eu-west-1`
+
+The policy leaves out AWS's default statement that grants the account root `kms:*`. That statement lets any role in the account with KMS permissions use and manage the key, including PlanetScale's roles when the key is in your deployment account. If the admin roles you name are deleted, no one can manage the key.
 
 ```json theme={null}
-[
-  {
-    "Sid": "KeyAdministrators",
-    "Effect": "Allow",
-    "Principal": { "AWS": ["arn:aws:iam::<key-account-id>:role/<your-admin-role>"] },
-    "Action": [
-      "kms:Create*", "kms:Describe*", "kms:Enable*", "kms:List*", "kms:Put*", "kms:Update*",
-      "kms:Revoke*", "kms:Disable*", "kms:Get*", "kms:Delete*", "kms:TagResource", "kms:UntagResource",
-      "kms:ReplicateKey", "kms:RotateKeyOnDemand", "kms:ScheduleKeyDeletion", "kms:CancelKeyDeletion"
-    ],
-    "Resource": "*"
-  },
-  {
-    "Sid": "PlanetScaleBackups",
-    "Effect": "Allow",
-    "Principal": { "AWS": "arn:aws:iam::<deployment-account-id>:root" },
-    "Action": ["kms:Encrypt", "kms:Decrypt", "kms:ReEncrypt*", "kms:GenerateDataKey*"],
-    "Resource": "*",
-    "Condition": {
-      "StringEquals": {
-        "aws:PrincipalTag/hz-backups": "<backups-tag>",
-        "kms:EncryptionContext:database_id": "${aws:PrincipalTag/database_id}"
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "KeyAdministrators",
+      "Effect": "Allow",
+      "Principal": { "AWS": ["arn:aws:iam::<key-account-id>:role/<your-admin-role>"] },
+      "Action": [
+        "kms:Create*", "kms:Describe*", "kms:Enable*", "kms:List*", "kms:Put*", "kms:Update*",
+        "kms:Revoke*", "kms:Disable*", "kms:Get*", "kms:Delete*", "kms:TagResource", "kms:UntagResource",
+        "kms:ReplicateKey", "kms:RotateKeyOnDemand", "kms:ScheduleKeyDeletion", "kms:CancelKeyDeletion"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "PlanetScaleBackups",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::<deployment-account-id>:root" },
+      "Action": ["kms:Encrypt", "kms:Decrypt", "kms:ReEncrypt*", "kms:GenerateDataKey*"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:PrincipalTag/hz-backups": "<backups-tag>",
+          "kms:EncryptionContext:database_id": "${aws:PrincipalTag/database_id}"
+        }
+      }
+    },
+    {
+      "Sid": "PlanetScaleDisks",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::<deployment-account-id>:role/<ebs-driver-role>" },
+      "Action": ["kms:Encrypt", "kms:Decrypt", "kms:ReEncrypt*", "kms:GenerateDataKey*", "kms:DescribeKey"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": { "kms:ViaService": "ec2.<region>.amazonaws.com" }
+      }
+    },
+    {
+      "Sid": "PlanetScaleDiskGrants",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::<deployment-account-id>:role/<ebs-driver-role>" },
+      "Action": ["kms:CreateGrant", "kms:ListGrants", "kms:RevokeGrant"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": { "kms:ViaService": "ec2.<region>.amazonaws.com" },
+        "Bool": { "kms:GrantIsForAWSResource": "true" }
       }
     }
-  },
-  {
-    "Sid": "PlanetScaleDisks",
-    "Effect": "Allow",
-    "Principal": { "AWS": "arn:aws:iam::<deployment-account-id>:role/<ebs-driver-role>" },
-    "Action": ["kms:Encrypt", "kms:Decrypt", "kms:ReEncrypt*", "kms:GenerateDataKey*", "kms:DescribeKey"],
-    "Resource": "*",
-    "Condition": {
-      "StringEquals": { "kms:ViaService": "ec2.<region>.amazonaws.com" }
-    }
-  },
-  {
-    "Sid": "PlanetScaleDiskGrants",
-    "Effect": "Allow",
-    "Principal": { "AWS": "arn:aws:iam::<deployment-account-id>:role/<ebs-driver-role>" },
-    "Action": ["kms:CreateGrant", "kms:ListGrants", "kms:RevokeGrant"],
-    "Resource": "*",
-    "Condition": {
-      "StringEquals": { "kms:ViaService": "ec2.<region>.amazonaws.com" },
-      "Bool": { "kms:GrantIsForAWSResource": "true" }
-    }
-  }
-]
+  ]
+}
 ```
 
 * **`KeyAdministrators`** lets your admin roles manage the key without using it.
@@ -147,7 +155,7 @@ Give key administration to your own admin roles, not the account root, and leave
 
 > [tab] API
 >
-> Pass the ARN of the primary key as `encryption_key_id` when you [create a database](https://planetscale.com/docs/api/reference/create_database.md):
+> Pass the ARN of the primary key as `encryption_key_id` when you [create a database](https://planetscale.com/docs/api/reference/create_database.md). `region` takes a region slug from [list regions](https://planetscale.com/docs/api/reference/list_regions_for_organization.md), not an AWS region code:
 >
 > ```bash theme={null}
 > curl --request POST \
@@ -157,7 +165,7 @@ Give key administration to your own admin roles, not the account root, and leave
 >   --data '{
 >     "name": "<database>",
 >     "kind": "postgresql",
->     "region": "<region>",
+>     "region": "<planetscale-region>",
 >     "cluster_size": "<cluster-size>",
 >     "encryption_key_id": "arn:aws:kms:<region>:<key-account-id>:key/mrk-<key-id>"
 >   }'
@@ -187,11 +195,11 @@ Contact your Solutions Engineer. We replace every instance onto disks encrypted 
 
 ### New disks don't come up
 
-The disk statements are missing or wrong. CloudTrail shows `AccessDenied` on `GenerateDataKeyWithoutPlaintext` from our storage driver role. Disks recover on their own a few minutes after you fix the policy.
+The disk statements are missing or wrong. CloudTrail in your deployment account shows `AccessDenied` on `GenerateDataKeyWithoutPlaintext` from our storage driver role. Disks recover on their own a few minutes after you fix the policy.
 
 ### Backups or WAL archiving fail
 
-The backup statement is missing or wrong. CloudTrail shows `AccessDenied` on `Encrypt` from our backup role.
+The backup statement is missing or wrong. CloudTrail in your deployment account shows `AccessDenied` on `Encrypt` from our backup role.
 
 ### A disk fails to attach with `CustomerKeyHasBeenRevoked`
 
