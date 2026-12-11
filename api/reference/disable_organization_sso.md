@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/disable_organization_sso
 title: "Disable_organization_sso"
 description: ""
-access_date: 2026-12-10T20:34:53.264Z
-current_date: 2026-12-10T20:34:53.264Z
+access_date: 2026-12-11T22:23:04.621Z
+current_date: 2026-12-11T22:23:04.621Z
 ---
 
 > ## Documentation Index
@@ -610,6 +610,9 @@ components:
             organization:write_production_branch_vschemas: >-
               Update VSchemas, routing rules, and data topology on production
               branches in an organization
+            organization:write_teams: >-
+              Create and update teams, manage team members, and assign databases
+              to teams in an organization
             organization:write_workflows: Create and manage workflows in an organization
             profile: Read user profile
             read_databases: Read organization databases

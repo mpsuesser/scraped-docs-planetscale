@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_postgres_versions
 title: "List_postgres_versions"
 description: ""
-access_date: 2026-12-10T20:34:53.264Z
-current_date: 2026-12-10T20:34:53.264Z
+access_date: 2026-12-11T22:23:04.621Z
+current_date: 2026-12-11T22:23:04.621Z
 ---
 
 > ## Documentation Index
@@ -339,6 +339,13 @@ paths:
             soon.
         '500':
           description: Internal Server Error
+      security:
+        - oauth2:
+            - organization:read_organization
+        - oauth2:
+            - user:read_organizations
+        - service_token:
+            - read_organization
 components:
   securitySchemes:
     oauth2:
@@ -519,6 +526,9 @@ components:
             organization:write_production_branch_vschemas: >-
               Update VSchemas, routing rules, and data topology on production
               branches in an organization
+            organization:write_teams: >-
+              Create and update teams, manage team members, and assign databases
+              to teams in an organization
             organization:write_workflows: Create and manage workflows in an organization
             profile: Read user profile
             read_databases: Read organization databases
