@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/troubleshooting/switchovers
 title: "Switchovers"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-11T16:44:08.508Z
+current_date: 2026-12-11T16:44:08.508Z
 ---
 
 > ## Documentation Index
@@ -80,6 +80,21 @@ curl -X POST \
 ```
 
 A candidate can only be specified for a branch with replicas.
+
+## Controlling when a switchover happens
+
+By default, planned maintenance switches the primary over whenever it is necessary. To choose when that happens, set the **Failover strategy** parameter to `manual` on the [Parameters](https://planetscale.com/docs/postgres/cluster-configuration/parameters.md) tab.
+
+With the `manual` strategy:
+
+1. Maintenance restarts the replicas as usual.
+2. Before it performs the switchover, maintenance waits. A banner on the dashboard shows that the branch has a pending switchover.
+3. When you're ready, select **Switch over to replica** in the banner, or [start a switchover](#start-a-switchover) from the CLI or the API.
+4. Maintenance is executed on the old primary.
+
+> [!NOTE]
+>
+> The `manual` strategy only applies to planned maintenance. Emergency failovers still happen right away. For example, if the primary fails, or its node is going away or has imminent maintenance, the failover does not wait.
 
 ## Track the outcome
 

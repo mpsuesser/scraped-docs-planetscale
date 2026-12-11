@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/cluster-configuration/maintenance-windows
 title: "Maintenance Windows"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-11T16:44:08.508Z
+current_date: 2026-12-11T16:44:08.508Z
 ---
 
 > ## Documentation Index
@@ -100,7 +100,7 @@ If you don't want to wait for your window, [apply the update](https://planetscal
 
 ### What happens during the restart
 
-Each Postgres instance restarts once, replicas first. If your branch has replicas, we switch the primary over to an updated replica before restarting it, and writes pause briefly while the switchover completes. If your branch has no replicas, Postgres is unavailable while it restarts, usually for under a minute.
+Each Postgres instance restarts once, replicas first. If your branch has replicas, we switch the primary over to an updated replica before restarting it, and writes pause briefly while the switchover completes. To start that switchover yourself, see [controlling when a switchover happens](https://planetscale.com/docs/postgres/troubleshooting/switchovers.md#controlling-when-a-switchover-happens). If your branch has no replicas, Postgres is unavailable while it restarts, usually for under a minute.
 
 ## Reduce the impact of a restart
 

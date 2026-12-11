@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/cluster-configuration/parameters
 title: "Parameters"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-11T16:44:08.508Z
+current_date: 2026-12-11T16:44:08.508Z
 ---
 
 > ## Documentation Index
@@ -151,6 +151,7 @@ The following table shows the default values for parameters that are displayed b
 | sync\_replication\_slots | | Enables standbys to synchronize logical replication streams from the primary. Required for logical replication failover |
 | **Failover** | | |
 | failover\_delay | | Sets the time to wait before triggering a failover to drain inflight transactions |
+| failover\_strategy | | Sets whether planned maintenance switches over the primary automatically or waits for you to start a switchover. Emergency failovers always happen right away. See [controlling when a switchover happens](https://planetscale.com/docs/postgres/troubleshooting/switchovers.md#controlling-when-a-switchover-happens) |
 | **Statistics** | | |
 | track\_io\_timing | | Enables timing of database I/O calls. This may cause significant overhead |
 | **Logging** | | |
