@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_invoice_line_items
 title: "Get_invoice_line_items"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -430,6 +430,9 @@ paths:
                             - created_at
                             - updated_at
                             - deleted_at
+                          description: >-
+                            The resource for the line item, like a branch or
+                            database.
                       required:
                         - id
                         - subtotal

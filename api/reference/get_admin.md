@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_admin
 title: "Get_admin"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -365,6 +365,7 @@ paths:
                       - cpu
                       - ram
                       - sort_order
+                    description: The size of the admin
                   admin_size:
                     type: string
                     description: The admin size SKU name

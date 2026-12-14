@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_backup
 title: "Get_backup"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -423,6 +423,7 @@ paths:
                     description: The tablet type a MySQL clone backup was taken from
                   restored_branches:
                     type: array
+                    description: Branches that have been restored with this backup
                     items:
                       type: object
                       properties:
@@ -467,6 +468,7 @@ paths:
                       - id
                       - display_name
                       - avatar_url
+                    description: The actor who created the backup
                   backup_policy:
                     type:
                       - object
@@ -559,6 +561,7 @@ paths:
                       - last_ran_at
                       - next_run_at
                       - required
+                    description: The backup policy that created this backup
                   schema_snapshot:
                     type:
                       - object
@@ -591,6 +594,7 @@ paths:
                       - updated_at
                       - linted_at
                       - url
+                    description: The schema snapshot associated with this backup
                   database_branch:
                     type:
                       - object
@@ -619,6 +623,7 @@ paths:
                       - created_at
                       - updated_at
                       - deleted_at
+                    description: The database branch that this backup belongs to
                 required:
                   - id
                   - name

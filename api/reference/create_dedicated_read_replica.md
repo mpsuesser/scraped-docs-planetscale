@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_dedicated_read_replica
 title: "Create_dedicated_read_replica"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -387,9 +387,11 @@ paths:
                     description: The name of the dedicated read replica
                   state:
                     type: string
-                    description: >-
-                      The state of the dedicated read replica: pending, ready,
-                      or deleting
+                    enum:
+                      - pending
+                      - ready
+                      - deleting
+                    description: The state of the dedicated read replica
                   replicas:
                     type: integer
                     description: >-
@@ -496,6 +498,7 @@ paths:
                       - id
                       - display_name
                       - avatar_url
+                    description: The actor who created the dedicated read replica
                   region:
                     type: object
                     properties:
@@ -554,6 +557,7 @@ paths:
                         type:
                           - array
                           - 'null'
+                        description: Availability zones in this region
                         items:
                           type: object
                           properties:
@@ -592,8 +596,10 @@ paths:
                       - postgresql_supported
                       - neki_supported
                       - tenancy
+                    description: The region in which the dedicated read replica was created
                   parameters:
                     type: array
+                    description: The configured parameters
                     items:
                       type: object
                       properties:
@@ -733,6 +739,7 @@ paths:
                             - id
                             - display_name
                             - avatar_url
+                          description: The actor who created the parameter
                       required:
                         - name
                         - display_name

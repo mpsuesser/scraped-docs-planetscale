@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/enable_safe_migrations
 title: "Enable_safe_migrations"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -492,6 +492,7 @@ paths:
                       - id
                       - display_name
                       - avatar_url
+                    description: The actor who created the branch
                   restored_from_branch:
                     type:
                       - object
@@ -520,6 +521,7 @@ paths:
                       - created_at
                       - updated_at
                       - deleted_at
+                    description: The parent branch from which the branch was restored
                   private_edge_connectivity:
                     type: boolean
                     description: True if private connections are enabled
@@ -593,6 +595,7 @@ paths:
                         type:
                           - array
                           - 'null'
+                        description: Availability zones in this region
                         items:
                           type: object
                           properties:
@@ -631,6 +634,7 @@ paths:
                       - postgresql_supported
                       - neki_supported
                       - tenancy
+                    description: Region in which the branch is deployed
                   parent_branch:
                     type:
                       - string

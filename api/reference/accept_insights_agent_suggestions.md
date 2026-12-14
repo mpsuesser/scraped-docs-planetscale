@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/accept_insights_agent_suggestions
 title: "Accept_insights_agent_suggestions"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -443,6 +443,9 @@ paths:
                         - type
                         - name
                         - shard
+                      description: >-
+                        The cluster, keyspace, shard, or VTGates the suggestion
+                        changes
                     parameter:
                       type:
                         - object
@@ -457,6 +460,9 @@ paths:
                       required:
                         - namespace
                         - name
+                      description: >-
+                        The parameter's namespace and name, for parameter
+                        suggestions
                     current_value:
                       type:
                         - string
@@ -489,6 +495,7 @@ paths:
                         - display_name
                         - sort_order
                         - metal
+                      description: The current cluster size, for cluster size suggestions
                     proposed_cluster:
                       type:
                         - object
@@ -511,6 +518,7 @@ paths:
                         - display_name
                         - sort_order
                         - metal
+                      description: The suggested cluster size, for cluster size suggestions
                     rationale:
                       type: string
                       description: Why the agent suggests the change
@@ -519,6 +527,7 @@ paths:
                       description: The rationale rendered as sanitized HTML
                     evidence:
                       type: array
+                      description: The measurements behind the suggestion
                       items:
                         type: object
                         properties:

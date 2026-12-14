@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_traffic_budgets_for_query
 title: "List_traffic_budgets_for_query"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -468,8 +468,10 @@ paths:
                             - id
                             - display_name
                             - avatar_url
+                          description: The actor who created the budget
                         rules:
                           type: array
+                          description: Traffic rules
                           items:
                             type: object
                             properties:
@@ -484,6 +486,7 @@ paths:
                                 description: The kind of rule
                               tags:
                                 type: array
+                                description: The tags associated with this rule
                                 items:
                                   type: object
                                   properties:
@@ -533,6 +536,7 @@ paths:
                                   - id
                                   - display_name
                                   - avatar_url
+                                description: The actor who created the rule
                               syntax_highlighted_sql:
                                 type: string
                                 description: Syntax highlighted SQL for rules with SQL keys

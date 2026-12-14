@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_change_requests
 title: "List_change_requests"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -337,10 +337,7 @@ paths:
             type: array
             items:
               type: string
-        - description: >-
-            Filter change requests by target type. Must contain one or more of:
-            NekiAdmin, NekiCluster, NekiConfigurationProfile, NekiExternalShard,
-            NekiRouter, or PostgresBouncer
+        - description: Filter change requests by target type
           name: target_types
           in: query
           style: form
@@ -349,6 +346,13 @@ paths:
             type: array
             items:
               type: string
+              enum:
+                - NekiAdmin
+                - NekiCluster
+                - NekiConfigurationProfile
+                - NekiExternalShard
+                - NekiRouter
+                - PostgresBouncer
         - description: >-
             Filter change requests for one target. Requires exactly one target
             type
@@ -494,6 +498,7 @@ paths:
                             - id
                             - display_name
                             - avatar_url
+                          description: The user who initiated the change request
                         target_id:
                           type:
                             - string
@@ -609,9 +614,15 @@ paths:
                           type:
                             - integer
                             - 'null'
+                          enum:
+                            - 40
+                            - 50
+                            - 60
+                            - 70
+                            - null
                           description: >-
                             The target average CPU utilization percentage when
-                            autoscaling, one of 40, 50, 60 or 70
+                            autoscaling
                         previous_router_size:
                           type:
                             - string
@@ -717,6 +728,7 @@ paths:
                             - storage_autoscaling
                             - storage_iops
                             - storage_throughput_mibs
+                          description: The storage configuration
                         previous_cluster_size:
                           type:
                             - string
@@ -782,6 +794,7 @@ paths:
                             - storage_autoscaling
                             - storage_iops
                             - storage_throughput_mibs
+                          description: The previous storage configuration
                         bouncer_size:
                           type:
                             - string
@@ -801,6 +814,10 @@ paths:
                           type:
                             - array
                             - 'null'
+                          description: >-
+                            Beta: the replica count for each zone that overrides
+                            replicas_per_cell after the change. Only zones the
+                            bouncer runs in are listed
                           items:
                             type: object
                             properties:
@@ -843,6 +860,10 @@ paths:
                           type:
                             - array
                             - 'null'
+                          description: >-
+                            Beta: the replica count for each zone that overrides
+                            replicas_per_cell before the change. Only zones the
+                            bouncer runs in are listed
                           items:
                             type: object
                             properties:

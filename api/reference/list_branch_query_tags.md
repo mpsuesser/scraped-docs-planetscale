@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_branch_query_tags
 title: "List_branch_query_tags"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -472,6 +472,7 @@ paths:
                           description: The number of queries that have this tag
                         values:
                           type: array
+                          description: The tag values
                           items:
                             type: object
                             properties:

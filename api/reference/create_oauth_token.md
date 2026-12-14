@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_oauth_token
 title: "Create_oauth_token"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -472,6 +472,7 @@ paths:
                     type:
                       - array
                       - 'null'
+                    description: The accesses issued to this service token
                     items:
                       type: object
                       properties:
@@ -525,6 +526,9 @@ paths:
                             - created_at
                             - updated_at
                             - deleted_at
+                          description: >-
+                            The resource the service token access grants access
+                            to
                       required:
                         - id
                         - access
@@ -543,6 +547,7 @@ paths:
                         properties:
                           databases:
                             type: array
+                            description: Databases the token can access
                             items:
                               type: object
                               properties:
@@ -569,6 +574,7 @@ paths:
                                 - url
                           accesses:
                             type: array
+                            description: Accesses the token has on the resources
                             items:
                               type: object
                               properties:
@@ -584,11 +590,13 @@ paths:
                         required:
                           - databases
                           - accesses
+                        description: Database access for the token
                       organization:
                         type: object
                         properties:
                           organizations:
                             type: array
+                            description: Organizations the token can access
                             items:
                               type: object
                               properties:
@@ -607,6 +615,7 @@ paths:
                                 - url
                           accesses:
                             type: array
+                            description: Accesses the token has on the resources
                             items:
                               type: object
                               properties:
@@ -622,11 +631,13 @@ paths:
                         required:
                           - organizations
                           - accesses
+                        description: Organization access for the token
                       branch:
                         type: object
                         properties:
                           branches:
                             type: array
+                            description: Branches the token can access
                             items:
                               type: object
                               properties:
@@ -657,6 +668,7 @@ paths:
                                 - url
                           accesses:
                             type: array
+                            description: Accesses the token has on the resources
                             items:
                               type: object
                               properties:
@@ -672,11 +684,13 @@ paths:
                         required:
                           - branches
                           - accesses
+                        description: Branch access for the token
                       user:
                         type: object
                         properties:
                           users:
                             type: array
+                            description: Users the token can access
                             items:
                               type: object
                               properties:
@@ -691,6 +705,7 @@ paths:
                                 - id
                           accesses:
                             type: array
+                            description: Accesses the token has on the resources
                             items:
                               type: object
                               properties:
@@ -706,11 +721,13 @@ paths:
                         required:
                           - users
                           - accesses
+                        description: User access for the token
                     required:
                       - database
                       - organization
                       - branch
                       - user
+                    description: The oauth accesses issued to this service token
                 required:
                   - id
                   - name

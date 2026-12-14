@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_deploy_request_throttler
 title: "Update_deploy_request_throttler"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -392,8 +392,14 @@ paths:
                       - created_at
                       - updated_at
                       - deleted_at
+                    description: >-
+                      The resource that owns the throttler configurations;
+                      either a database or deploy request
                   configurations:
                     type: array
+                    description: >-
+                      Keyspace throttler configurations that exist in the
+                      configurable resource (database or deploy request)
                     items:
                       type: object
                       properties:

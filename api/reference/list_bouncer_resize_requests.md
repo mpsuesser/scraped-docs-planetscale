@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_bouncer_resize_requests
 title: "List_bouncer_resize_requests"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -419,6 +419,10 @@ paths:
                           type:
                             - array
                             - 'null'
+                          description: >-
+                            Beta: the replica count for each zone that overrides
+                            replicas_per_cell after the resize. Only zones the
+                            bouncer runs in are listed
                           items:
                             type: object
                             properties:
@@ -452,6 +456,10 @@ paths:
                           type:
                             - array
                             - 'null'
+                          description: >-
+                            Beta: the replica count for each zone that overrides
+                            replicas_per_cell before the resize. Only zones the
+                            bouncer runs in are listed
                           items:
                             type: object
                             properties:
@@ -508,6 +516,7 @@ paths:
                             - id
                             - display_name
                             - avatar_url
+                          description: The user who initiated the bouncer resize
                         bouncer:
                           type: object
                           properties:
@@ -534,6 +543,7 @@ paths:
                             - created_at
                             - updated_at
                             - deleted_at
+                          description: The bouncer that is resizing
                         sku:
                           type: object
                           properties:
@@ -558,6 +568,7 @@ paths:
                             - cpu
                             - ram
                             - sort_order
+                          description: The new size of the bouncer
                         previous_sku:
                           type: object
                           properties:
@@ -582,6 +593,7 @@ paths:
                             - cpu
                             - ram
                             - sort_order
+                          description: The old size of the bouncer
                       required:
                         - id
                         - state

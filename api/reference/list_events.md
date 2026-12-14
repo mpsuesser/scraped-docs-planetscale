@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_events
 title: "List_events"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -420,6 +420,7 @@ paths:
                             - organization
                             - database
                             - resource
+                          description: The payload webhooks receive for the event
                       required:
                         - id
                         - occurred_at

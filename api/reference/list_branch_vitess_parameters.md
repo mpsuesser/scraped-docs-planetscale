@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_branch_vitess_parameters
 title: "List_branch_vitess_parameters"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -353,6 +353,11 @@ paths:
                     description: The response type. Always "VitessParameters".
                   vtgate:
                     type: array
+                    description: >-
+                      The VTGate parameters for the branch. `min` and `max` are
+                      included when a parameter has a range: numbers for
+                      integer, float, and bytes parameters, and duration strings
+                      such as `720h` for duration parameters.
                     items:
                       type: object
                       properties:

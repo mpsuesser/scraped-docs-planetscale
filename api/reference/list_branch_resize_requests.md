@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_branch_resize_requests
 title: "List_branch_resize_requests"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -501,6 +501,7 @@ paths:
                             - id
                             - display_name
                             - avatar_url
+                          description: The user who initiated the branch resize request
                       required:
                         - id
                         - state

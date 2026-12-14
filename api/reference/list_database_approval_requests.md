@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_database_approval_requests
 title: "List_database_approval_requests"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -436,6 +436,9 @@ paths:
                             - created_at
                             - updated_at
                             - deleted_at
+                          description: >-
+                            The organization, database or keyspace the action
+                            applies to
                         actor:
                           type: object
                           properties:
@@ -452,6 +455,7 @@ paths:
                             - id
                             - display_name
                             - avatar_url
+                          description: The user who requested the action
                         approved_by:
                           type:
                             - object
@@ -470,6 +474,7 @@ paths:
                             - id
                             - display_name
                             - avatar_url
+                          description: The admin who approved the request
                       required:
                         - id
                         - action

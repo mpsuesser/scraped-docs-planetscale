@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_insights_agent_run
 title: "Create_insights_agent_run"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -469,6 +469,9 @@ paths:
                       - id
                       - display_name
                       - avatar_url
+                    description: >-
+                      The user or service token that started the run, or the
+                      PlanetScale bot for scheduled runs
                   branch:
                     type: object
                     properties:
@@ -495,6 +498,7 @@ paths:
                       - created_at
                       - updated_at
                       - deleted_at
+                    description: The branch the run belongs to
                   schedule:
                     type:
                       - object
@@ -568,6 +572,7 @@ paths:
                           - id
                           - display_name
                           - avatar_url
+                        description: Who created the schedule
                     required:
                       - id
                       - run_type
@@ -580,6 +585,7 @@ paths:
                       - next_run_at
                       - paused_at
                       - actor
+                    description: The schedule that started the run
                   repository:
                     type:
                       - object
@@ -590,6 +596,7 @@ paths:
                       run has no repository
                   query_patterns:
                     type: array
+                    description: The slow query patterns the run reviews
                     items:
                       type: object
                       properties:
@@ -632,6 +639,7 @@ paths:
                         - url
                   schema_recommendations:
                     type: array
+                    description: The schema recommendations the run implements
                     items:
                       type: object
                       properties:
@@ -710,6 +718,9 @@ paths:
                           - id
                           - number
                           - html_url
+                        description: >-
+                          The deploy request opened for the pull request's
+                          migration
                     required:
                       - number
                       - url
@@ -717,8 +728,10 @@ paths:
                       - merged_at
                       - closed_at
                       - deploy_request
+                    description: The pull request the run opened
                   suggestions:
                     type: array
+                    description: The configuration changes a branch tuning run suggests
                     items:
                       type: object
                       properties:
@@ -759,6 +772,9 @@ paths:
                             - type
                             - name
                             - shard
+                          description: >-
+                            The cluster, keyspace, shard, or VTGates the
+                            suggestion changes
                         parameter:
                           type:
                             - object
@@ -773,6 +789,9 @@ paths:
                           required:
                             - namespace
                             - name
+                          description: >-
+                            The parameter's namespace and name, for parameter
+                            suggestions
                         current_value:
                           type:
                             - string
@@ -805,6 +824,9 @@ paths:
                             - display_name
                             - sort_order
                             - metal
+                          description: >-
+                            The current cluster size, for cluster size
+                            suggestions
                         proposed_cluster:
                           type:
                             - object
@@ -827,6 +849,9 @@ paths:
                             - display_name
                             - sort_order
                             - metal
+                          description: >-
+                            The suggested cluster size, for cluster size
+                            suggestions
                         rationale:
                           type: string
                           description: Why the agent suggests the change
@@ -835,6 +860,7 @@ paths:
                           description: The rationale rendered as sanitized HTML
                         evidence:
                           type: array
+                          description: The measurements behind the suggestion
                           items:
                             type: object
                             properties:
@@ -956,6 +982,9 @@ paths:
                     type:
                       - array
                       - 'null'
+                    description: >-
+                      The stages of the run's latest attempt, in the order they
+                      started
                     items:
                       type: object
                       properties:
@@ -1044,6 +1073,7 @@ paths:
                       - note
                       - created_at
                       - updated_at
+                    description: The caller's feedback on the run
                   submitted_at:
                     type:
                       - string

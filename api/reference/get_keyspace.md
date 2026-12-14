@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_keyspace
 title: "Get_keyspace"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -448,6 +448,9 @@ paths:
                       - max_storage_bytes
                       - max_storage_bytes_managed_by_staff
                       - disk_scaling_strategy
+                    description: >-
+                      Disk storage configuration for the keyspace's dedicated
+                      disks
                   max_rollout:
                     type:
                       - integer
@@ -469,6 +472,7 @@ paths:
                           - always
                           - null
                         description: The replication durability strategy
+                    description: Replication durability configuration
                   vreplication_flags:
                     type: object
                     properties:
@@ -485,6 +489,7 @@ paths:
                       - optimize_inserts
                       - allow_no_blob_binlog_row_image
                       - vplayer_batching
+                    description: VReplication configuration
                   throttler:
                     type: object
                     properties:
@@ -499,6 +504,7 @@ paths:
                     required:
                       - enabled
                       - threshold
+                    description: Tablet throttler configuration
                   mysqld_options:
                     type: object
                     additionalProperties: true

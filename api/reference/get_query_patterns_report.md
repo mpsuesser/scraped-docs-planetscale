@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_query_patterns_report
 title: "Get_query_patterns_report"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -384,6 +384,7 @@ paths:
                       - id
                       - display_name
                       - avatar_url
+                    description: The actor who initiated the download
                 required:
                   - id
                   - state

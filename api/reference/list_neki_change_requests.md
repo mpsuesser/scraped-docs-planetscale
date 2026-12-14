@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_neki_change_requests
 title: "List_neki_change_requests"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -352,10 +352,7 @@ paths:
             type: array
             items:
               type: string
-        - description: >-
-            Filter change requests by target type. Must contain one or more of:
-            NekiAdmin, NekiCluster, NekiConfigurationProfile, NekiExternalShard,
-            or NekiRouter
+        - description: Filter change requests by target type
           name: target_types
           in: query
           style: form
@@ -364,6 +361,12 @@ paths:
             type: array
             items:
               type: string
+              enum:
+                - NekiAdmin
+                - NekiCluster
+                - NekiConfigurationProfile
+                - NekiExternalShard
+                - NekiRouter
         - description: >-
             Filter change requests for one target. Requires exactly one target
             type

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/disable_organization_sso
 title: "Disable_organization_sso"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -349,6 +349,7 @@ paths:
                       domain
                   domains:
                     type: array
+                    description: Email domains registered for SSO
                     items:
                       type: object
                       properties:

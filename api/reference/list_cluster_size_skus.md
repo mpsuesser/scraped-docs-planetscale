@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_cluster_size_skus
 title: "List_cluster_size_skus"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -407,7 +407,12 @@ paths:
                       type:
                         - string
                         - 'null'
-                      description: The provider of the cluster SKU (nil, AWS or GCP)
+                      enum:
+                        - AWS
+                        - AZURE
+                        - GCP
+                        - null
+                      description: The provider of the cluster SKU
                     default_vtgate:
                       type: string
                       description: The default vtgate size for the cluster SKU

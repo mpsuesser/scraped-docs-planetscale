@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_instant_branch_metrics
 title: "Get_instant_branch_metrics"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -422,8 +422,10 @@ paths:
                       - created_at
                       - updated_at
                       - deleted_at
+                    description: The branch these metrics belong to
                   metrics:
                     type: array
+                    description: The current metric values
                     items:
                       type: object
                       properties:
@@ -435,6 +437,10 @@ paths:
                           description: A human-readable metric label
                         values:
                           type: array
+                          description: >-
+                            Metric values grouped by their dimensions. Common
+                            keys are pod, role, and value; additional dimension
+                            keys may be present.
                           items:
                             type: object
                             properties:

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_extensions
 title: "List_extensions"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -361,6 +361,7 @@ paths:
                       description: The internal state of the extension
                     parameters:
                       type: array
+                      description: Parameter settings for the extension
                       items:
                         type: object
                         properties:
@@ -500,6 +501,7 @@ paths:
                               - id
                               - display_name
                               - avatar_url
+                            description: The actor who created the parameter
                         required:
                           - name
                           - display_name

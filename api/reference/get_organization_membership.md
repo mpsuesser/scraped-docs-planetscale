@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_organization_membership
 title: "Get_organization_membership"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -393,6 +393,7 @@ paths:
                           - created_at
                           - updated_at
                           - deleted_at
+                        description: The default organization for the user.
                       sso:
                         type:
                           - boolean
@@ -424,6 +425,7 @@ paths:
                       - created_at
                       - updated_at
                       - two_factor_auth_configured
+                    description: The user who is a member of the organization
                   role:
                     type: string
                     description: >-

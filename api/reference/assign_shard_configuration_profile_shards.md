@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/assign_shard_configuration_profile_shards
 title: "Assign_shard_configuration_profile_shards"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -364,7 +364,13 @@ paths:
                       description: The public ID of the shard
                     status:
                       type: string
-                      description: One of assigned, unchanged, or failed
+                      enum:
+                        - assigned
+                        - unchanged
+                        - failed
+                      description: >-
+                        The outcome of assigning the shard to the configuration
+                        profile
                     error:
                       type:
                         - object

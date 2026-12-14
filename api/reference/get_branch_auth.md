@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_branch_auth
 title: "Get_branch_auth"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -386,6 +386,7 @@ paths:
                       - issuer_url
                       - max_token_lifetime_seconds
                       - max_token_age_seconds
+                    description: The OIDC issuer settings
                   updated_at:
                     type:
                       - string

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_branch_tag_metrics
 title: "Get_branch_tag_metrics"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -463,6 +463,7 @@ paths:
                     description: The step interval in seconds between data points
                   series:
                     type: array
+                    description: A list of the time series metric data
                     items:
                       type: object
                       properties:

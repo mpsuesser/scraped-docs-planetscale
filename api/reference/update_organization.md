@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_organization
 title: "Update_organization"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -335,9 +335,13 @@ paths:
                   description: The expected monthly budget for the organization
                 mcp_access_level:
                   type: string
+                  enum:
+                    - none
+                    - read_only
+                    - read_write
                   description: >-
                     The query access level MCP clients can be granted for the
-                    organization (none, read_only, or read_write)
+                    organization
                 multiple_admins_required_for_database_deletion:
                   type: boolean
                   description: >-
@@ -447,9 +451,13 @@ paths:
                       enabled
                   mcp_access_level:
                     type: string
+                    enum:
+                      - none
+                      - read_only
+                      - read_write
                     description: >-
                       The query access level MCP clients can be granted for the
-                      organization (none, read_only, or read_write)
+                      organization
                   multiple_admins_required_for_database_deletion:
                     type: boolean
                     description: >-

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_database_regions
 title: "List_database_regions"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -441,6 +441,7 @@ paths:
                           type:
                             - array
                             - 'null'
+                          description: Availability zones in this region
                           items:
                             type: object
                             properties:

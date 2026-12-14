@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_branch_anomalies
 title: "List_branch_anomalies"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -445,6 +445,9 @@ paths:
                           type:
                             - array
                             - 'null'
+                          description: >-
+                            Queries correlated with the anomaly. Only included
+                            when retrieving a single anomaly.
                           items:
                             type: object
                             properties:

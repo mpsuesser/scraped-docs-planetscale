@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_password
 title: "Create_password"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -486,6 +486,7 @@ paths:
                       - id
                       - display_name
                       - avatar_url
+                    description: The user who created the password
                   region:
                     type: object
                     properties:
@@ -544,6 +545,7 @@ paths:
                         type:
                           - array
                           - 'null'
+                        description: Availability zones in this region
                         items:
                           type: object
                           properties:
@@ -582,6 +584,7 @@ paths:
                       - postgresql_supported
                       - neki_supported
                       - tenancy
+                    description: The region in which the password's branch operates
                   username:
                     type: string
                     description: The username for the password
@@ -623,6 +626,7 @@ paths:
                       - production
                       - mysql_edge_address
                       - private_edge_connectivity
+                    description: The branch for which the password was issued
                 required:
                   - id
                   - name

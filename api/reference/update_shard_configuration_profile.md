@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_shard_configuration_profile
 title: "Update_shard_configuration_profile"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -496,6 +496,7 @@ paths:
                       - storage_autoscaling
                       - storage_iops
                       - storage_throughput_mibs
+                    description: The storage configuration for the configuration profile
                   state:
                     type: string
                     enum:

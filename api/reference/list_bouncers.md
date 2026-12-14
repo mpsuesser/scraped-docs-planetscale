@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_bouncers
 title: "List_bouncers"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -420,6 +420,7 @@ paths:
                             - cpu
                             - ram
                             - sort_order
+                          description: The size of the bouncer
                         target:
                           type: string
                           enum:
@@ -434,6 +435,10 @@ paths:
                           type:
                             - array
                             - 'null'
+                          description: >-
+                            Beta: the replica count for each zone that overrides
+                            replicas_per_cell. Only zones the bouncer runs in
+                            are listed
                           items:
                             type: object
                             properties:
@@ -474,6 +479,7 @@ paths:
                             - id
                             - display_name
                             - avatar_url
+                          description: The actor who created the bouncer
                         branch:
                           type: object
                           properties:
@@ -500,8 +506,10 @@ paths:
                             - created_at
                             - updated_at
                             - deleted_at
+                          description: The branch that owns the bouncer
                         parameters:
                           type: array
+                          description: The configured parameters
                           items:
                             type: object
                             properties:
@@ -641,6 +649,7 @@ paths:
                                   - id
                                   - display_name
                                   - avatar_url
+                                description: The actor who created the parameter
                             required:
                               - name
                               - display_name

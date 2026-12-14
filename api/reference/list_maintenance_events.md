@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_maintenance_events
 title: "List_maintenance_events"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -475,6 +475,7 @@ paths:
                             - created_at
                             - updated_at
                             - deleted_at
+                          description: The branch the maintenance applies to
                         available_times:
                           type: array
                           description: The times the maintenance can be rescheduled to

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_role
 title: "Get_role"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -502,6 +502,7 @@ paths:
                       - created_at
                       - updated_at
                       - deleted_at
+                    description: The branch that owns the role
                   actor:
                     type: object
                     properties:
@@ -518,6 +519,7 @@ paths:
                       - id
                       - display_name
                       - avatar_url
+                    description: The actor who created the role
                   query_safety_settings:
                     type: object
                     properties:
@@ -538,6 +540,7 @@ paths:
                     required:
                       - require_where_on_delete
                       - require_where_on_update
+                    description: Query safety settings for the role
                 required:
                   - id
                   - name

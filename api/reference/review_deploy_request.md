@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/review_deploy_request
 title: "Review_deploy_request"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -391,6 +391,7 @@ paths:
                       - id
                       - display_name
                       - avatar_url
+                    description: The user who created the review
                 required:
                   - id
                   - body

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_schema_recommendation
 title: "Get_schema_recommendation"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -414,6 +414,7 @@ paths:
                       - id
                       - branch_id
                       - number
+                    description: The deploy request that closed this recommendation
                   dismissed_by:
                     type:
                       - object
@@ -432,6 +433,7 @@ paths:
                       - id
                       - display_name
                       - avatar_url
+                    description: The actor who dismissed the recommendation
                 required:
                   - id
                   - html_url

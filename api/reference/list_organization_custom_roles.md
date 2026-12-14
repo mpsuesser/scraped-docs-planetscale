@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_organization_custom_roles
 title: "List_organization_custom_roles"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -401,6 +401,9 @@ paths:
                           description: The description of the custom role
                         permissions:
                           type: array
+                          description: >-
+                            The permissions granted by the custom role. Must
+                            include show_organization.
                           items:
                             type: object
                             properties:

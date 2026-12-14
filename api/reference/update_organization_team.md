@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_organization_team
 title: "Update_organization_team"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -365,8 +365,10 @@ paths:
                       - id
                       - display_name
                       - avatar_url
+                    description: The creator of the team
                   members:
                     type: array
+                    description: The members of the team
                     items:
                       type: object
                       properties:
@@ -426,6 +428,7 @@ paths:
                             - created_at
                             - updated_at
                             - deleted_at
+                          description: The default organization for the user.
                         sso:
                           type:
                             - boolean
@@ -461,6 +464,7 @@ paths:
                         - two_factor_auth_configured
                   databases:
                     type: array
+                    description: The databases in which the team has the admin role
                     items:
                       type: object
                       properties:
@@ -485,6 +489,7 @@ paths:
                         - branches_url
                   analyst_databases:
                     type: array
+                    description: The databases in which the team has the analyst role
                     items:
                       type: object
                       properties:

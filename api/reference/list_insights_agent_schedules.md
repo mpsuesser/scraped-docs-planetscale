@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_insights_agent_schedules
 title: "List_insights_agent_schedules"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -407,6 +407,7 @@ paths:
                         - id
                         - display_name
                         - avatar_url
+                      description: Who created the schedule
                   required:
                     - id
                     - run_type

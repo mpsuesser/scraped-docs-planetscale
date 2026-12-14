@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/close_deploy_request
 title: "Close_deploy_request"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -371,6 +371,7 @@ paths:
                       - id
                       - display_name
                       - avatar_url
+                    description: The actor who created the deploy request
                   closed_by:
                     type:
                       - object
@@ -389,6 +390,9 @@ paths:
                       - id
                       - display_name
                       - avatar_url
+                    description: >-
+                      The actor who closed the deploy request. Excluded from the
+                      slim view.
                   branch:
                     type: string
                     description: The name of the branch the deploy request was created from
@@ -416,6 +420,9 @@ paths:
                       - id
                       - display_name
                       - avatar_url
+                    description: >-
+                      The actor who deleted the deploy request branch. Excluded
+                      from the slim view.
                   branch_deleted_at:
                     type:
                       - string
@@ -602,6 +609,7 @@ paths:
                           additionalProperties: true
                       deploy_operations:
                         type: array
+                        description: The schema operations the deployment will perform
                         items:
                           type: object
                           properties:
@@ -745,6 +753,9 @@ paths:
                             - locked_table
                       deploy_operation_summaries:
                         type: array
+                        description: >-
+                          The summary of schema operations the deployment will
+                          perform
                         items:
                           type: object
                           properties:
@@ -756,6 +767,7 @@ paths:
                               description: When the deploy operation summary was created
                             deploy_errors:
                               type: array
+                              description: Deploy errors for the deploy operation summary
                               items:
                                 type: object
                                 properties:
@@ -896,6 +908,9 @@ paths:
                                 deploy operation summary is sharded
                             operations:
                               type: array
+                              description: >-
+                                The individual deploy operations that make up
+                                this summary
                               items:
                                 type: object
                                 properties:
@@ -1010,6 +1025,7 @@ paths:
                           - id
                           - display_name
                           - avatar_url
+                        description: The actor that initiated the deployment.
                       cutover_actor:
                         type:
                           - object
@@ -1028,6 +1044,9 @@ paths:
                           - id
                           - display_name
                           - avatar_url
+                        description: >-
+                          The actor that initiated the cutover for the
+                          deployment.
                       cancelled_actor:
                         type:
                           - object
@@ -1046,6 +1065,7 @@ paths:
                           - id
                           - display_name
                           - avatar_url
+                        description: The actor that cancelled the deployment.
                       schema_last_updated_at:
                         type:
                           - string
@@ -1117,6 +1137,7 @@ paths:
                       - instant_ddl_eligible
                       - queue_paused
                       - queue_pause_reason
+                    description: The deployment for the deploy request
                   num_comments:
                     type: integer
                     description: The number of comments on the deploy request

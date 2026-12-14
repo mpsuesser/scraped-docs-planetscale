@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_bouncer_restart
 title: "Get_bouncer_restart"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-14T22:47:39.672Z
+current_date: 2026-12-14T22:47:39.672Z
 ---
 
 > ## Documentation Index
@@ -416,6 +416,7 @@ paths:
                       - id
                       - display_name
                       - avatar_url
+                    description: The actor who requested the restart
                 required:
                   - id
                   - state
