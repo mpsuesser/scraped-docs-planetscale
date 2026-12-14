@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/imports/aurora
 title: "Aurora"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-14T19:57:48.524Z
+current_date: 2026-12-14T19:57:48.524Z
 ---
 
 > ## Documentation Index
@@ -33,9 +33,11 @@ Vitess version: [Vitess](https://planetscale.com/docs/vitess/imports/amazon-auro
 >
 > Before beginning your migration, we recommend running our [migration assessment tool](https://planetscale.com/liftoff) for instant feedback on migration complexity, potential blockers, and the recommended migration path.
 
+For most Aurora migrations, use [pgcopydb](https://planetscale.com/docs/postgres/imports/postgres-migrate-pgcopydb.md). It copies tables in parallel and streams changes until cutover.
+
 This guide will cover a no-downtime approach to migrating using Postgres logical replication. If you are willing to tolerate downtime during a maintenance window, you may also use [`pg_dump` and restore](postgres-migrate-dumprestore.md). The `pg_dump`/restore approach is simpler, but is only for applications where downtime is acceptable.
 
-This guide assumes that public internet access is enabled on your Aurora database, as it will be needed to connect and replicate to the new PlanetScale host. If you cannot enable this due to security policies, consider using [AWS DMS](https://planetscale.com/docs/postgres/imports/aurora-dms.md) for your migration, or [contact support](https://planetscale.com/contact?initial=support) for more specific guidance.
+This guide assumes that public internet access is enabled on your Aurora database, as it will be needed to connect and replicate to the new PlanetScale host. If you cannot enable this due to security policies, [contact support](https://planetscale.com/contact?initial=support) for more specific guidance.
 
 These instructions work for all versions of Postgres that support logical replication (version 10+). If you have an older version you want to bring to PlanetScale, [contact us](https://planetscale.com/contact?initial=support) for guidance.
 

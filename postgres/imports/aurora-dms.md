@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/imports/aurora-dms
 title: "Aurora Dms"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-14T19:57:48.524Z
+current_date: 2026-12-14T19:57:48.524Z
 ---
 
 > ## Documentation Index
@@ -21,768 +21,357 @@ current_date: 2026-12-04T14:46:44.744Z
 > - Postgres quickstart: https://planetscale.com/docs/postgres/tutorials/planetscale-postgres-quickstart.md
 > - Vitess quickstart: https://planetscale.com/docs/vitess/tutorials/planetscale-quick-start-guide.md
 
-# Migrate from Aurora using Amazon DMS with CloudFormation
+# Migrate from Aurora to PlanetScale
 
-> This method uses Infrastructure as Code with Step Functions workflow automation for a completely managed migration experience.
+> Use this guide to migrate an existing Aurora (Postgres) database to PlanetScale Postgres.
 
 This page covers Postgres.
+
+Vitess version: [Vitess](https://planetscale.com/docs/vitess/imports/amazon-aurora-migration-guide.md)
 
 > [!NOTE]
 >
 > Before beginning your migration, we recommend running our [migration assessment tool](https://planetscale.com/liftoff) for instant feedback on migration complexity, potential blockers, and the recommended migration path.
 
-[Amazon Database Migration Service (DMS)](https://aws.amazon.com/dms/) provides a fully automated approach to migrate your PostgreSQL database to PlanetScale Postgres.
+For most Aurora migrations, use [pgcopydb](https://planetscale.com/docs/postgres/imports/postgres-migrate-pgcopydb.md). It copies tables in parallel and streams changes until cutover.
+
+This guide will cover a no-downtime approach to migrating using Postgres logical replication. If you are willing to tolerate downtime during a maintenance window, you may also use [`pg_dump` and restore](postgres-migrate-dumprestore.md). The `pg_dump`/restore approach is simpler, but is only for applications where downtime is acceptable.
+
+This guide assumes that public internet access is enabled on your Aurora database, as it will be needed to connect and replicate to the new PlanetScale host. If you cannot enable this due to security policies, [contact support](https://planetscale.com/contact?initial=support) for more specific guidance.
+
+These instructions work for all versions of Postgres that support logical replication (version 10+). If you have an older version you want to bring to PlanetScale, [contact us](https://planetscale.com/contact?initial=support) for guidance.
+
+Before beginning a migration, you should check our [extensions documentation](https://planetscale.com/docs/postgres/extensions.md) to ensure that all of the extensions you rely on will work on PlanetScale.
+
+As an alternative to this guide, you can also try our [Postgres migration scripts](https://github.com/planetscale/migration-scripts/tree/main/postgres-direct). These allow you to automate some of the manual steps that we describe in this guide.
 
 > [!NOTE]
 >
 > Want expert guidance for your migration? PlanetScale's [migration services](https://planetscale.com/migrate) are available to help you plan and execute a smooth, successful move.
 
-## Overview
+## 1. Prepare your PlanetScale database
 
-This automated migration method:
+Create a new database in the [PlanetScale dashboard](https://app.planetscale.com) or using the [PlanetScale CLI](https://planetscale.com/docs/cli.md). A few things to check when configuring your database:
 
-**Step 1**
+* Ensure you select the correct cloud region. You typically want to use the same region that you deploy your other application infrastructure to.
+* This guide assumes you are migrating from a Postgres Aurora database, so also choose the Postgres option in PlanetScale.
+* Choose the best storage option for your needs. For applications needing high-performance and low-latency I/O, use [PlanetScale Metal](https://planetscale.com/docs/metal.md). For applications that need more flexible storage options or smaller compute instances, choose "Elastic Block Storage" or "Persistent Disk."
 
-**Pre-migration schema setup** (essential for production)
+![Create a new PlanetScale Postgres database](https://mintcdn.com/planetscale-2/Lta43VIYjNTnQ47e/images/assets/docs/postgres/neon/image.png?fit=max\&auto=format\&n=Lta43VIYjNTnQ47e\&q=85\&s=ed2edfd9919a5be57329cb6fba2794cb)
 
-**Step 2**
+Once the database is created and ready, navigate to your dashboard and click the "Connect" button.
 
-Deploys DMS infrastructure via CloudFormation template
+![Connect to a PlanetScale Postgres database](https://mintcdn.com/planetscale-2/Lta43VIYjNTnQ47e/images/assets/docs/postgres/neon/image2.png?fit=max\&auto=format\&n=Lta43VIYjNTnQ47e\&q=85\&s=d4e761af35a5af36b2e09519bdea8857)
 
-**Step 3**
+From here, follow the instructions to create a new default role. This role will act as your admin role, with the highest level of privileges.
 
-Configures source and target database endpoints automatically
+Though you may use this one for your migration, we recommend you use a separate role with lesser privileges for your migration and general database connections.
 
-**Step 4**
+To create a new role, navigate to the [Role management page](https://planetscale.com/docs/postgres/connecting/roles.md) in your database settings. Click "New role" and give the role a memorable name. By default, `pg_read_all_data` and `pg_write_all_data` are enabled. In addition to these, enable `pg_create_subscription` and `postgres`, and then create the role.
 
-Creates Step Functions workflow for automated migration orchestration
+![New Postgres role privileges](https://mintcdn.com/planetscale-2/Lta43VIYjNTnQ47e/images/assets/docs/postgres/neon/image3.png?fit=max\&auto=format\&n=Lta43VIYjNTnQ47e\&q=85\&s=0bd2fc3186412fbe6b82837dae75a6ee)
 
-**Step 5**
-
-Provides built-in monitoring, notifications, and automated cleanup
-
-**Step 6**
-
-Requires minimal manual intervention - mostly console clicks
-
-> [!WARNING]
->
-> **Critical: AWS DMS Schema Object Limitations**
->
-> AWS DMS **only migrates table data and primary keys**. All other PostgreSQL schema objects must be handled separately:
->
-> * Secondary indexes
-> * Sequences and their current values
-> * Views, functions, and stored procedures
-> * Constraints (foreign keys, unique, check)
-> * Triggers and custom data types
->
-> Deploy your complete Aurora schema to PlanetScale BEFORE starting DMS migration to preserve performance and avoid application errors.
-
-> [!NOTE]
->
-> This method requires an AWS account and will incur AWS DMS charges. The CloudFormation template includes cost optimization features. Review [AWS DMS pricing](https://aws.amazon.com/dms/pricing/) before proceeding.
-
-## General Prerequisites
-
-Before starting the migration:
-
-* Have an active AWS user with CloudFormation, EC2, DMS, SNS, and Step Functions permissions
-* Source Aurora database accessible from AWS VPC
-* Connection details for your PlanetScale Postgres database from the console
-* VPC with at least 2 subnets in different Availability Zones
-
-## Source database prerequisites
-
-The Task that AWS DMS runs will automatically perform these 7 validation checks before starting the migration. Confirm before starting this process that they will succeed.
-
-| Check Name | What It Validates | Required Action (if needed) |
-| :- | :- | :- |
-| Database Version Compatibility | Verifies your PostgreSQL version is supported by AWS DMS | Ensure you're running a supported PostgreSQL version (9.4+) |
-| Target Database Privileges | Confirms PlanetScale user has sufficient permissions | No action should be needed - PlanetScale credentials include required permissions |
-| Replication Slots Available | Checks that replication slots are available for CDC | Verify `max_replication_slots >= 1` in Aurora parameter group |
-| Source Database Read Privileges | Validates source user can read all tables for migration | Ensure source user has SELECT privileges on all tables to migrate |
-| WAL Level Configuration | Confirms WAL level is set to 'logical' for CDC replication | Set `wal_level = logical` in Aurora parameter group (requires restart) |
-| WAL Sender Timeout | Ensures WAL sender timeout is at least 10 seconds | Set `wal_sender_timeout >= 10000` (10 seconds) in parameter group |
-| Maximum WAL Senders | Verifies enough WAL sender processes for CDC | Set `max_wal_senders >= 2` in Aurora parameter group |
-
-## Step 1: Pre-Migration Schema Setup
-
-Deploy your complete Aurora schema to PlanetScale BEFORE starting the CloudFormation stack. This ensures optimal performance and prevents application errors.
-
-### Extract and Apply Schema
-
-**Step 1**
-
-Extract your complete schema from Aurora:
+Copy the password and all other connection credentials into environment variables for later use:
 
 ```bash theme={null}
-pg_dump -h aurora-cluster-endpoint.amazonaws.com -p 5432 \
-        -U username -d database --schema-only \
-        --no-owner --no-privileges -f aurora_schema.sql
+PLANETSCALE_USERNAME=pscale_api_XXXXXXXXXX.XXXXXXXXXX
+PLANETSCALE_PASSWORD=pscale_pw_<PLANETSCALE_DATABASE_PASSWORD>
+PLANETSCALE_HOST=XXXX.pg.psdb.cloud
+PLANETSCALE_DBNAME=postgres
 ```
 
-**Step 2**
+We also recommend that you increase `max_worker_processes` for the duration of the migration, in order to speed up data copying. Go to the "Parameters" tab of the "Clusters" page:
 
-Apply the schema to PlanetScale:
+![Configure parameters](https://mintcdn.com/planetscale-2/Lta43VIYjNTnQ47e/images/assets/docs/postgres/neon/image4.png?fit=max\&auto=format\&n=Lta43VIYjNTnQ47e\&q=85\&s=06e3429bbf27c259b8ed232c02a1ca30)
+
+On this page, increase this value from the default of `4` to `10` or more:
+
+![Configure max worker processes](https://mintcdn.com/planetscale-2/Lta43VIYjNTnQ47e/images/assets/docs/postgres/neon/image5.png?fit=max\&auto=format\&n=Lta43VIYjNTnQ47e\&q=85\&s=b1834c66b40c0a4ff56d7e1540d4474a)
+
+You can decrease these values after the migration is complete.
+
+## 2. Configure disk size on PlanetScale
+
+If you are importing into a database backed by network-attached storage, you must configure your disk in advance to ensure your database will fit.
+Though we support disk autoscaling for these, AWS and GCP limit how frequently disks can be resized.
+
+If you don't ensure your disk is large enough for the import in advance, it will not be able to resize fast enough for a large data import.
+
+To configure this, navigate to "Clusters" and then the "Storage" tab:
+
+![Storage configuration min size](https://mintcdn.com/planetscale-2/NAfHErQ6-kE8SaMw/postgres/imports/storage-configuration-min-size.png?fit=max\&auto=format\&n=NAfHErQ6-kE8SaMw\&q=85\&s=41d36935a4bf7fc12799794d0cde1a51)
+
+On this page, adjust the "Minimum disk size."
+You should set this value to at least 150% of the size of the database you are migrating.
+For example, if the database you are importing is 330 GB, you should set your minimum disk size to at least 500 GB.
+
+The 50% overhead is to account for:
+
+1. Data growth during the import process and
+2. Table and index bloat that can occur during the import process.
+   This can be later mitigated with careful [VACUUMing](https://www.postgresql.org/docs/current/sql-vacuum.html) or using an extension like [pg\_squeeze](https://planetscale.com/docs/postgres/extensions/pg_squeeze.md), but is difficult to avoid during the migration itself.
+
+When ready, queue and apply the changes.
+You can check the "Changes" tab to see the status of the resize:
+
+![Confirm disk size change](https://mintcdn.com/planetscale-2/o_cHHlFu3sW-NBEp/postgres/imports/confirm-disk-size-change.png?fit=max\&auto=format\&n=o_cHHlFu3sW-NBEp\&q=85\&s=3642cee5a9eddb534263ecd8a70d81eb)
+
+Wait for it to indicate completion.
+
+If you are importing to a Metal database, you must choose a disk size when first creating your database.
+You should launch your cluster with a disk size at least 50% larger than the storage used by your current source database (150% of the existing total).
+
+As an example, if you need to import a 330 GB database onto a PlanetScale `M-160` there are three storage sizes available:
+
+![Metal disk size](https://mintcdn.com/planetscale-2/o_cHHlFu3sW-NBEp/postgres/imports/metal-disk-size.png?fit=max\&auto=format\&n=o_cHHlFu3sW-NBEp\&q=85\&s=18c7b2f2b9dbdfe9d20b22fbd3e634c7)
+
+You should use the largest, 1.25TB option during the import.
+After importing and cleaning up table bloat, you may be able to downsize to the 468 GB option.
+Resizing is a no-downtime operation that can be performed on the [Clusters](https://planetscale.com/docs/postgres/cluster-configuration.md) page.
+
+## 3. Prepare the Aurora database
+
+For PlanetScale to import your database, it needs to be publicly accessible. You can check this in your AWS dashboard.
+
+In the writer instance of your database cluster, go to the “Connectivity & security” tab, and under “Security” you will see if your database is publicly accessible. If it says “No,” you will need to change it to be publicly accessible through the “Modify” button. If this is an issue, you cannot do this, or you have questions, please [contact support](https://planetscale.com/contact?initial=support) to explore your migration options.
+
+You will also need to change some parameters and ensure that logical replication is enabled. If you don't already have a parameter group for your Aurora cluster, create one from the "Parameter groups" page in the AWS console:
+
+![AWS parameter groups](https://mintcdn.com/planetscale-2/Lta43VIYjNTnQ47e/images/assets/docs/postgres/neon/image6.png?fit=max\&auto=format\&n=Lta43VIYjNTnQ47e\&q=85\&s=62984e0293e198442598bc9ce5e26c77)
+
+From here, click the button to create a new group. Choose whichever name and description you want. Set the `Engine type` to `Aurora Postgres` and the `Parameter family group` to the version that matches your Aurora Postgres database. Set the `Type` to `DB Cluster Parameter Group`.
+
+![Create an AWS parameter group](https://mintcdn.com/planetscale-2/Lta43VIYjNTnQ47e/images/assets/docs/postgres/neon/image7.png?fit=max\&auto=format\&n=Lta43VIYjNTnQ47e\&q=85\&s=9763f41e56d02fe071fa728cc34bd808)
+
+If you already have a custom parameter group for your cluster, you can use the existing one instead. The two key parameters you need to update are adding `pglogical` to `shared_preload_libraries` and setting `rds.logical_replication` to `1`:
+
+![Preload libraries parameter](https://mintcdn.com/planetscale-2/Lta43VIYjNTnQ47e/images/assets/docs/postgres/neon/image8.png?fit=max\&auto=format\&n=Lta43VIYjNTnQ47e\&q=85\&s=cc6925ec16a6ae35e304dbfc00883ce6)
+
+![Logical replication parameter](https://mintcdn.com/planetscale-2/Lta43VIYjNTnQ47e/images/assets/docs/postgres/neon/image9.png?fit=max\&auto=format\&n=Lta43VIYjNTnQ47e\&q=85\&s=66aac0e4a8d9c3da045a2b655b679ef2)
+
+Once these are set, you need to make sure your Aurora database is configured to use them. Navigate to your Aurora database in the AWS console, click the "Modify" button, and then ensure your database is using the parameter group:
+
+![Set parameter group for Aurora](https://mintcdn.com/planetscale-2/Lta43VIYjNTnQ47e/images/assets/docs/postgres/neon/image10.png?fit=max\&auto=format\&n=Lta43VIYjNTnQ47e\&q=85\&s=5aeb15ae094f092cf1d51a683b840a8e)
+
+When you go to save the changes, select the option to either apply immediately or during your next maintenance window. The changes may take time to propagate. You can confirm that the `wal_level` is set to `logical` by running `SHOW wal_level;` on your Aurora database:
+
+```sql theme={null}
+postgres=> SHOW wal_level;
+ wal_level
+-----------
+ logical
+```
+
+If you see a result other than `logical`, then it is not configured correctly. If you are having trouble getting the settings to propagate, you can try restarting the Aurora instance, though that will cause a period of downtime.
+
+## 4. Copy schema from Aurora to PlanetScale
+
+Before we begin migrating data, we first must copy the schema from Aurora to PlanetScale. We do this as a distinct set of steps using `pg_dump`.
+
+> [!WARNING]
+>
+> You should not make any schema changes during the migration process. You may continue to select, insert, update, and delete data, keeping your application fully online during this process.
+
+For these instructions, you'll need to connect to Aurora with a role that has permissions to create replication publications and read all data. Your default role that was generated by Aurora when you first created your database should suffice here, but you may also use other roles. We will assume that the credentials for this user and other connection info are stored in the following environment variables.
 
 ```bash theme={null}
-psql -h your-planetscale-host -p 5432 -U username -d database -f aurora_schema.sql
+AURORA_USERNAME=XXXX
+AURORA_PASSWORD=XXXX
+AURORA_HOST=XXX
+AURORA_DBNAME=XXX
+```
+
+Run the below command to take a snapshot of the full schema of the `$AURORA_DBNAME` that you want to migrate:
+
+```bash theme={null}
+PGPASSWORD=$AURORA_PASSWORD \
+pg_dump -h $AURORA_HOST \
+        -p 5432 \
+        -U $AURORA_USERNAME \
+        -d $AURORA_DBNAME \
+        --schema-only \
+        --no-owner \
+        --no-privileges \
+        -f schema.sql
+```
+
+This saves the schema into a file named `schema.sql`.
+
+> [!NOTE]
+>
+> The above command will dump the tables for all schemas in the current database. If you want to migrate only one specific schema, you can add the `--schema=SCHEMA_NAME` option.
+
+The schema then needs to be loaded into your new PlanetScale database:
+
+```bash theme={null}
+PGPASSWORD=$PLANETSCALE_PASSWORD \
+psql -h $PLANETSCALE_HOST \
+     -p 5432 \
+     -U $PLANETSCALE_USERNAME \
+     -d $PLANETSCALE_DBNAME \
+     -f schema.sql
+```
+
+In the output of this command, you might see some error messages of the form:
+
+```
+psql:schema.sql:LINE: ERROR: DESCRIPTION
+```
+
+You should inspect these to see if they are of any concern. You can [reach out to our support](https://planetscale.com/contact) if you need assistance at this step.
+
+## 5. Set up logical replication
+
+We now must create a `PUBLICATION` on Aurora that the PlanetScale database can subscribe to for data copying and replication.
+
+To create a publication for all tables in all schemas of the current database, run the following command on your Aurora database:
+
+```sql theme={null}
+CREATE PUBLICATION replicate_to_planetscale FOR ALL TABLES;
+```
+
+You should see this if it created correctly:
+
+```sql theme={null}
+CREATE PUBLICATION
 ```
 
 > [!NOTE]
 >
-> **Foreign Key Constraints**
+> To publish changes for only one specific schema, run the following query:
 >
-> If the schema application fails due to foreign key constraint issues, you can temporarily remove them from the schema file and apply them after DMS completes the data migration.
+> ```sql theme={null}
+> SELECT 'CREATE PUBLICATION replicate_to_planetscale FOR TABLE ' ||
+>        string_agg(format('%I.%I', schemaname, tablename), ', ') || ';'
+> FROM pg_tables
+> WHERE schemaname = 'YOUR_SCHEMA_NAME';
+> ```
+>
+> This will generate a query that looks like this:
+>
+> ```sql theme={null}
+> CREATE PUBLICATION replicate_to_planetscale FOR TABLE
+>   public.table_1,
+>   public.table_2,
+>   ...
+>   public.table_n;
+> ```
+>
+> You can then copy/paste this and execute on Aurora. This will create a publication that only publishes changes for the tables in `YOUR_SCHEMA_NAME`
 
-### Verify Schema Application
-
-Quickly verify your schema was applied successfully:
+After creating the publication on Aurora, we then need to tell PlanetScale to `SUBSCRIBE` to this publication.
 
 ```sql theme={null}
--- Check that tables and sequences exist
-SELECT
-    (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'public') as tables,
-    (SELECT COUNT(*) FROM information_schema.sequences WHERE sequence_schema = 'public') as sequences,
-    (SELECT COUNT(*) FROM pg_indexes WHERE schemaname = 'public') as indexes;
+PGPASSWORD=$PLANETSCALE_PASSWORD psql \
+  -h $PLANETSCALE_HOST \
+  -U $PLANETSCALE_USERNAME \
+  -p 5432 $PLANETSCALE_DBNAME \
+  -c "
+CREATE SUBSCRIPTION replicate_from_aurora
+CONNECTION 'host=$AURORA_HOST dbname=$AURORA_DBNAME user=$AURORA_USERNAME password=$AURORA_PASSWORD'
+PUBLICATION replicate_to_planetscale WITH (copy_data = true);"
 ```
 
-## Step 2: Check DMS IAM Roles
-
-Before deploying, check if DMS service roles already exist in your AWS account:
-
-**Step 1**
-
-Go to [IAM Console](https://console.aws.amazon.com/iam/)
-
-**Step 2**
-
-Click "Roles" in the left sidebar
-
-**Step 3**
-
-Search for these role names:
-
-* `dms-vpc-role`
-* `dms-cloudwatch-logs-role`
-
-- **If neither role exists**: Set `CreateDMSRoles` parameter to `true` in Step 4
-- **If both roles exist**: Set `CreateDMSRoles` parameter to `false` in Step 4
-- **If one role exists but not the other**: Consider manually creating the roles per guidance in the [AWS DMS documentation](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_VPC_Endpoints.html#CHAP_VPC_Endpoints.prereq) and set `CreateDMSRoles` parameter to `false` in Step 4
-
-## Step 3: Download CloudFormation Template
-
-Get the CloudFormation template:
-
-**Step 1**
-
-Visit: [https://github.com/planetscale/migration-scripts/tree/main/postgres-planetscale](https://github.com/planetscale/migration-scripts/tree/main/postgres-planetscale)
-
-**Step 2**
-
-Right-click on `aurora-to-ps-dms.yaml` → "Save link as"
-
-**Step 3**
-
-Save the file to your computer
-
-## Step 4: Deploy CloudFormation Stack
-
-**Step 1**
-
-Navigate to [AWS CloudFormation Console](https://console.aws.amazon.com/cloudformation/)
-
-**Step 2**
-
-Click **"Create stack"** → **"With new resources (standard)"**
-
-**Step 3**
-
-Select **"Upload a template file"**
-
-**Step 4**
-
-Click **"Choose file"** and select the downloaded template
-
-**Step 5**
-
-Click **"Next"**
-
-### Configure Stack Parameters
-
-**Stack name**: `postgres2planetscale` or any name you want but note that overly-long names can cause resource creation issues
-
-#### VPC Information
-
-* **VPC ID**: Select your VPC from dropdown
-* **Subnet IDs**: Select 2+ subnets in different AZs which are "public" subnets in that they have route tables through an Internet Gateway (IGW) and NACLs that allow outbound routing. See [Subnet types](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html#subnet-types) in the AWS documentation for more information
-
-#### Source Database (Your Aurora Postgres database)
-
-* **Source Endpoint Host**: Your Aurora hostname (primary write endpoint is best, not a proxy)
-* **Source Port**: `5432` (or your custom port, valid range: 1024-65535)
-* **Source Database Name**: Your database name (1-63 characters, must start with a letter, alphanumeric and underscore only)
-* **Source Username**: Your database username (1-63 characters, must start with a letter, alphanumeric and underscore only)
-* **Source Password**: Your database password (4-128 characters, will be hidden in console)
-
-#### Target Database (PlanetScale Postgres)
-
-From your PlanetScale console connection details:
-
-* **Target Endpoint Host**: PlanetScale host (from connection details)
-* **Target Port**: `5432` (standard PostgreSQL port)
-* **Target Database Name**: PlanetScale database name (1-63 characters, must start with a letter, alphanumeric and underscore only)
-* **Target Username**: PlanetScale username (1-63 characters, must start with a letter, alphanumeric and underscore only)
-* **Target Password**: PlanetScale password (4-128 characters, will be hidden in console)
-
-#### Additional Features
-
-* **DMS Instance Class**: `dms.c6i.xlarge` (template default, can select from dropdown)
-  * Options include: dms.t3.micro, dms.t3.small, dms.t3.medium, dms.t3.large, dms.c6i.large, dms.c6i.xlarge, dms.c6i.2xlarge, dms.c6i.4xlarge
-  * Recommended: dms.c6i.large or larger for production workloads
-* **Migration Type**: `full-load-and-cdc` (recommended)
-  * Options: `full-load`, `cdc`, `full-load-and-cdc`
-* **Migration Bucket Name**: Base name for S3 bucket that stores DMS assessment reports
-  * Must be 3-35 characters, start/end with lowercase letter or number
-  * Can contain lowercase letters, numbers, hyphens, and periods
-  * Region and account ID will be automatically appended to create unique bucket name
-  * Example: `my-migration-bucket` becomes `my-migration-bucket-us-east-1-123456789012`
-* **Enable Automation**: `true` ⭐ **Important: This creates the Step Functions workflow**
-* **Create DMS Roles**: `true` or `false` (based on Step 2 findings)
-* **Notification Email**: Your email address for migration status updates and alerts
-
-> [!NOTE]
->
-> **Schema-First Approach Built-In**
->
-> The CloudFormation template is pre-configured for schema-first migrations with:
->
-> * `TargetTablePrepMode: DO_NOTHING` (automatically set, uses your existing schema)
-> * Enhanced performance tuning settings
-> * Built-in row-level validation
-> * Batch processing optimizations
-> * Memory tuning for large datasets
->
-> Complete Step 1 (pre-migration schema setup) before deploying this stack for optimal results.
-
-**Step 1**
-
-Click **"Next"** → **"Next"** → Check **"I acknowledge that AWS CloudFormation might create IAM resources"**
-
-**Step 2**
-
-Click **"Submit"**
-
-## Step 5: Wait for Stack Completion
-
-**Step 1**
-
-Stay on the CloudFormation console
-
-**Step 2**
-
-Click on your stack name to view details
-
-**Step 3**
-
-Watch the **"Events"** tab for progress
-
-**Step 4**
-
-Wait for stack status to show **`CREATE_COMPLETE`** (typically 10-15 minutes)
-
-## Step 6: Confirm your email notification subscription
-
-**Step 1**
-
-Check the inbox for the email used above
-
-**Step 2**
-
-You will get an email from `no-reply@sns.amazonaws.com` "DMS Migration Workflow Notifications"
-
-**Step 3**
-
-Click the link for **Confirm Subscription**
-
-Note that after the migration task completes and the stack is deleted, you would receive no further communications from this AWS SNS Topic, but other SNS topics may use the same address.
-
-## Step 7: Get Workflow Input Configuration
-
-**Step 1**
-
-In your completed CloudFormation stack, click the **"Outputs"** tab
-
-**Step 2**
-
-Find the output key **`StepFunctionsPayloadTemplate`**
-
-**Step 3**
-
-**Copy the entire JSON value** (this contains the configuration for your migration) The JSON should look like the following example:
-
-```json theme={null}
-{
-    "replicationInstanceArn": "arn:aws:dms:us-east-2:1234567890:rep:YMZ2AH4YAJCRNJKOWBR7EEIRGE",
-    "sourceEndpointArn": "arn:aws:dms:us-east-2:1234567890:endpoint:SIVNPTNFJZDCVK4ODTN6ZLONN4",
-    "targetEndpointArn": "arn:aws:dms:us-east-2:1234567890:endpoint:MLSCVENBKVBWJKRVJ27EWB32IU",
-    "replicationTaskArn": "arn:aws:dms:us-east-2:1234567890:task:QZCBNW565VH2JG2KE5UXX42LS4",
-    "sourceEndpointHost": "prod-aurora-cluster.cluster-abc1234567.us-east-2.rds.amazonaws.com",
-    "sourcePort": "5432"
-}
-```
-
-## Step 8: Locate Step Functions Workflow
-
-**Step 1**
-
-While still in the **"Outputs"** tab find the key **`StepFunctionsConsoleURL`**
-
-**Step 2**
-
-Click on the URL link to open the AWS Step Functions console for the workflow created here
-
-The workflow includes these automated steps:
-
-* **Network Connectivity Check**: Tests connections to both source and target databases
-* **Security Group Auto-Fix**: Automatically corrects Aurora security group settings if DMS connectivity fails
-* **Pre-Migration Validation**: Validates database schemas, table structures, and data types with row-level validation
-* **Migration Task Start**: Launches optimized DMS full-load and CDC replication with performance tuning
-* **Progress Monitoring**: Continuously monitors migration progress with enhanced error handling and batch processing
-* **Built-in Optimization**: Uses tuned task settings for improved throughput and memory management
-
-## Step 9: Start Migration Workflow
-
-**Step 1**
-
-In the Step Functions state machine, click **"Start execution"**
-
-**Step 2**
-
-**Execution name**: Leave as auto-generated
-
-**Step 3**
-
-**Input**: **Paste the JSON** you copied from CloudFormation outputs
-
-**Step 4**
-
-Click **"Start execution"**
-
-The workflow will automatically:
-
-* Test database connections
-* Start the DMS migration task
-* Monitor progress
-* Send notifications
-* Handle errors and retries
-
-## Step 10: Monitor Migration Progress
-
-There are several tools you can use to monitor the progress and if necessary troubleshoot potential failures.
-
-### DMS Console
-
-**Step 1**
-
-Go to [DMS Console](https://console.aws.amazon.com/dms/)
-
-**Step 2**
-
-Click **"Tasks"**
-
-**Step 3**
-
-Select the task **Identifier** for this migration
-
-**Step 4**
-
-View your task for detailed table-level progress
-
-### Step Functions Console
-
-**Step 1**
-
-Watch the visual workflow progress in the Step Functions console
-
-**Step 2**
-
-Each step will show green (success), red (failure), or blue (in progress)
-
-**Step 3**
-
-Click on individual steps to see detailed logs
-
-### CloudWatch Dashboard
-
-**Step 1**
-
-Navigate to [CloudWatch Console](https://console.aws.amazon.com/cloudwatch/)
-
-**Step 2**
-
-Click **"Dashboards"** → **"Automatic Dashboards"** → **"DMS-Migration-Dashboard"**
-
-**Step 3**
-
-Monitor key metrics:
-
-* Full load progress percentage
-* CDC latency
-* Error counts
-* Throughput
-
-### Wait for automated emails
-
-You will receive an email once the migration has reached a 100% full load and CDC replication is ongoing.
-
-If the workflow does fail at any point, you will instead receive an email with where the failure occurred and then you can review the previously mentioned tools for more information.
-
-## Step 11: Post-Migration Sequence Synchronization
-
-After DMS completes, sequences need their values synchronized:
-
-> [!WARNING]
->
-> **Critical: Sequence Synchronization**
->
-> Sequence values must be set ahead of Aurora values to prevent duplicate key errors when applications start using PlanetScale.
-
-### Get Current Sequence Values from Aurora
+Data copying and replication will begin at this point. To check in on the row counts for the tables, you can run a query like this on your source and target databases:
 
 ```sql theme={null}
--- Run on Aurora database to get all current sequence values
-SELECT
-    sequence_name,
-    last_value,
-    'SELECT setval(''' || sequence_name || ''', ' || (last_value + 1000) || ');' as update_command
-FROM information_schema.sequences
-WHERE sequence_schema = 'public'
-ORDER BY sequence_name;
+SELECT table_name, row_count FROM (
+  SELECT 'table_name_1' as table_name, COUNT(*) as row_count FROM table_name_1 UNION ALL
+  SELECT 'table_name_2', COUNT(*) FROM table_name_2 UNION ALL
+  ...
+  SELECT 'table_name_N', COUNT(*) FROM table_name_N
+) t ORDER BY table_name;
 ```
 
-### Update Sequences in PlanetScale
+When the row counts match (or nearly match) you can begin testing and prepare for your application to cutover to use PlanetScale.
+
+## 6. Handling sequences
+
+Logical replication is great at migrating all of your data over to PlanetScale. However, logical replication does *not* synchronize the `nextval` values for [sequences](https://www.postgresql.org/docs/current/sql-createsequence.html) in your database. Sequences are often used for things like auto incrementing IDs, so it's important to ensure we update this before you switch your traffic to PlanetScale.
+
+You can see all of the sequences and their corresponding `nextval`s on your source Aurora database using this command:
 
 ```sql theme={null}
--- For each sequence, run the update command from above
--- Example commands (values set ahead of Aurora):
-SELECT setval('users_id_seq', 16234);  -- Aurora value + 1000
-SELECT setval('orders_id_seq', 99765);  -- Aurora value + 1000
-SELECT setval('products_id_seq', 6432);  -- Aurora value + 1000
-
--- Verify sequence values are ahead of Aurora
-SELECT sequence_name, last_value
-FROM information_schema.sequences
-WHERE sequence_schema = 'public'
-ORDER BY sequence_name;
+SELECT schemaname, sequencename, last_value + increment_by AS next_value
+FROM pg_sequences;
 ```
 
-### Apply Remaining Constraints
-
-Now apply foreign key constraints that were deferred:
+An example output from this command:
 
 ```sql theme={null}
--- Apply foreign key constraints
-\i constraints.sql
-
--- Verify constraints were applied successfully
-SELECT conname, contype, conrelid::regclass AS table_name
-FROM pg_constraint
-WHERE connamespace = 'public'::regnamespace
-  AND contype = 'f'  -- foreign key constraints
-ORDER BY conrelid::regclass::text;
+ schemaname |   sequencename   | next_value
+------------+------------------+------------
+ public     | users_id_seq     |        105
+ public     | posts_id_seq     |       1417
+ public     | followers_id_seq |       3014
 ```
 
-## Step 12: Application Cutover
-
-When the Step Functions workflow or DMS task itself indicates migration is ready (Status is "Load completed, replication ongoing"), then you can begin your cutover process.
-
-### Comprehensive Pre-Cutover Validation
-
-> [!WARNING]
->
-> **Complete Validation Required**
->
-> Validate ALL schema objects and data integrity before cutover. Missing objects will cause application failures.
+What this means is that we have three sequences in our database. In this case, they are all being used for auto-incrementing primary keys. The `nextval` for the `users_id_seq` is 105, the `nextval` for the `posts_id_seq` is 1417, and the `nextval` for the `followers_id_seq` is 3014. If you run the same query on your new PlanetScale database, you'll see something like:
 
 ```sql theme={null}
--- Validate table row counts match Aurora
-SELECT
-    schemaname,
-    tablename,
-    n_tup_ins as estimated_rows
-FROM pg_stat_user_tables
-WHERE schemaname = 'public'
-ORDER BY tablename;
+ schemaname |   sequencename   | next_value
+------------+------------------+------------
+ public     | users_id_seq     |          0
+ public     | posts_id_seq     |          0
+ public     | followers_id_seq |          0
 ```
 
-### Pre-Cutover Checklist (Automated)
-
-AWS DMS ensures:
-
-* &#x20;Full load is 100% complete
-* &#x20;CDC latency is under 5 seconds
-* &#x20;Data validation passes
-* &#x20;Both databases are synchronized
-
-### Cutover Process
-
-**Step 1**
-
-**Complete sequence synchronization and constraint application** using steps above
-
-**Step 2**
-
-**Run comprehensive validation** to ensure all objects are functional
-
-**Step 3**
-
-**Put application in maintenance mode**, pause all writes from your application to Aurora
-
-**Step 4**
-
-**Wait for DMS to confirm final sync**
-
-**Step 5**
-
-**Update your application's database connection strings** to use PlanetScale details
-
-**Step 6**
-
-**Restart or redeploy your application**
-
-**Step 7**
-
-**Test critical functionality**, especially features using sequences and indexes
-
-## Automated Cleanup (mostly)
-
-> [!WARNING]
->
-> **Schema Objects and Cleanup**
->
-> The CloudFormation stack cleanup **does not** affect your migrated schema objects in PlanetScale. Your indexes, sequences, and other objects remain intact.
-
-**Step 1**
-
-Go to your CloudFormation stack
-
-**Step 2**
-
-Click **"Delete"**
-
-**Step 3**
-
-Click the **"Delete"** confirmation popup
-
-> [!NOTE]
->
-> The first time you attempt to delete the stack, the full process will fail to delete some of the resources. Minimally the S3 bucket created to store the DMS pre-migration test reports will need to be manually emptied before it can be deleted. If the Step Functions workflow had to modify Aurora security group, then the rule added needs to be deleted as well. Both of these resources could be safely left behind, however the S3 bucket's data will incur ongoing charges.
-
-**Step 4**
-
-In the CloudFormation stack **"Resources"** tab, find the resources where deletion failed
-
-**Step 5**
-
-Find the Resource named **PreMigrationAssessmentBucket**
-
-**Step 6**
-
-Click to open the link under the **Physical ID** heading for this resource
-This will take you to the Amazon S3 console for this bucket. The assessment-folder is a versioned object in S3, which means that directly deleting it here does not actually remove it, but instead places a deleted marker on the version.
-
-**Step 7**
-
-To fully empty the bucket you will need to navigate to the main console page. Click **"Buckets"** from the top nav, or **"General purpose buckets"** from the left nav
-
-**Step 8**
-
-Select the bucket used, it will start with the name of the CloudFormation stack
-
-**Step 9**
-
-Click **"Empty"**
-
-**Step 10**
-
-You can now re-attempt the stack deletion from the 1st step here
-
-## Troubleshooting
-
-### Stack Creation Issues
-
-**Permission Errors:**
-
-* Ensure your AWS user has CloudFormation, DMS, Step Functions, and IAM permissions
-* Check that you acknowledged IAM resource creation during stack creation
-
-**Network Issues:**
-
-* Verify your VPC allows internet access for DMS to reach PlanetScale
-* Check security groups allow port 5432 access
-* Ensure subnets are in different Availability Zones
-
-### Step Functions Workflow Issues
-
-**Workflow Creation Fails:**
-
-* Verify you copied the complete JSON from CloudFormation outputs
-* Check that the Step Functions execution role exists
-
-**Migration Task Fails:**
-
-* Check Step Functions execution details for specific error messages
-* Verify database connection details are correct
-* Ensure source database has logical replication enabled
-
-### Connection Problems
-
-**Source Database:**
-
-* Verify hostname, port, username, and password
-* Check that source database allows connections from DMS subnet
-* Ensure database has logical replication enabled (`rds.logical_replication = 1` for RDS)
-
-**Target Database (PlanetScale):**
-
-* Double-check connection details from PlanetScale console
-* Verify PlanetScale database is active and accessible
-* Test connectivity from AWS region to PlanetScale
-
-### Schema-Related Issues
-
-**"sequence does not exist" errors after cutover:**
+If you switch traffic over to PlanetScale in this state, you'll likely encounter errors when inserting new rows:
 
 ```sql theme={null}
--- Check if sequences exist
-SELECT * FROM information_schema.sequences WHERE sequence_name = 'your_sequence';
-
--- Recreate missing sequence
-CREATE SEQUENCE your_sequence START WITH 1;
-SELECT setval('your_sequence', (SELECT MAX(id) FROM your_table));
+ERROR:  duplicate key value violates unique constraint "XXXX"
+DETAIL:  Key (id)=(ZZZZ) already exists.
 ```
 
-**Application slowness after migration:**
-
-* Missing indexes are the most common cause
-* Run `EXPLAIN ANALYZE` on slow queries to identify missing indexes
-* Apply indexes from your schema extraction
-
-**Foreign key constraint violations:**
+Before switching over, you need to progress all of these sequences forward so that the `nextval`s produced will be greater than any of the values previously produced on the source Aurora database, avoiding constraint violations. There are several approaches you can take for this. A simple way to solve the problem is to first run this query on your source Aurora database:
 
 ```sql theme={null}
--- Find constraint violations before applying constraints
-SELECT COUNT(*) FROM child_table c
-WHERE NOT EXISTS (SELECT 1 FROM parent_table p WHERE p.id = c.parent_id);
+SELECT 'SELECT setval(''' || schemaname || '.' || sequencename || ''', '
+       || (last_value + 10000) || ');' AS query
+FROM pg_sequences;
 ```
 
-**Function/view dependency errors:**
+This will generate a sequence of queries that will advance the `nextval` by 10,000 for each sequence:
 
-* Apply objects in correct order: sequences → indexes → views → functions → constraints
-* Check for Aurora-specific functions that may need modification for PlanetScale
+```sql theme={null}
+                      query
+--------------------------------------------------
+ SELECT setval('public.users_id_seq', 10104);
+ SELECT setval('public.posts_id_seq', 11416);
+ SELECT setval('public.followers_id_seq', 13013);
+```
 
-**Permission errors during schema application:**
+You would then execute these on your target PlanetScale database. You need to ensure you advance each sequence far enough forward so that the sequences in the Aurora database will not reach these `nextval`s before you switch your primary to PlanetScale. For tables that have a high insertion rate, you might need to increase this by a larger value (say, 100,000 or 1,000,000).
 
-* Ensure PlanetScale user has CREATE privileges
-* Check if objects already exist and need to be dropped first
+## 7. Cutting over to PlanetScale
 
-## Step Functions Workflow Benefits
+Before you cutover, it's good to have confidence that the replication is fully caught up between Aurora and PlanetScale. You can do this using Log Sequence Numbers (LSNs). The goal is to see these match up between the source Aurora database and the target PlanetScale database exactly. If they don't, it indicates that the PlanetScale database is not fully caught-up with the changes happening on Aurora.
 
-Using the automated Step Functions workflow provides:
+You can run this on Aurora to see the current LSN:
 
-* **Visual Progress Tracking**: See each migration phase in real-time
-* **Automatic Error Handling**: Built-in retry logic and error notifications
-* **Audit Trail**: Complete log of migration steps and timings
+```sql theme={null}
+postgres=> SELECT pg_current_wal_lsn();
+ pg_current_wal_lsn
+--------------------
+ 0/703FE460
+```
 
-## Advanced Options
+Then on PlanetScale, you would run the following query to check for a match:
 
-### CloudFormation Template Optimizations
+```sql theme={null}
+postgres=> SELECT received_lsn, latest_end_lsn
+             FROM pg_stat_subscription
+             WHERE subname = 'replicate_from_aurora';
+ received_lsn | latest_end_lsn
+--------------+----------------
+ 0/703FE460   | 0/703FE460
+```
 
-The updated CloudFormation template includes these performance enhancements:
+Once you are comfortable that all your data has successfully copied over and replication is sufficiently caught up, it's time to switch to PlanetScale. In your application code, prepare the cutover by changing the database connection credentials to go to PlanetScale rather than Aurora. Then, you can deploy this new version of your application, which will begin using PlanetScale as your primary database.
 
-**Task Configuration Improvements:**
+After doing this, new rows written to PlanetScale will not be reverse-replicated to Aurora. Thus, it's important to ensure you are fully ready for the cutover at this point.
 
-* `BatchApplyEnabled: true` - Improves target database write performance
-* `ValidationMode: ROW_LEVEL` - Built-in data validation with 10K failure tolerance
-* Memory tuning: 2GB total memory limit with optimized batch sizing
-* Enhanced CDC processing with 5-second commit timeout
-* Statement caching for improved query performance
-
-**Monitoring Enhancements:**
-
-* Comprehensive logging for all DMS components
-* CloudWatch integration for real-time metrics
-* Automated failure handling and notifications
-
-**Schema-First Integration:**
-
-* `TargetTablePrepMode: DO_NOTHING` preserves your pre-deployed schema
-* `FullLoadIgnoreConflicts: true` handles edge cases gracefully
-* Optimized for existing table structures and indexes
-
-### Custom Migration Settings
-
-Modify template parameters for:
-
-* Different DMS instance sizes
-* Custom migration types (full-load only, CDC only)
-* Extended monitoring periods
-* Custom notification settings
-
-### Multiple Database Migration
-
-Deploy multiple stacks with different names to migrate multiple databases in parallel.
-
-## Migration Considerations
-
-Before migration, review:
-
-> [card] [PostgreSQL version compatibility](https://planetscale.com/docs/postgres/imports/postgres-imports.md#postgresql-version-compatibility)
-
-> [card] [Extension support limitations](https://planetscale.com/docs/postgres/imports/postgres-imports.md#extension-support)
-
-> [card] [Third-party enhancement restrictions](https://planetscale.com/docs/postgres/imports/postgres-imports.md#third-party-enhancements-and-tools)
-
-**Important:** Allow additional time for post-migration schema object setup. Aurora databases with many indexes or complex constraints may require several hours for complete schema migration.
-
-## Support and Resources
-
-> [card] [PlanetScale migration scripts](https://github.com/planetscale/migration-scripts)
-
-> [card] [AWS Documentation](https://docs.aws.amazon.com/cloudformation/)
-
-> [card] [PlanetScale Support](https://planetscale.com/contact?initial=support)
-
-For simpler migrations, consider [pg\_dump/restore](https://planetscale.com/docs/postgres/imports/postgres-migrate-dumprestore.md), or [logical replication](https://planetscale.com/docs/postgres/imports/postgres-migrate-walstream.md) methods.
-
-**Post-Migration Success Checklist:**
-
-* All schema objects migrated and validated
-* Sequence values synchronized with Aurora
-* Application performance matches pre-migration levels
-* All critical application features tested
-* Constraints and foreign keys working correctly
-* No application errors in logs for 24+ hours
-* Query performance baseline established
-
-**Migration Timeline Expectations with Optimized Template:**
-
-* Schema setup: 30 minutes - 2 hours (depending on complexity)
-* DMS full load: Improved by \~25-40% due to batch processing optimizations
-  * Small databases (under 10GB): 30 minutes - 2 hours
-  * Medium databases (10-100GB): 2-6 hours
-  * Large databases (100GB+): 4-12 hours
-* Sequence synchronization: 5-15 minutes
-* Validation and cutover: 30-60 minutes
-* Total downtime for cutover: 5-30 minutes
-
-**Performance Improvements:**
-
-* Batch apply processing reduces target database load
-* Enhanced memory management improves large table handling
-* Row-level validation catches issues early without stopping migration
+Once this is complete, PlanetScale is now your primary database! We recommend you keep your old database around for at least a few days, just in case you discover any data or schemas you forgot to copy over to PlanetScale.
 
 ## Need help?
 

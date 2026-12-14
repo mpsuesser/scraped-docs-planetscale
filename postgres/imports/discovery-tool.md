@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/imports/discovery-tool
 title: "Discovery Tool"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-14T19:57:48.524Z
+current_date: 2026-12-14T19:57:48.524Z
 ---
 
 > ## Documentation Index
@@ -476,8 +476,6 @@ If you want tailored guidance from our migration team, [share your discovery rep
 > [card] [Migrate using pgdump/restore](https://planetscale.com/docs/postgres/imports/postgres-migrate-dumprestore.md)
 
 > [card] [Migrate using WAL streaming](https://planetscale.com/docs/postgres/imports/postgres-migrate-walstream.md)
-
-> [card] [Migrate using Amazon DMS](https://planetscale.com/docs/postgres/imports/postgres-migrate-dms.md)
 
 > [card] [Migrate from Heroku](https://planetscale.com/docs/postgres/imports/heroku.md)
 

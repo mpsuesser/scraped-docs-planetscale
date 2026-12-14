@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/postgres-compatibility
 title: "Postgres Compatibility"
 description: ""
-access_date: 2026-12-09T17:27:15.652Z
-current_date: 2026-12-09T17:27:15.652Z
+access_date: 2026-12-14T19:57:48.524Z
+current_date: 2026-12-14T19:57:48.524Z
 ---
 
 > ## Documentation Index
@@ -62,7 +62,7 @@ PlanetScale Postgres works with the PostgreSQL ecosystem:
 * **Drivers**: Standard PostgreSQL drivers and connection strings (libpq, psycopg, pg, node-postgres, etc.)
 * **ORMs**: Prisma, ActiveRecord, Sequelize, Drizzle, Django ORM, SQLAlchemy, and others
 * **Monitoring**: pganalyze, Datadog DBM — see [monitoring documentation](https://planetscale.com/docs/postgres/monitoring/pganalyze.md)
-* **Migration tools**: pgcopydb, AWS DMS — see [import documentation](https://planetscale.com/docs/postgres/imports/postgres-imports.md)
+* **Migration tools**: pgcopydb — see [import documentation](https://planetscale.com/docs/postgres/imports/postgres-imports.md)
 * **CDC tools**: Debezium, Fivetran, Airbyte, ClickPipes — see [CDC documentation](https://planetscale.com/docs/postgres/integrations/logical-cdc.md)
 
 ## PlanetScale-specific behaviors

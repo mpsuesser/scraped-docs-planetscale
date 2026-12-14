@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/imports/postgres-migrate-dumprestore
 title: "Postgres Migrate Dumprestore"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-14T19:57:48.524Z
+current_date: 2026-12-14T19:57:48.524Z
 ---
 
 > ## Documentation Index
@@ -263,7 +263,7 @@ Plan your production cutover
 
 Monitor performance and optimize as needed
 
-For more advanced migration scenarios or larger databases, consider [WAL streaming](https://planetscale.com/docs/postgres/imports/postgres-migrate-walstream.md) or [Amazon DMS](https://planetscale.com/docs/postgres/imports/postgres-migrate-dms.md) methods.
+For more advanced migration scenarios or larger databases, consider [WAL streaming](https://planetscale.com/docs/postgres/imports/postgres-migrate-walstream.md) or [pgcopydb](https://planetscale.com/docs/postgres/imports/postgres-migrate-pgcopydb.md).
 
 If you encounter issues during migration, please [reach out to support](https://planetscale.com/contact?initial=support) for assistance.
 

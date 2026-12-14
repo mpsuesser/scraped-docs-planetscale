@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/imports/postgres-migrate-walstream
 title: "Postgres Migrate Walstream"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-14T19:57:48.524Z
+current_date: 2026-12-14T19:57:48.524Z
 ---
 
 > ## Documentation Index
@@ -508,7 +508,7 @@ Set up monitoring and alerting for the new database
 
 Plan for ongoing maintenance and optimization
 
-For simpler migrations or if you don't have administrative access to your source database, consider the [pg\_dump/restore method](https://planetscale.com/docs/postgres/imports/postgres-migrate-dumprestore.md). For more complex scenarios, explore [Amazon DMS](https://planetscale.com/docs/postgres/imports/postgres-migrate-dms.md).
+For simpler migrations or if you don't have administrative access to your source database, consider the [pg\_dump/restore method](https://planetscale.com/docs/postgres/imports/postgres-migrate-dumprestore.md). For larger databases, consider [pgcopydb](https://planetscale.com/docs/postgres/imports/postgres-migrate-pgcopydb.md).
 
 If you encounter issues during migration, please [reach out to support](https://planetscale.com/contact?initial=support) for assistance.
 
