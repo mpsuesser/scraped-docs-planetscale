@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/monitoring/metrics
 title: "Metrics"
 description: ""
-access_date: 2026-12-07T16:16:25.472Z
-current_date: 2026-12-07T16:16:25.472Z
+access_date: 2026-12-14T20:44:30.745Z
+current_date: 2026-12-14T20:44:30.745Z
 ---
 
 > ## Documentation Index
@@ -150,7 +150,7 @@ Storage metrics vary depending on your cluster's storage type:
 
 > [!NOTE]
 >
-> The client connection ceiling shown for a dedicated pool is the total across all of its PgBouncers, not the `max_client_conn` value alone, because a dedicated pool runs multiple PgBouncers spread across availability zones (configured with "PgBouncers per availability zone"). See [Configuring PgBouncers](https://planetscale.com/docs/postgres/connecting/pgbouncer.md#configuring-pgbouncers).
+> The client connection ceiling shown for a dedicated pool is the total across all of its PgBouncers, not the `max_client_conn` value alone, because a dedicated pool runs multiple PgBouncers spread across availability zones. See [PgBouncers per availability zone](https://planetscale.com/docs/postgres/connecting/pgbouncer.md#pgbouncers-per-availability-zone).
 
 ### WAL archival rate
 

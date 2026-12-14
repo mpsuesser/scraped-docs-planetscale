@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/connecting/pgbouncer
 title: "Pgbouncer"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-14T20:44:30.745Z
+current_date: 2026-12-14T20:44:30.745Z
 ---
 
 > ## Documentation Index
@@ -77,11 +77,12 @@ You must be a database or organization administrator to create PgBouncers.
 
 7. In the pop-up dialog, give the new PgBouncer a descriptive name. Note that names can not be modified after creation.
 8. Select a size based on your connection pooling needs (see [PgBouncer pricing](https://planetscale.com/docs/postgres/pricing.md#pgbouncer-pricing) for available sizes)
+9. Choose how many PgBouncers to run in each availability zone (see [PgBouncers per availability zone](#pgbouncers-per-availability-zone))
 
 ![Create a PgBouncer](https://mintcdn.com/planetscale-2/o_cHHlFu3sW-NBEp/postgres/connecting/create-pgbouncer-darkmode.png?fit=max\&auto=format\&n=o_cHHlFu3sW-NBEp\&q=85\&s=fb8b7b3c7ab9b4b4860d1b30c8adea74)
 
-9. Click "**Create PgBouncer**"
-10. Wait a few minutes for the creation to complete
+10. Click "**Create replica PgBouncer**"
+11. Wait a few minutes for the creation to complete
 
 A new entry for the PgBouncer will appear in the Dedicated replica PgBouncers section once provisioning is complete.
 
@@ -118,7 +119,7 @@ For production OLTP workloads requiring maximum availability, see the [connectio
 
 > [!NOTE]
 >
-> A dedicated pool runs multiple PgBouncers spread across availability zones for resiliency (configured with **PgBouncers per availability zone**). Connection-count settings such as `max_client_conn` and `default_pool_size` apply to each PgBouncer in the pool, so the pool's effective totals are the sum across all of them: the client-connection ceiling shown in the dashboard is the total across every PgBouncer (for example, three PgBouncers each with `max_client_conn = 100` give a ceiling of 300), and total server connections to Postgres are likewise the sum of each PgBouncer's `default_pool_size`. See [Configuring PgBouncers](#configuring-pgbouncers).
+> A dedicated pool runs multiple PgBouncers spread across availability zones for resiliency (see [PgBouncers per availability zone](#pgbouncers-per-availability-zone)). Connection-count settings such as `max_client_conn` and `default_pool_size` apply to each PgBouncer in the pool, so the pool's effective totals are the sum across all of them: the client-connection ceiling shown in the dashboard is the total across every PgBouncer (for example, three PgBouncers each with `max_client_conn = 100` give a ceiling of 300), and the server connections the pool can open add up the same way. See [Configuring PgBouncers](#configuring-pgbouncers).
 
 ### Connecting to dedicated primary PgBouncers
 
@@ -145,11 +146,43 @@ Each PgBouncer on the "PgBouncers" tab can be individually configured with a sec
 
 The basic settings are at the top, with advanced settings available as an option. Adjusting advanced settings is not recommended unless there is a good understanding of how PgBouncer works.
 
+### PgBouncers per availability zone
+
+Dedicated PgBouncers run in every availability zone of the associated database cluster or [dedicated read replica](https://planetscale.com/docs/postgres/scaling/dedicated-read-replicas.md). Each zone runs the same number of PgBouncers by default. You can also set a different number for each zone, for example when most of your connections arrive in one zone.
+
+New connections are routed to a PgBouncer in the zone where they arrive. They are routed to another zone only if that zone has no PgBouncer ready.
+
+In the dashboard, set **PgBouncers per availability zone** when you create a PgBouncer, or later in its settings. Choose **Use same number for every zone** or **Specify number for each zone**, and enter numbers from 1 to 64.
+
+Before you change this:
+
+* Adding PgBouncers only impacts new connections. Existing ones stay in their existing PgBouncer.
+* When a PgBouncer is removed, it stops accepting new connections. It closes client connections that are idle for an hour, and any that remain after 24 hours. See [Connection lifetime](https://planetscale.com/docs/postgres/connection-resilience.md#connection-lifetime).
+* The number you set is per zone. Switching from a single node to an HA cluster takes you from one zone to three, so 2 PgBouncers per zone becomes 6 in total.
+
+#### Setting the number for each zone with the API
+
+Use the `replicas_per_zone` field (Beta) when you [create a PgBouncer](https://planetscale.com/docs/api/reference/create_bouncer.md) or [resize one](https://planetscale.com/docs/api/reference/update_bouncer_resize_request.md). For example, in a resize request:
+
+```json theme={null}
+{
+  "replicas_per_zone": [
+    { "zone": "us-west-2a", "replicas": 4 },
+    { "zone": "us-west-2b", "replicas": 4 },
+    { "zone": "us-west-2c", "replicas": 1 }
+  ]
+}
+```
+
+* Always include an entry for every zone PgBouncers are currently active in. Since this is a wholesale replacement, leaving a zone out will set its PgBouncer count to `replicas_per_cell`, the default for each zone.
+* Send `[]` to clear every saved number, setting all zones to `replicas_per_cell`.
+* Name only zones the PgBouncers currently run in, once each, with a number from 1 to 64. You can view the zones in your PlanetScale dashboard.
+
 ### Applying configuration changes
 
-When you save a PgBouncer configuration change, PlanetScale applies it with a live reload. PgBouncer re-reads the updated configuration without a process restart.
+When you save a change to a PgBouncer's [parameters](#configurable-parameters), PlanetScale applies it with a live reload. PgBouncer re-reads the updated configuration without a process restart.
 
-In normal operation, existing client connections are preserved during this reload, so applying configuration changes does not introduce downtime or a connection reset event.
+In normal operation, existing client connections are preserved during this reload, so applying parameter changes does not introduce downtime or a connection reset event. Changing a dedicated PgBouncer's size or availability zone affinity, or lowering the number of PgBouncers, closes existing connections over time. See [PgBouncers per availability zone](#pgbouncers-per-availability-zone).
 
 ### Configurable parameters
 

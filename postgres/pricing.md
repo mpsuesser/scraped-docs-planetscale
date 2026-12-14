@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/pricing
 title: "Pricing"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-14T20:44:30.745Z
+current_date: 2026-12-14T20:44:30.745Z
 ---
 
 > ## Documentation Index
@@ -66,7 +66,7 @@ postgresql://pscale_api_hhdcchpiodja.dzken160d27q:pscale_pw_<PLANETSCALE_DATABAS
 
 Each row is one priced cluster. Filter on `product` (`Postgres` or `Vitess`), `provider`, `region`, `machine_sku`, `replication_factor`, and `disk_sku` (empty string for `PS-*` network-attached SKUs). `price` is the monthly cluster cost in whole USD. It does not include extra storage, backups, egress, dedicated PgBouncers, or extra replicas.
 
-```sql theme={null}
+```sql theme={null} theme={null}
 -- Postgres, 3-node HA PS-160 ARM in us-east-1
 SELECT machine_sku, replication_factor, price
 FROM planetscale_prices
@@ -78,7 +78,7 @@ WHERE product = 'Postgres'
   AND replication_factor = 3;
 ```
 
-```sql theme={null}
+```sql theme={null} theme={null}
 -- Vitess, 3-node HA PS-160 in us-east-1
 SELECT machine_sku, replication_factor, price
 FROM planetscale_prices
@@ -310,11 +310,13 @@ The endpoint returns the volume rate per GB per month. The dashboard shows the I
 
 ## PgBouncer pricing
 
-The local PgBouncer on the primary is included in the cluster SKU rate. A dedicated PgBouncer is a separate SKU. Its cost is the selected size's monthly rate multiplied by the configured **PgBouncers per availability zone**, prorated for the time each configuration runs.
+The local PgBouncer on the primary is included in the cluster SKU rate. A dedicated PgBouncer is a separate SKU. Its cost is based on the selected size's monthly rate and prorated for the time each configuration runs.
 
 ```text theme={null}
-dedicated PgBouncer cost = PgBouncer SKU rate × PgBouncers per availability zone
+dedicated PgBouncer cost = PgBouncer SKU rate × total PgBouncers ÷ availability zones they run in
 ```
+
+For example, 2 PgBouncers in each of three zones cost 6 ÷ 3 = 2 times the SKU rate. With [a different number in each zone](https://planetscale.com/docs/postgres/connecting/pgbouncer.md#pgbouncers-per-availability-zone), such as 4, 4, and 1, the cost is 9 ÷ 3 = 3 times the SKU rate.
 
 Available dedicated sizes:
 
@@ -327,7 +329,7 @@ Available dedicated sizes:
 | PGB-80 | 1 vCPU | 2 GB |
 | PGB-160 | 2 vCPU | 4 GB |
 
-The dashboard and [pricing calculator](https://planetscale.com/pricing) show the current monthly rate for each size in your region. See [PgBouncer](https://planetscale.com/docs/postgres/connecting/pgbouncer.md).
+The dashboard and [pricing calculator](https://planetscale.com/pricing) show the current monthly rate for each size in your region. In the calculator, enter the number of PgBouncers per availability zone. See [PgBouncer](https://planetscale.com/docs/postgres/connecting/pgbouncer.md).
 
 ## Need help?
 
