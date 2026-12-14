@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_branch_change_request
 title: "Update_branch_change_request"
 description: ""
-access_date: 2026-12-11T22:23:04.621Z
-current_date: 2026-12-11T22:23:04.621Z
+access_date: 2026-12-14T21:55:49.297Z
+current_date: 2026-12-14T21:55:49.297Z
 ---
 
 > ## Documentation Index
@@ -348,6 +348,18 @@ paths:
                 replicas:
                   type: integer
                   description: The total number of replicas
+                auth_method:
+                  type: string
+                  enum:
+                    - password
+                    - oidc
+                    - password_and_oidc
+                  description: >-
+                    Beta: the authentication method for the branch. Enabling
+                    OIDC requires configuring an OIDC trust with
+                    `update_branch_auth` first. Also requires the same access as
+                    `update_branch_auth`.
+                  x-experimental: true
                 extensions:
                   type: array
                   description: >-
@@ -537,6 +549,22 @@ paths:
                     description: >-
                       Whether the change re-applies the current minimum disk
                       size to shrink the provisioned disk
+                  auth_method:
+                    type: string
+                    enum:
+                      - password
+                      - oidc
+                      - password_and_oidc
+                    description: 'Beta: the requested authentication method for the branch'
+                    x-experimental: true
+                  previous_auth_method:
+                    type: string
+                    enum:
+                      - password
+                      - oidc
+                      - password_and_oidc
+                    description: 'Beta: the previous authentication method for the branch'
+                    x-experimental: true
                 required:
                   - id
                   - state
@@ -572,6 +600,8 @@ paths:
                   - previous_storage_iops
                   - previous_storage_throughput_mibs
                   - confirm_shrink
+                  - auth_method
+                  - previous_auth_method
         '204':
           headers: {}
           description: No changes to apply
@@ -650,6 +680,10 @@ components:
               Manage shard primaries and tablet serving for development branches
               in a database
             database:manage_event_subscriptions: Subscribe to database events
+            database:manage_insights_agent_suggestions: >-
+              Accept or dismiss Insights Agent suggestions that change cluster
+              sizes, replicas, and parameters, including on production branches,
+              in a database
             database:manage_passwords: Read, write, and delete database branch passwords
             database:manage_production_branch_passwords: Read, write, and delete production branch passwords
             database:manage_production_branch_topologies: >-
@@ -722,6 +756,10 @@ components:
               Manage shard primaries and tablet serving for development branches
               in an organization
             organization:manage_event_subscriptions: Subscribe to events from databases in an organization
+            organization:manage_insights_agent_suggestions: >-
+              Accept or dismiss Insights Agent suggestions that change cluster
+              sizes, replicas, and parameters, including on production branches,
+              in an organization
             organization:manage_passwords: Read, write, and delete branch passwords in an organization
             organization:manage_production_branch_passwords: >-
               Read, write, and delete production branch passwords in an

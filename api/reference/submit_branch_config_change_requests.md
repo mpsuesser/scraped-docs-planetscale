@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/submit_branch_config_change_requests
 title: "Submit_branch_config_change_requests"
 description: ""
-access_date: 2026-12-11T22:23:04.621Z
-current_date: 2026-12-11T22:23:04.621Z
+access_date: 2026-12-14T21:55:49.297Z
+current_date: 2026-12-14T21:55:49.297Z
 ---
 
 > ## Documentation Index
@@ -444,6 +444,10 @@ components:
               Manage shard primaries and tablet serving for development branches
               in a database
             database:manage_event_subscriptions: Subscribe to database events
+            database:manage_insights_agent_suggestions: >-
+              Accept or dismiss Insights Agent suggestions that change cluster
+              sizes, replicas, and parameters, including on production branches,
+              in a database
             database:manage_passwords: Read, write, and delete database branch passwords
             database:manage_production_branch_passwords: Read, write, and delete production branch passwords
             database:manage_production_branch_topologies: >-
@@ -516,6 +520,10 @@ components:
               Manage shard primaries and tablet serving for development branches
               in an organization
             organization:manage_event_subscriptions: Subscribe to events from databases in an organization
+            organization:manage_insights_agent_suggestions: >-
+              Accept or dismiss Insights Agent suggestions that change cluster
+              sizes, replicas, and parameters, including on production branches,
+              in an organization
             organization:manage_passwords: Read, write, and delete branch passwords in an organization
             organization:manage_production_branch_passwords: >-
               Read, write, and delete production branch passwords in an

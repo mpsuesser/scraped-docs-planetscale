@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_insights_agent_runs
 title: "List_insights_agent_runs"
 description: ""
-access_date: 2026-12-11T22:23:04.621Z
-current_date: 2026-12-11T22:23:04.621Z
+access_date: 2026-12-14T21:55:49.297Z
+current_date: 2026-12-14T21:55:49.297Z
 ---
 
 > ## Documentation Index
@@ -827,18 +827,45 @@ paths:
                                 description: What the suggestion changes
                               target:
                                 type: object
-                                additionalProperties: true
-                                description: >-
-                                  The cluster, keyspace, shard, or VTGates the
-                                  suggestion changes
+                                properties:
+                                  type:
+                                    type: string
+                                    enum:
+                                      - cluster
+                                      - keyspace
+                                      - shard
+                                      - vtgate
+                                    description: The kind of target
+                                  name:
+                                    type:
+                                      - string
+                                      - 'null'
+                                    description: >-
+                                      The keyspace name, for keyspace and shard
+                                      targets
+                                  shard:
+                                    type:
+                                      - string
+                                      - 'null'
+                                    description: The shard name, for shard targets
+                                required:
+                                  - type
+                                  - name
+                                  - shard
                               parameter:
                                 type:
                                   - object
                                   - 'null'
-                                additionalProperties: true
-                                description: >-
-                                  The parameter's namespace and name, for
-                                  parameter suggestions
+                                properties:
+                                  namespace:
+                                    type: string
+                                    description: The parameter namespace
+                                  name:
+                                    type: string
+                                    description: The parameter name
+                                required:
+                                  - namespace
+                                  - name
                               current_value:
                                 type:
                                   - string
@@ -901,12 +928,33 @@ paths:
                                 description: The rationale rendered as sanitized HTML
                               evidence:
                                 type: array
-                                description: >-
-                                  The measurements behind the suggestion, each
-                                  with a metric, statistic, value, and unit
                                 items:
                                   type: object
-                                  additionalProperties: true
+                                  properties:
+                                    metric:
+                                      type: string
+                                      description: The measured metric
+                                    statistic:
+                                      type: string
+                                      enum:
+                                        - avg
+                                        - p50
+                                        - p95
+                                        - max
+                                        - count
+                                        - total
+                                      description: How the metric was aggregated
+                                    value:
+                                      type: number
+                                      description: The measured value
+                                    unit:
+                                      type: string
+                                      description: The value's unit
+                                  required:
+                                    - metric
+                                    - statistic
+                                    - value
+                                    - unit
                               risk:
                                 type: string
                                 enum:
@@ -1229,6 +1277,10 @@ components:
               Manage shard primaries and tablet serving for development branches
               in a database
             database:manage_event_subscriptions: Subscribe to database events
+            database:manage_insights_agent_suggestions: >-
+              Accept or dismiss Insights Agent suggestions that change cluster
+              sizes, replicas, and parameters, including on production branches,
+              in a database
             database:manage_passwords: Read, write, and delete database branch passwords
             database:manage_production_branch_passwords: Read, write, and delete production branch passwords
             database:manage_production_branch_topologies: >-
@@ -1301,6 +1353,10 @@ components:
               Manage shard primaries and tablet serving for development branches
               in an organization
             organization:manage_event_subscriptions: Subscribe to events from databases in an organization
+            organization:manage_insights_agent_suggestions: >-
+              Accept or dismiss Insights Agent suggestions that change cluster
+              sizes, replicas, and parameters, including on production branches,
+              in an organization
             organization:manage_passwords: Read, write, and delete branch passwords in an organization
             organization:manage_production_branch_passwords: >-
               Read, write, and delete production branch passwords in an
