@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/security/multi-factor-authentication
 title: "Multi Factor Authentication"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-14T16:28:14.242Z
+current_date: 2026-12-14T16:28:14.242Z
 ---
 
 > ## Documentation Index
@@ -177,7 +177,7 @@ Click the **Disable** button to close the pop-up modal.
 
 ## Require MFA for an organization
 
-Organization Administrators can require every member to use MFA to access the organization. An authenticator app, a passkey, or a security key counts.
+Organization Administrators can require every member to use MFA to access the organization. An authenticator app, a passkey, or a security key counts. This requirement applies to the entire organization and cannot be scoped to specific roles.
 
 Before you start:
 
@@ -211,7 +211,7 @@ Members turn on MFA from their [account settings](https://app.planetscale.com/se
 
 When the requirement takes effect, members without MFA can't access the organization from the dashboard, the pscale CLI, or OAuth applications. The dashboard shows them a page that explains the requirement and links to their account settings.
 
-Members also need to run `pscale auth login` again and reapprove the OAuth applications they use with the organization, such as MCP clients. The organization's [service tokens](https://planetscale.com/docs/api/service-tokens.md) aren't affected.
+Members also need to run `pscale auth login` again and reapprove the OAuth applications they use with the organization, such as MCP clients. The organization's [service tokens](https://planetscale.com/docs/api/service-tokens.md), database passwords, and Postgres roles aren't affected.
 
 ### Turn off the requirement
 

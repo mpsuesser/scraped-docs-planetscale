@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/schema-changes/aggressive-cutover
 title: "Aggressive Cutover"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-14T16:28:14.242Z
+current_date: 2026-12-14T16:28:14.242Z
 ---
 
 > ## Documentation Index
@@ -29,7 +29,7 @@ This page covers Vitess.
 
 Cutover is the final step in an online schema migration where Vitess atomically swaps the original table with a newly created shadow table containing the updated schema. Completing the swap requires a brief metadata lock (MDL) on the table.
 
-Long-running queries or transactions holding locks on the table can prevent Vitess from acquiring the MDL, delaying cutover.
+Long-running queries or transactions holding locks on the table can prevent Vitess from acquiring the MDL, delaying cutover. Bursts of metadata queries such as `SHOW COLUMNS`, `SHOW CREATE TABLE`, `SHOW INDEX`, or `information_schema` reads are not held by Vitess's cutover query buffer and can also delay the final table swap. Avoid running them against the primary during cutover, or disable **Auto-apply changes** to run [gated deployments](https://planetscale.com/docs/vitess/schema-changes/deploy-requests.md#gated-deployments) at a quieter time.
 
 Force cutover only applies after copy has finished. If the deploy failed while copying, see [Long-running transactions](https://planetscale.com/docs/vitess/schema-changes/long-running-transactions.md).
 

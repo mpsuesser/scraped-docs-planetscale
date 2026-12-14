@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/cluster-configuration/per-shard-sizing
 title: "Per Shard Sizing"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-14T16:28:14.242Z
+current_date: 2026-12-14T16:28:14.242Z
 ---
 
 > ## Documentation Index
@@ -29,7 +29,7 @@ This page covers Vitess.
 
 Neki version: [Neki](https://planetscale.com/docs/neki/cluster-configuration/cluster-sizing.md#size-profiles-for-their-assigned-shards)
 
-Per-shard sizing lets you adjust the VTTablet size of individual shards in a sharded Vitess keyspace instead of resizing the whole keyspace. A shard that takes more traffic can run more CPU and memory than the rest of the keyspace, and on [Metal](https://planetscale.com/docs/plans/planetscale-skus.md#metal) it can run more local storage.
+Per-shard sizing lets you adjust the VTTablet size of individual shards in a sharded Vitess keyspace instead of resizing the whole keyspace. A shard that takes more traffic can run more CPU and memory than the rest of the keyspace, and on [Metal](https://planetscale.com/docs/plans/planetscale-skus.md#metal) it can run more local storage. Replica counts are still configured at the keyspace level and apply equally to all shards, and replica autoscaling is not supported.
 
 Enable per-shard sizing from the keyspace Shards tab, then set a size on any shard. Shards you don't set keep the keyspace default.
 

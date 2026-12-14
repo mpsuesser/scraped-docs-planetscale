@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/security/access-control
 title: "Access Control"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-14T16:28:14.242Z
+current_date: 2026-12-14T16:28:14.242Z
 ---
 
 > ## Documentation Index
@@ -70,7 +70,7 @@ Organization Administrators can create custom roles and assign them to members i
 
 Only Organization Administrators can create, edit, and delete custom roles.
 
-Every custom role includes **View organization**. Custom roles cannot include permission to manage custom roles.
+Every custom role starts with only **View organization** and does not inherit `Organization Member` permissions. Custom roles cannot include permission to manage custom roles.
 
 #### Custom role slugs
 
@@ -121,7 +121,7 @@ The following table describes permissions assigned at the organization level for
 | Delete non-production branches | Delete a non-production database branch | | | |
 | View databases | View one or all databases | | | |
 | Create databases | Create a new database | | | |
-| Create deploy requests | Create a deploy request for a branch | | | |
+| Create and run deploy requests | Create, comment on, close, run, cancel, or revert a deploy request | | | |
 | Manage service tokens | Create, view, or delete service tokens | | | |
 | Manage service token grants | Create, view, update, or delete service token grants | | | |
 | View organization members | View one or all organization members | | | |
@@ -131,6 +131,7 @@ The following table describes permissions assigned at the organization level for
 | Connect to development branches | Create passwords or use pscale shell for development branches | | | |
 | Connect to production branches (read-only) | Create read-only passwords or use pscale shell for production branches | | | |
 | Connect to production branches | Create passwords or use pscale shell for production branches | | | |
+| Approve deploy requests | Approve deploy requests when administrator approval is required | | | |
 | Delete production branches | Delete a production database branch | | | |
 | Promote branches | Promote a branch to production | | | |
 | Modify VSchema (Vitess only) | Edit the VSchema of a keyspace | | | |
@@ -157,13 +158,14 @@ For `Organization Administrators`, `Organization Analysts`, and `Organization Me
 | Create and view branches | Create or view a database branch | | | |
 | Delete non-production branches | Delete a non-production branch of a specific database | | | |
 | View database | View a database in an organization | | | |
-| Create deploy requests | Create a deploy request for a branch on a specific database | | | |
+| Create and run deploy requests | Create, comment on, close, run, cancel, or revert a deploy request on a specific database | | | |
 | View database members | View one or all database members | | | |
 | View query statistics | View query statistics for an organization's databases | | | |
 | Restore non-production backups | Restore the backup of a development branch | | | |
 | Connect to development branches | Create passwords or use pscale shell for development branches | | | |
 | Connect to production branches (read-only) | Create read-only passwords or use pscale shell for production branches | | | |
 | Connect to production branches | Create passwords or use pscale shell for production branches | | | |
+| Approve deploy requests | Approve deploy requests when administrator approval is required | | | |
 | Manage billing | Update the billing plan of a specific database | | | |
 | Delete production branches | Delete a production database branch of a specific database | | | |
 | Promote branches | Promote a branch of a specific database to production | | | |
@@ -185,6 +187,8 @@ You can follow the steps below to assign roles to your members, including [custo
 You can also invite new members to your organization and choose their role before sending the invitation. If you don't pick a role, they'll join as an [`Organization Member`](#organization-member) by default.
 
 You cannot change or revoke access for a user with more permissions than you.
+
+Changing a member's organization role does not revoke database passwords or Postgres roles they previously created. Those credentials belong to the branch. Rotate or delete them manually to revoke access. Open deploy requests the member created remain open, and deploy request approvals the member previously gave still count. To require a fresh review, close the deploy request or update its schema changes.
 
 > [!NOTE]
 >

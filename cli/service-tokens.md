@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/service-tokens
 title: "Service Tokens"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-14T16:28:14.242Z
+current_date: 2026-12-14T16:28:14.242Z
 ---
 
 > ## Documentation Index
@@ -33,7 +33,7 @@ Service tokens provide an alternate authentication method to be used with the Pl
 
 To create a service token using the dashboard, log into your organization, go to the [**"Settings"** > **"Service tokens"**](https://app.planetscale.com/~/settings/service-tokens) page, and click the **"New service token"** button.
 
-Give the token a name (this is used for your reference only) and choose an expiration date. The default is 30 days. Once the expiration date is reached, the token will stop working. Click **"Create service token"** to proceed.
+Give the token a name (this is used for your reference only) and choose an expiration date. Every service token requires an expiration date, defaulting to 30 days (up to 90 days in the dashboard), and stops working once that date is reached. Tokens created without an expiration date before November 30, 2026 continue to work indefinitely unless edited, which requires setting an expiration. For supported CI/CD and agent workflows, consider [OpenID Connect (OIDC)](https://planetscale.com/docs/api/oidc.md). Click **"Create service token"** to proceed.
 
 The modal will update, displaying your service token where the Name field was. Copy the ID and token values as you'll need them moving forward. Click **"Edit token permissions"** to proceed.
 

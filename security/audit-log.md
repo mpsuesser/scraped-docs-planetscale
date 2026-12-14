@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/security/audit-log
 title: "Audit Log"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-14T16:28:14.242Z
+current_date: 2026-12-14T16:28:14.242Z
 ---
 
 > ## Documentation Index
@@ -29,10 +29,7 @@ Available for Vitess and Postgres.
 
 In addition, each audit log includes **events** detailing who performed the **action** and when it happened.
 
-Audit log retainment period is [based on your plan](https://planetscale.com/docs/planetscale-plans.md):
-
-* **Base plan** — 15 days
-* **Enterprise** — 15 days
+Audit log events are retained for 6 months in your PlanetScale account. To retain logs longer, export them regularly with [`pscale audit-log list`](../cli/audit-log.md) or the [API](https://planetscale.com/docs/api/reference/list_audit_logs.md); for a record of Postgres database login attempts, see [Authentication attempts](https://planetscale.com/docs/postgres/monitoring/authentication-attempts.md).
 
 > [!NOTE]
 >

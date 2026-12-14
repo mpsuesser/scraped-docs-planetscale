@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/integrations/logical-cdc
 title: "Logical Cdc"
 description: ""
-access_date: 2026-12-07T21:57:27.059Z
-current_date: 2026-12-07T21:57:27.059Z
+access_date: 2026-12-14T16:28:14.242Z
+current_date: 2026-12-14T16:28:14.242Z
 ---
 
 > ## Documentation Index
@@ -62,7 +62,7 @@ In addition, for production environments, configure the following to ensure that
 
 | Parameter | Required Value | Description |
 | - | - | - |
-| `sync_replication_slots` | `on` | Set to `on` to enable synchronization of replication slots to the subcribers. |
+| `sync_replication_slots` | `on` | Set to `on` to enable synchronization of replication slots to the subscribers. `synchronized_standby_slots` is automatically managed on the primary using your HA replicas' slots. |
 | `hot_standby_feedback` | `on` | Set to `on` to prevent query conflicts during replication. |
 
 If your CDC client sleeps for long periods, a failover can proceed before slots are synced, which risks losing the logical slot. Use `logical_slot_sync_timeout` to bound how long failover waits for slot sync in that scenario. For more details, see [Postgres High Availability with CDC](https://planetscale.com/blog/postgres-ha-with-cdc).

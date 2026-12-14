@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/security
 title: "Security"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-14T16:28:14.242Z
+current_date: 2026-12-14T16:28:14.242Z
 ---
 
 > ## Documentation Index
@@ -91,7 +91,7 @@ Data in transit to PlanetScale databases is encrypted and goes through three maj
 * PlanetScale [connection strings](https://planetscale.com/docs/vitess/connecting/connection-strings.md) require the successful establishment of a TLS session before any SQL commands can be issued.
 * [TLS](https://en.wikipedia.org/wiki/Transport_Layer_Security) is used to secure all data transmitted between PlanetScale and [clients using PlanetScale Connect](https://planetscale.com/docs/vitess/etl.md).
 
-All public PlanetScale endpoints use post-quantum key exchange with clients that support it.
+All public PlanetScale endpoints negotiate `X25519MLKEM768` post-quantum hybrid key exchange over TLS 1.3 when offered by the client. TLS 1.2 and classical TLS 1.3 key exchanges remain accepted for compatibility, and server certificate authentication remains classical, so clients that require post-quantum key exchange must enforce TLS 1.3 with a post-quantum-capable TLS stack.
 
 #### Additional data protection controls
 

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/schema-changes/deploy-requests
 title: "Deploy Requests"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-14T16:28:14.242Z
+current_date: 2026-12-14T16:28:14.242Z
 ---
 
 > ## Documentation Index
@@ -124,7 +124,7 @@ If your deploy request contains changes to a sharded keyspace, you can see the a
 
 ## Deploy a deploy request
 
-By default, deploy requests on a branch run through a **serial deploy queue**: only one deploy runs at a time, and later requests wait until earlier ones finish. When a queue is already running, you can also [deploy in parallel](#parallel-deployments) alongside it.
+By default, deploy requests on a branch run through a **serial deploy queue**: only one deploy runs at a time, and later requests wait until earlier ones finish. When a queue is already running, you can also [deploy in parallel](#parallel-deployments) alongside it. Within a keyspace, a deploy request that alters multiple tables copies them one at a time on each shard, keeping completed tables in sync while the remaining tables copy, and cuts them over together once all tables are ready.
 
 A deploy that cannot lock the table is usually due to long-running transactions. See [Long-running transactions](https://planetscale.com/docs/vitess/schema-changes/long-running-transactions.md).
 
