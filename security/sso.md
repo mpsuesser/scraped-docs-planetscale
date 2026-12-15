@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/security/sso
 title: "Sso"
 description: ""
-access_date: 2026-12-10T19:06:57.907Z
-current_date: 2026-12-10T19:06:57.907Z
+access_date: 2026-12-15T15:10:39.987Z
+current_date: 2026-12-15T15:10:39.987Z
 ---
 
 > ## Documentation Index
@@ -123,6 +123,18 @@ You also have the option to manage PlanetScale roles through your identity provi
 Identity providers assign [custom roles](https://planetscale.com/docs/security/access-control.md#custom-roles) by sending the custom role slug in the existing `planetscale_role` attribute.
 
 On the [custom roles](https://planetscale.com/docs/security/access-control.md#custom-roles) page, open the role's overflow menu and click **Copy slug**.
+
+## Direct SSO sign-in link
+
+Members can sign in directly through your organization's SSO flow without entering the organization name on the sign-in page using this URL:
+
+```text theme={null}
+https://auth.planetscale.com/sso?org=<ORGANIZATION_NAME>
+```
+
+Replace `<ORGANIZATION_NAME>` with your organization's PlanetScale name (slug), for example `https://auth.planetscale.com/sso?org=my-org`.
+
+Organization administrators can share this link with members, bookmark it, or add it to your identity provider's app dashboard.
 
 ## Multiple organizations with SSO
 
