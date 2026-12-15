@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_payment_method_setup
 title: "Get_payment_method_setup"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-15T19:15:09.973Z
+current_date: 2026-12-15T19:15:09.973Z
 ---
 
 > ## Documentation Index
@@ -138,6 +138,8 @@ tags:
       parameter changes a branch
 
       tuning run suggests.
+  - name: Insights Agent triggers
+    description: Resources for managing Insights Agent triggers.
   - name: Invoices
     description: Resources for managing invoices.
   - name: Keyspace approval requests
@@ -228,6 +230,10 @@ tags:
       new databases in.
 
       Disabling a region does not affect existing databases.
+  - name: Organization security groups
+    description: >-
+      Resources for registering AWS security groups for an organization's
+      Postgres databases.
   - name: Organization SSO
     description: >-
       Resources for enabling SSO, verifying email domains, and configuring an
@@ -252,6 +258,8 @@ tags:
       API.
   - name: Organizations
     description: Resources for managing organizations.
+  - name: Per-shard sizing
+    description: Resources for managing per-shard sizing on a Vitess keyspace.
   - name: Query Insights reports
     description: Resources for downloading query insights data.
   - name: Query pattern comments
@@ -268,6 +276,10 @@ tags:
       available for
 
       custom-sharded keyspaces.
+  - name: Shard resizes
+    description: >-
+      Resources for managing per-shard resize requests on Vitess keyspaces with
+      per-shard sizing enabled.
   - name: Switchover proxies
     description: >-
       Resources for a proxy that sits in front of an external Postgres database
