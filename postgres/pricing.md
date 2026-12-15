@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/pricing
 title: "Pricing"
 description: ""
-access_date: 2026-12-14T21:55:49.297Z
-current_date: 2026-12-14T21:55:49.297Z
+access_date: 2026-12-15T19:30:22.658Z
+current_date: 2026-12-15T19:30:22.658Z
 ---
 
 > ## Documentation Index
@@ -29,6 +29,35 @@ This page covers Postgres.
 
 Vitess version: [Vitess](https://planetscale.com/docs/vitess/pricing.md)
 
+## How much does production Postgres cost?
+
+PlanetScale Postgres starts at **\$5/month** for a [single node](https://planetscale.com/docs/postgres/cluster-configuration/single-node.md) with no replicas. If your application needs automatic failover, high availability (HA) starts at **\$15/month** for one primary and two replicas across three availability zones.
+
+The examples below use ARM64 instances with 10 GB of AWS gp3 storage per node in Northern Virginia (`us-east-1`). Prices are for a full month as of December 2026. The HA rate covers all three nodes.
+
+| Size (memory per node) | Monthly cluster price |
+| :- | :- |
+| PS-5 (512 MiB) | \$5 single node or \$15 HA |
+| PS-10 (1 GiB) | \$10 single node or \$30 HA |
+| PS-20 (2 GiB) | \$17 single node or \$50 HA |
+| PS-40 (4 GiB) | \$28 single node or \$83 HA |
+| PS-80 (8 GiB) | \$50 single node or \$148 HA |
+
+Use [cluster metrics](https://planetscale.com/docs/postgres/monitoring/metrics.md) to check whether CPU or memory is limiting your workload. If you need more compute, [resize the cluster](https://planetscale.com/docs/postgres/cluster-configuration.md#adjusting-cluster-size). With network-attached storage, you can [increase disk space](https://planetscale.com/docs/postgres/cluster-configuration/cluster-storage.md) without changing the instance size. On PlanetScale Metal, choose a larger instance size to get more disk space.
+
+### Example monthly bill for a small SaaS app
+
+A single-node PS-10 cluster in `us-east-1` with 50 GB of disk, 100 GB of backup and WAL storage, and 150 GB of public egress costs an estimated **\$18/month** at the default IOPS and throughput.
+
+* **\$10 for compute** covers a single primary with 1 GiB of memory.
+* **\$5 for [disk](#storage-pricing)** covers 40 GB beyond the included 10 GB (40 GB × \$0.125/GB).
+* **\$0 for [backups](#backups)** because a 50 GB disk includes 100 GB of backup storage.
+* **\$3 for [public egress](#public-traffic)** covers 50 GB beyond the included 100 GB (50 GB × \$0.06/GB).
+
+[Open this example in the pricing calculator](https://planetscale.com/pricing?engine=postgres\&region=us-east\&cluster=PS-10\&architecture=aarch64\&replicas=0\&storage=50\&backup=100\&egress=150) to check current rates or adjust the configuration.
+
+If your application requires automatic failover, choose a high availability cluster.
+
 ## Overview
 
 Understanding the relationship between **databases**, **branches**, and **clusters** is key to understanding your billing:
@@ -44,7 +73,7 @@ Understanding the relationship between **databases**, **branches**, and **cluste
   * [Cluster disk storage](#cluster-disk-storage)
   * [Backup storage](#backups)
   * [Network egress data transfer](#network-data-transfer)
-  * [Replicas](#additional-replicas)
+  * [Replicas](#additional-replicas) for HA clusters
 * Usage beyond the included defaults is charged based on the costs for that resource, this includes:
   * Cluster disk storage used beyond the included amount (for network-attached storage)
   * Backup storage used beyond the included amount

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/operations-philosophy
 title: "Operations Philosophy"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-15T19:30:22.658Z
+current_date: 2026-12-15T19:30:22.658Z
 ---
 
 > ## Documentation Index
@@ -40,8 +40,8 @@ Because of this, we must treat all cloud server nodes as ephemeral.
 
 We can embrace failure and build database clusters that are resilient in the cloud environment by understanding our constraints and leveraging the cloud's elasticity within known and practical limits.
 
-Every production database cluster in PlanetScale has a primary and two replicas.
-This allows us to embrace server failures through failovers.
+A [single-node Postgres cluster](https://planetscale.com/docs/postgres/cluster-configuration/single-node.md) has one primary and no replicas.
+The high availability (HA) architecture described below includes one primary and two replicas by default. If the primary fails, PlanetScale can promote a replica to take its place.
 Some consider failovers as a problem, but we see that as a fundamental building block for operating reliable databases.
 Tolerating the brief disruptions produced by failovers has huge upside: PlanetScale can rapidly deliver changes which continuously increase the quality, reliability, and performance of customer databases.
 
