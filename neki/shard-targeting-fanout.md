@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/shard-targeting-fanout
 title: "Shard Targeting Fanout"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-15T11:53:02.927Z
+current_date: 2026-12-15T11:53:02.927Z
 ---
 
 > ## Documentation Index
@@ -67,7 +67,7 @@ broadly than intended. Set `single` for request paths expected to use a
 single-shard routing shape, or `multi` when a bounded set of destinations is
 acceptable. Allow `scatter` for deliberate whole-group work.
 
-The setting also applies to `EXPLAIN (NEKI_PG_PLAN, ANALYZE)` because `ANALYZE`
+The setting also applies to `EXPLAIN ANALYZE` because `ANALYZE`
 executes the underlying statement.
 
 This setting does not apply to DDL. Fanout required to maintain [reference tables

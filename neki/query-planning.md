@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/query-planning
 title: "Query Planning"
 description: ""
-access_date: 2026-11-16T13:25:19.868Z
-current_date: 2026-11-16T13:25:19.868Z
+access_date: 2026-12-15T11:53:02.927Z
+current_date: 2026-12-15T11:53:02.927Z
 ---
 
 A query plan defines where each part of a SQL statement runs. It contains routes that send work to shards and, when needed, router operations that combine shard results.
@@ -94,29 +94,91 @@ GROUP BY u.name;
 RESET __neki.planner;
 ```
 
-To compare the actual row counts and timings of the two plans, use `EXPLAIN (NEKI_PG_PLAN, ANALYZE)` instead. See [EXPLAIN in Neki](#explain-in-neki).
+To compare the actual row counts and timings of the two plans, use `EXPLAIN ANALYZE` instead. See [EXPLAIN in Neki](#explain-in-neki).
 
 ## EXPLAIN in Neki
 
-A Neki plan has two levels. At the router level, Neki routes work to shards and combines the results. At the shard level, each shard’s Postgres plans the SQL that Neki sends to it. The three `EXPLAIN` modes differ in which levels they show:
+A Neki plan has two levels. At the router level, Neki routes work to shards and combines the results. At the shard level, each shard’s Postgres plans the SQL that Neki sends to it. Neki designs `EXPLAIN` for maximal compatibility with Postgres, so tools that read Postgres `EXPLAIN` output can also read Neki plans. The `EXPLAIN` modes differ in which levels they show:
 
 | Mode | Shows |
 | --- | --- |
-| `EXPLAIN` | Only the shard level: a Postgres plan from one shard |
+| `EXPLAIN` | Both levels: Neki’s plan with the Postgres plan of each shard that a route involves (the default) |
 | `EXPLAIN (NEKI_PLAN)` | Only the router level: Neki’s routes and router operations |
-| `EXPLAIN (NEKI_PG_PLAN)` | Both levels: Neki’s plan with the Postgres plan from each shard that a route involves |
+| `EXPLAIN (NEKI_PG_PLAN)` | Both levels, written explicitly |
+| `EXPLAIN (NEKI_PG_PLAN false)` | Only the shard level: Postgres’s own `EXPLAIN`, passed through unchanged |
 
-`COSTS` works in all three modes. `COSTS OFF` removes the cost estimates from Neki’s operators and from the shard-level Postgres plans.
+`COSTS` works in all modes. `COSTS OFF` removes the cost estimates from Neki’s operators and from the shard-level Postgres plans.
 
 `VERBOSE`, `BUFFERS`, `SETTINGS`, `WAL`, and `MEMORY` have no effect on Neki’s own operators. `EXPLAIN` and `EXPLAIN (NEKI_PG_PLAN)` pass them as written to the shard-level Postgres `EXPLAIN`. `EXPLAIN (NEKI_PLAN)` accepts them and ignores them.
 
-All four output formats (`TEXT`, `JSON`, `XML`, and `YAML`) are supported in all three modes. The default format is `TEXT`.
+The composition modes (`EXPLAIN` and `EXPLAIN (NEKI_PG_PLAN)`) add two options the router measures itself:
+
+- `SERIALIZE` re-encodes every result row on the router and reports the serialization time and volume. It requires `ANALYZE`, and `SERIALIZE BINARY` measures the binary format.
+- `GENERIC_PLAN` plans the statement with no parameter values, inferring the placeholder types the way Postgres’s `GENERIC_PLAN` does. The shard plans keep `$1`, `$2`, and so on.
+
+All four output formats (`TEXT`, `JSON`, `XML`, and `YAML`) are supported in all modes. The default format is `TEXT`.
 
 The examples in this section use the [example schema](example-schema.md), where `public.orders` belongs to the `user_data` shard group and uses `user_id` as its primary shard index.
 
 ### EXPLAIN
 
-A plain Postgres `EXPLAIN` works when the whole statement runs on the shards with no router operations. The plan is then a single route, which can also be a route that scatters to every shard in a group, because every shard runs the same SQL. Neki sends the `EXPLAIN` to one of the route’s shards and returns that shard’s output unchanged. The output is the plan of a real Postgres, with no Neki-specific content:
+A bare `EXPLAIN` serves the default composition: `EXPLAIN <q>` is exactly `EXPLAIN (NEKI_PG_PLAN) <q>`. The output shows Neki’s plan together with the Postgres plan of every shard that a route involves. A Postgres plan shows how a shard plans to run the SQL that Neki sends to it, so a workflow that reads Postgres plan output keeps working while the plan also shows the router level.
+
+Without `ANALYZE`, Neki does not execute the statement. For each route, Neki sends a plain Postgres `EXPLAIN` to every shard that the route involves:
+
+| Route | Shards that receive the `EXPLAIN` |
+| --- | --- |
+| Scatter | Every shard in the shard group |
+| Equality or `IN` | The shards that hold the listed values |
+| Any shard, such as a read from a reference table | Every candidate shard |
+
+Each route shows its shard plans under one of two labels. `All shard plans` (`"ShardPlans": {"All": [...]}` in the structured formats) means that every listed shard runs the route’s SQL. `Any one shard plan` (`"Any"`) means that the route runs on one of the listed shards, selected arbitrarily.
+
+A scatter read from `users` in the [example schema](example-schema.md) shows the plan of both shards in the group:
+
+```sql
+EXPLAIN
+SELECT user_id, name
+FROM users;
+```
+
+```text
+Collapse  (cost=0.00..3000.00 rows=1000 width=151)
+  ->  Route [Scatter]  (cost=0.00..3000.00 rows=1000 width=151)
+        Query: SELECT user_id, name FROM public.users
+        ShardGroup: user_data
+        Unique shard plans
+        ->  Shard shard-a, shard-b
+              ->  Seq Scan on users  (cost=0.00..1.20 rows=20 width=15)
+```
+
+By default, shards that ran the same plan shape share one block, so a scatter over many shards prints one block per shape instead of one per shard. The `Unique shard plans` label introduces such a block; the block’s `Shard` line lists every shard in the group, and the block shows the plan of the shard with the lowest uid. Neki shows at most eight blocks per route; when a route has more shapes, the last block counts the dropped shapes’ shards and executions, under `Shards beyond shown plans` and `Executions beyond shown plans`.
+
+To show every shard’s plan separately, turn the collapse off for the session:
+
+```sql
+SET __neki.explain_collapse_shards = false;
+
+EXPLAIN
+SELECT user_id, name
+FROM users;
+
+RESET __neki.explain_collapse_shards;
+```
+
+```text
+Collapse  (cost=0.00..3000.00 rows=1000 width=151)
+  ->  Route [Scatter]  (cost=0.00..3000.00 rows=1000 width=151)
+        Query: SELECT user_id, name FROM public.users
+        ShardGroup: user_data
+        All shard plans
+        ->  Shard shard-a
+              ->  Seq Scan on users  (cost=0.00..1.20 rows=20 width=15)
+        ->  Shard shard-b
+              ->  Seq Scan on users  (cost=0.00..1.30 rows=30 width=15)
+```
+
+When the whole statement runs on the shards with no router operations, Neki omits the route node and the output is a Postgres plan:
 
 ```sql
 EXPLAIN
@@ -126,18 +188,44 @@ WHERE user_id = 1337;
 ```
 
 ```text
-Seq Scan on orders  (cost=0.00..2.00 rows=1 width=8)
-  Filter: (user_id = 1337)
+Shard shard-a
+  Seq Scan on orders  (cost=0.00..2.00 rows=1 width=8)
+    Filter: (user_id = 1337)
 ```
 
-When the plan has router operations, Neki rejects the statement with SQLSTATE `NK017`:
+Some routes take values that exist only after the statement starts to run, for example the inner side of a correlated subquery. Without `ANALYZE`, Neki rejects the composition for such a plan; use `EXPLAIN (NEKI_PLAN)` to see only Neki’s plan, or rerun with `ANALYZE`.
+
+With `ANALYZE`, Neki executes the statement. The output adds Neki’s actual row counts and timings, and per-shard statistics for each route. A route whose rows go directly to the client shows each shard’s `EXPLAIN ANALYZE` output. A route whose rows feed a router operation, such as one input of a join, shows a plain Postgres `EXPLAIN` from each shard that the route used. Shards that ran the same plan shape share a block, and the block’s statistics sum the group’s executions.
+
+In the following example, the route’s rows feed the router-side `Aggregate`, so the shards show a plain `EXPLAIN` with their statistics:
 
 ```text
-ERROR:  This statement requires Neki router processing
-HINT:  Use \`EXPLAIN (NEKI_PG_PLAN)\` (with ANALYZE to execute) to see Neki's plan
+Aggregate [Ordered]  (cost=0.00..2002.00 rows=1 width=32) (actual time=0.236..0.238 rows=1 loops=1)
+  RowsTotal: 1
+  CostAtActualRows: Total=2002 RemoteCalls=2 RowsProcessed=2 NetworkRows=2
+  ->  Collapse  (cost=0.00..2002.00 rows=2 width=32) (actual time=0.217..0.220 rows=2 loops=1)
+        RowsTotal: 2
+        CostAtActualRows: Total=2002 RemoteCalls=2 NetworkRows=2
+        ->  Route [Scatter]  (cost=0.00..2002.00 rows=2 width=32) (actual time=0.216..0.217 rows=2 loops=1)
+              RowsTotal: 2
+              RemoteCalls: 2
+              NetworkBytesIn: 102
+              AvgWidth: 51
+              CostAtActualRows: Total=2002 RemoteCalls=2 NetworkRows=2
+              Query: SELECT sum(total_amount) FROM public.orders WHERE created_at > $1::timestamp without time zone
+              ShardGroup: user_data
+              ->  Shard shard-a, shard-b
+                    Shard Stats: Executions=2 TimeMs=0.425 RowsOut=2 BytesIn=102
+                    ->  Aggregate  (cost=2.45..2.46 rows=1 width=32)
+                          ->  Seq Scan on orders  (cost=0.00..2.40 rows=18 width=5)
+                                Filter: (created_at > ('2026-09-09'::cstring)::timestamp without time zone)
+Planning Time: 0.192 ms
+Execution Time: 0.239 ms
 ```
 
-`EXPLAIN ANALYZE` executes the statement. Neki accepts it with a plain `EXPLAIN` only when the plan sends the whole statement to exactly one shard.
+`ANALYZE` executes the statement being explained. This is especially risky for data-changing statements: an `INSERT`, `UPDATE`, `DELETE`, or `MERGE` under `ANALYZE` changes rows on every shard that the plan reaches, and the changes stay.
+
+[EXPLAIN output reference](explain-reference.md) shows the complete `NEKI_PLAN` and `NEKI_PG_PLAN` output of a query with router operations, in every format.
 
 ### EXPLAIN (NEKI\_PLAN)
 
@@ -202,98 +290,28 @@ As a shard group grows, the number of shards used by scatter queries increases. 
 
 ### EXPLAIN (NEKI\_PG\_PLAN)
 
-`EXPLAIN (NEKI_PG_PLAN)` shows Neki’s plan together with the Postgres plan from each shard that a route involves. A Postgres plan shows how a shard plans to run the SQL that Neki sends to it. The output shows both router-level and shard-level plan nodes, and a scatter route shows a plan for each shard in the group. Neki designs this mode for maximal compatibility with Postgres, so tools that read Postgres `EXPLAIN` output can also read Neki plans.
-
-Without `ANALYZE`, Neki does not execute the statement. For each route, Neki sends a plain Postgres `EXPLAIN` to every shard that the route involves:
-
-| Route | Shards that receive the `EXPLAIN` |
-| --- | --- |
-| Scatter | Every shard in the shard group |
-| Equality or `IN` | The shards that hold the listed values |
-| Any shard, such as a read from a reference table | Every candidate shard |
-
-Each route shows its shard plans under one of two labels. `All shard plans` (`"ShardPlans": {"All": [...]}` in the structured formats) means that every listed shard runs the route’s SQL. `Any one shard plan` (`"Any"`) means that the route runs on one of the listed shards, selected arbitrarily.
-
-A scatter read from `users` in the [example schema](example-schema.md) shows the plan of both shards in the group:
+`EXPLAIN (NEKI_PG_PLAN)` writes the default composition explicitly; it is the same as a bare `EXPLAIN`. `NEKI_PG_PLAN false` turns the composition off: Neki sends the `EXPLAIN` to one representative shard and returns Postgres’s own output unchanged. The opt-out is accepted only when the whole statement is a single route, including a route that scatters, because every shard runs the same SQL:
 
 ```sql
-EXPLAIN (NEKI_PG_PLAN)
-SELECT user_id, name
-FROM users;
+EXPLAIN (NEKI_PG_PLAN false)
+SELECT order_id
+FROM public.orders
+WHERE user_id = 1337;
 ```
 
 ```text
-Collapse  (cost=0.00..3000.00 rows=1000 width=151)
-  ->  Route [Scatter]  (cost=0.00..3000.00 rows=1000 width=151)
-        Query: SELECT user_id, name FROM public.users
-        ShardGroup: user_data
-        All shard plans
-        ->  Shard shard-a  (cost=0.00..0.00 rows=0 width=0)
-              ->  Seq Scan on users  (cost=0.00..1.20 rows=20 width=15)
-        ->  Shard shard-b  (cost=0.00..0.00 rows=0 width=0)
-              ->  Seq Scan on users  (cost=0.00..1.30 rows=30 width=15)
+Seq Scan on orders  (cost=0.00..2.00 rows=1 width=8)
+  Filter: (user_id = 1337)
 ```
 
-When the whole plan is one route on one shard, Neki omits the route node. The output names the shard on the first line, followed by the shard’s Postgres plan, similar to the output of a plain `EXPLAIN`:
-
-```sql
-EXPLAIN (NEKI_PG_PLAN)
-SELECT user_id, name
-FROM users
-WHERE user_id = 42;
-```
+When the plan has router operations, Neki rejects the statement with SQLSTATE `NK017`:
 
 ```text
-Shard shard-a
-  Seq Scan on users  (cost=0.00..1.25 rows=1 width=15)
-    Filter: (user_id = 42)
+ERROR:  This statement requires Neki router processing
+HINT:  Drop \`NEKI_PG_PLAN false\` to get the default composition, where ANALYZE executes the statement
 ```
 
-Some routes take values that exist only after the statement starts to run, for example the inner side of a correlated subquery. Without `ANALYZE`, Neki rejects `NEKI_PG_PLAN` for such a plan. Use `ANALYZE`, or drop `NEKI_PG_PLAN` to see only Neki’s plan.
-
-With `ANALYZE`, Neki executes the statement. The output adds Neki’s actual row counts and timings, and per-shard statistics for each route. A route whose rows go directly to the client shows each shard’s `EXPLAIN ANALYZE` output. A route whose rows feed a router operation, such as one input of a join, shows a plain Postgres `EXPLAIN` from each shard that the route used.
-
-In the following example, the route’s rows feed the router-side `Aggregate`, so each shard shows a plain `EXPLAIN` with its statistics:
-
-```sql
-EXPLAIN (NEKI_PG_PLAN, ANALYZE)
-SELECT sum(total_amount)
-FROM orders
-WHERE created_at > '2026-09-09';
-```
-
-```text
-Aggregate [Ordered]  (cost=0.00..2002.00 rows=1 width=32) (actual time=0.236..0.238 rows=1 loops=1)
-  RowsTotal: 1
-  CostAtActualRows: Total=2002 RemoteCalls=2 RowsProcessed=2 NetworkRows=2
-  ->  Collapse  (cost=0.00..2002.00 rows=2 width=32) (actual time=0.217..0.220 rows=2 loops=1)
-        RowsTotal: 2
-        CostAtActualRows: Total=2002 RemoteCalls=2 NetworkRows=2
-        ->  Route [Scatter]  (cost=0.00..2002.00 rows=2 width=32) (actual time=0.216..0.217 rows=2 loops=1)
-              RowsTotal: 2
-              RemoteCalls: 2
-              NetworkBytesIn: 102
-              AvgWidth: 51
-              CostAtActualRows: Total=2002 RemoteCalls=2 NetworkRows=2
-              Query: SELECT sum(total_amount) FROM public.orders WHERE created_at > $1::timestamp without time zone
-              ShardGroup: user_data
-              ->  Shard shard-a  (cost=0.00..0.00 rows=0 width=0)
-                    Shard Stats: Executions=1 TimeMs=0.21 RowsOut=1 BytesIn=51
-                    ->  Aggregate  (cost=2.45..2.46 rows=1 width=32)
-                          ->  Seq Scan on orders  (cost=0.00..2.40 rows=18 width=5)
-                                Filter: (created_at > ('2026-09-09'::cstring)::timestamp without time zone)
-              ->  Shard shard-b  (cost=0.00..0.00 rows=0 width=0)
-                    Shard Stats: Executions=1 TimeMs=0.215 RowsOut=1 BytesIn=51
-                    ->  Aggregate  (cost=4.17..4.18 rows=1 width=32)
-                          ->  Seq Scan on orders  (cost=0.00..4.10 rows=26 width=5)
-                                Filter: (created_at > ('2026-09-09'::cstring)::timestamp without time zone)
-Planning Time: 0.192 ms
-Execution Time: 0.239 ms
-```
-
-`ANALYZE` executes the statement being explained. This is especially risky for data-changing statements: an `INSERT`, `UPDATE`, `DELETE`, or `MERGE` under `ANALYZE` changes rows on every shard that the plan reaches, and the changes stay.
-
-[EXPLAIN output reference](explain-reference.md) shows the complete `NEKI_PLAN` and `NEKI_PG_PLAN` output of a query with router operations, in every format.
+`EXPLAIN ANALYZE` executes the statement. Under the default composition it works for any plan; under the `NEKI_PG_PLAN false` opt-out, Neki accepts it only when the plan sends the whole statement to exactly one shard.
 
 ### Cost model, cardinality estimation, and statistics
 
@@ -314,9 +332,9 @@ Postgres writes statistics when `ANALYZE`, autoanalyze, `VACUUM`, or `CREATE IND
 
 [Data topology](data-topology.md#choosing-a-shard-index) recommends a Postgres index on the shard-key columns, and [Best practices](best-practices.md) recommends that you keep their statistics current. Indexes and current statistics give the planner the estimates it needs to find a good plan. An index also adds its columns to the set whose statistics Neki collects.
 
-`EXPLAIN (NEKI_PG_PLAN)` shows what the planner does with its inputs. Creating and dropping indexes, and running `ANALYZE`, change what the planner has to work with. Repeat the two steps to keep your queries fast:
+`EXPLAIN` shows what the planner does with its inputs. Creating and dropping indexes, and running `ANALYZE`, change what the planner has to work with. Repeat the two steps to keep your queries fast:
 
-1. Inspect the plan with `EXPLAIN (NEKI_PG_PLAN)`.
+1. Inspect the plan with `EXPLAIN`.
 2. Change the indexes or refresh the statistics, then inspect the plan again.
 
 Insights helps in this process. Use [Query Insights](monitoring/query-insights.md) to observe the workload, and [schema recommendations](monitoring/schema-recommendations.md) for DDL suggestions based on production telemetry.
