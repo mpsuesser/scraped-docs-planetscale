@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/insights-agent
 title: "Insights Agent"
 description: ""
-access_date: 2026-12-10T19:06:57.907Z
-current_date: 2026-12-10T19:06:57.907Z
+access_date: 2026-12-15T16:59:53.697Z
+current_date: 2026-12-15T16:59:53.697Z
 ---
 
 > ## Documentation Index
@@ -23,14 +23,14 @@ current_date: 2026-12-10T19:06:57.907Z
 
 # Insights Agent
 
-> Trigger agents that automatically fix schema issues and slower queries all from within the PlanetScale platform
+> Trigger agents that automatically fix schema issues, slow queries, and branch configuration all from within the PlanetScale platform
 
 Available for Vitess, Neki, and Postgres.
 
-Insights Agent is an AI agent that combines [Query Insights](https://planetscale.com/docs/postgres/monitoring/query-insights.md) data, [schema recommendations](https://planetscale.com/docs/postgres/monitoring/schema-recommendations.md), and the code in your application's repository to improve your database. When the evidence supports a change, it opens a pull request with a single, focused improvement for you to review.
+Insights Agent is an AI agent that combines [Query Insights](https://planetscale.com/docs/postgres/monitoring/query-insights.md) data, [schema recommendations](https://planetscale.com/docs/postgres/monitoring/schema-recommendations.md), branch metrics and configuration, and the code in your application's repository to improve your database. When the evidence supports a change, it opens a pull request or proposes branch changes for you to review.
 
 Insights Agent only makes suggestions.
-It does not automatically merge pull requests, apply deploy requests, or write to your database.
+It does not automatically merge pull requests, apply deploy requests, apply branch changes, or write to your database.
 
 ## How it works
 
@@ -98,6 +98,26 @@ Schema recommendation runs act on the following recommendation types:
 
 Insights Agent doesn't act on recommendations to drop unused tables or rebuild bloated tables and indexes.
 
+### Branch tuning runs
+
+Branch tuning runs review the last 7 days of query patterns and performance from Insights, CPU and memory metrics, and your current parameter configuration to recommend changes to the branch itself.
+
+Branch tuning runs can recommend:
+
+* **Cluster size changes** — upgrading under-provisioned clusters or downsizing idle or over-provisioned ones to save money
+* **Replica count adjustments** — scaling read replicas up or down based on workload
+* **Database parameter updates** — tuning configuration settings such as connection pool sizes or memory limits
+
+When slow queries or parameter changes are a better fix than adding hardware, Insights Agent recommends those instead of a resize.
+
+Each recommendation includes supporting evidence, a risk level, potential cost implications, and a warning if a restart is required.
+Changes require human approval before they are applied.
+When you accept a recommendation, it queues as a normal branch change in the PlanetScale dashboard rather than opening a pull request.
+
+Because branch tuning analyzes the last 7 days of data, periodic events outside that window—such as a monthly traffic spike—may not be reflected in its recommendations.
+
+Branch tuning runs are available for Vitess and PlanetScale Postgres databases. They are not yet available for Neki.
+
 ## Start a run
 
 ### From a query or recommendation
@@ -118,12 +138,16 @@ pscale insights agent runs create <database> <branch> --org <org> --schema-recom
 See [`pscale insights agent`](cli/insights.md#the-agent-sub-command) for list, show, and cancel.
 From MCP, use `start_insights_agent_run`, `list_insights_agent_runs`, `get_insights_agent_run`, and `cancel_insights_agent_run`.
 
+### From the clusters page
+
+To start a branch tuning run on demand, open the **Clusters** page for your database in the PlanetScale dashboard and click "Start a branch-tuning run."
+
 ### On a schedule
 
 Each run type has its own schedule on each branch.
 
 1. Go to **Insights** > **Agent** and select a branch.
-2. Turn on **Enable automatic recommendation runs** or **Enable automatic slow query runs**.
+2. Turn on automatic runs for schema recommendations, slow queries, or branch tuning.
 3. Set **Run at** to a time of day, and **Repeat** to **Daily**, **Weekly**, or **Monthly**.
    Weekly schedules run on a day of the week, and monthly schedules on a day of the month or the last day.
 
