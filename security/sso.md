@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/security/sso
 title: "Sso"
 description: ""
-access_date: 2026-12-15T15:10:39.987Z
-current_date: 2026-12-15T15:10:39.987Z
+access_date: 2026-12-16T01:54:39.432Z
+current_date: 2026-12-16T01:54:39.432Z
 ---
 
 > ## Documentation Index
@@ -41,9 +41,9 @@ You can also enable and manage organization SSO from the [PlanetScale CLI](https
 
 It's important to understand how enabling SSO will affect your Organization. Once enabled, the following will happen:
 
-* All non-admin members will be removed from the organization, including members with a custom role and Organization Analysts.
-* [Organization Administrators](https://planetscale.com/docs/security/access-control.md#organization-administrator) will remain in the Organization so they can configure SSO without losing access.
-  * All administrators will retain access with their old credentials, until they logout and login through their Identity Provider. Once they've authenticated through their Identity Provider the account will only be usable with SSO authentication.
+* [Organization Administrators](https://planetscale.com/docs/security/access-control.md#organization-administrator) and members whose [custom role](https://planetscale.com/docs/security/access-control.md#custom-roles) includes the **Update SSO** permission stay in the organization. Everyone else is removed.
+  * Organization Administrators can keep signing in with a password until they sign in through your identity provider. After that, they must use SSO.
+  * Kept members with a custom role must sign in with SSO.
 * Each [Organization Member](https://app.planetscale.com/planetscale/settings/members) must re-authenticate using SSO. Once they've authenticated, they will be automatically added back to the organization.
 * Organization Member invites will be disabled when SSO is enabled; all Organization Membership will be managed through SSO.
 * Organization Members that were [Database Administrators](https://planetscale.com/docs/security/access-control.md#database-administrator) before will no longer have that role upon rejoining. You must assign them the role after they re-authenticate with SSO.
