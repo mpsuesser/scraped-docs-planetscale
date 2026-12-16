@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/oidc-trust
 title: "Oidc Trust"
 description: ""
-access_date: 2026-11-12T21:52:41.301Z
-current_date: 2026-11-12T21:52:41.301Z
+access_date: 2026-12-16T15:44:10.788Z
+current_date: 2026-12-16T15:44:10.788Z
 ---
 
 ## Getting Started
@@ -38,6 +38,7 @@ pscale oidc-trust <SUB-COMMAND> <FLAG>
 | --- | --- | --- |
 | `--name <NAME>` | The display name of the trust. Required for `create`. | `create`, `update` |
 | `--provider <PROVIDER>` | The identity provider. Required. Run `pscale oidc-trust providers list` to see the options. | `create` |
+| `--issuer-url <URL>` | The issuer URL of trusted tokens. Required for providers without a fixed issuer (such as `aws`) and not allowed for others. | `create` |
 | `--max-ttl <SECONDS>` | The maximum token lifetime in seconds. Required for `create`. | `create`, `update` |
 | `--condition <CLAIM=VALUE>` | A claim the token must match. Repeatable. On `update`, replaces all conditions. | `create`, `update` |
 | `--org-access <ACCESS>` | An organization access to grant. Repeatable. On `update`, replaces all organization and database accesses. | `create`, `update` |
@@ -95,6 +96,19 @@ pscale oidc-trust create \
 ```
 
 This creates a trust that grants `read_branch` on one database to workflows matching both conditions. Required claims for the provider must be set as conditions. The output includes the trust ID. Pass it as `oidc-trust` to `planetscale/auth-action`.
+
+For providers without a fixed issuer, such as `aws`, pass `--issuer-url`:
+
+```shellscript
+pscale oidc-trust create \
+  --org <ORGANIZATION_NAME> \
+  --name "AWS deploy role" \
+  --provider aws \
+  --issuer-url https://<ID>.tokens.sts.global.api.aws \
+  --max-ttl 900 \
+  --condition sub=arn:aws:iam::123456789012:role/deploy \
+  --database-access <DATABASE_NAME>:read_branch
+```
 
 ### Updating an OIDC trust
 
