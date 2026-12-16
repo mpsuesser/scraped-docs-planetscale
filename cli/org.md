@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/org
 title: "Org"
 description: ""
-access_date: 2026-09-10T14:51:28.297Z
-current_date: 2026-09-10T14:51:28.297Z
+access_date: 2026-12-16T21:44:48.491Z
+current_date: 2026-12-16T21:44:48.491Z
 ---
 
 ## Getting Started
@@ -164,7 +164,7 @@ pscale org update --org <ORGANIZATION_NAME> --spend-alert=false
 
 ### Manage organization SSO
 
-`--org` is required. Organization administrators can enable SSO from the CLI. Service tokens need `manage_sso` access. See [Single sign-on](../security/sso.md) for what enabling SSO does to membership.
+`--org` is required. [Organization Administrators](../security/access-control.md#organization-administrator) and members whose [custom role](../security/access-control.md#custom-roles) includes the **Update SSO** (`update_sso`) permission can enable SSO from the CLI. Service tokens need `manage_sso` access. See [Single sign-on](../security/sso.md) for what enabling SSO does to membership.
 
 `sso domain verify` returns a portal URL and tries to open it. Domain records appear after you finish verification in the portal. With `--wait`, the command prints the URL, then waits until a new domain is verified or failed.
 

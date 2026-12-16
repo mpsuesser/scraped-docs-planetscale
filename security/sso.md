@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/security/sso
 title: "Sso"
 description: ""
-access_date: 2026-12-16T01:54:39.432Z
-current_date: 2026-12-16T01:54:39.432Z
+access_date: 2026-12-16T21:44:48.491Z
+current_date: 2026-12-16T21:44:48.491Z
 ---
 
 > ## Documentation Index
@@ -98,7 +98,7 @@ Verify every domain your members use to sign in (for example, `company.com` and 
 
 ## Enable SSO for your organization
 
-To enable SSO for your organization, you must be an [Organization Administrator](https://planetscale.com/docs/security/access-control.md). Organization administrators can *enable*, *configure*, and *disable* SSO for all members of your organization in the dashboard or with [`pscale org sso`](../cli/org.md).
+To enable SSO for your organization, you must be an [Organization Administrator](https://planetscale.com/docs/security/access-control.md#organization-administrator) or a member whose [custom role](https://planetscale.com/docs/security/access-control.md#custom-roles) includes the **Update SSO** (`update_sso`) permission. Organization Administrators and members with this permission can *enable*, *configure*, and *disable* SSO for all members of your organization in the dashboard or with [`pscale org sso`](../cli/org.md).
 
 **Step 1**
 
