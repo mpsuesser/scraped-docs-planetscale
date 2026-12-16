@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/oidc
 title: "Oidc"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-16T15:51:10.845Z
+current_date: 2026-12-16T15:51:10.845Z
 ---
 
 > ## Documentation Index
@@ -65,7 +65,7 @@ The output includes the trust ID to pass to `planetscale/auth-action`.
 
 ## Providers
 
-PlanetScale supports configuring OIDC with [GitHub Actions](https://docs.github.com/en/actions/concepts/security/openid-connect), [Depot CI](https://depot.dev/docs/ci/oidc), [Buildkite](https://buildkite.com/docs/pipelines/security/oidc), and [Cursor Cloud Agents](https://cursor.com/docs/cloud-agent/identity).
+PlanetScale supports configuring OIDC with [GitHub Actions](https://docs.github.com/en/actions/concepts/security/openid-connect), [Depot CI](https://depot.dev/docs/ci/oidc), [Buildkite](https://buildkite.com/docs/pipelines/security/oidc), [Cursor Cloud Agents](https://cursor.com/docs/cloud-agent/identity), and [AWS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_getting_started.html).
 Refer to their respective documentation for information on the claims they support.
 
 ## Exchanging an OIDC token
@@ -163,6 +163,49 @@ To use the PlanetScale API or `pscale`, first get a PlanetScale service token. O
 3. Authenticate API requests with the header "Authorization: <id>:<token>". For `pscale`, set PLANETSCALE_SERVICE_TOKEN_ID and PLANETSCALE_SERVICE_TOKEN.
 
 Do these steps in the same shell command that uses the token, because shell variables may not persist between commands. Never print the OIDC token or the service token. If the API returns 401, get a new token.
+```
+
+### AWS
+
+AWS workloads can authenticate using [AWS outbound identity federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_getting_started.html) (`sts:GetWebIdentityToken`).
+
+Before exchanging tokens:
+
+1. Enable outbound identity federation for your AWS account (`aws iam enable-outbound-web-identity-federation`), which provides your account's issuer URL (`https://<id>.tokens.sts.global.api.aws`).
+2. Grant the IAM role or user the `sts:GetWebIdentityToken` permission.
+3. Create an AWS OIDC trust in PlanetScale with your account's issuer URL and a `sub` condition matching the IAM role or user ARN (for example, `arn:aws:iam::123456789012:role/deploy`). With the PlanetScale CLI (`pscale`), pass `--provider aws` and `--issuer-url https://<id>.tokens.sts.global.api.aws`.
+
+Request a token from a regional STS endpoint with `--signing-algorithm` set to `ES384` or `RS256` (`GetWebIdentityToken` is not supported on the legacy global STS endpoint), then exchange it with the PlanetScale API:
+
+```bash theme={null}
+#!/usr/bin/env bash
+set -euo pipefail
+
+PLANETSCALE_ORGANIZATION="<organization>"
+PLANETSCALE_OIDC_TRUST_ID="<OIDC trust ID>"
+
+oidc_token="$(aws sts get-web-identity-token \
+  --region us-east-1 \
+  --audience "planetscale:${PLANETSCALE_OIDC_TRUST_ID}" \
+  --signing-algorithm ES384 \
+  --query WebIdentityToken \
+  --output text)"
+
+service_token="$(jq -n --arg token "$oidc_token" '{token: $token}' | curl --fail-with-body --silent --show-error \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --data @- \
+  "https://api.planetscale.com/v1/organizations/${PLANETSCALE_ORGANIZATION}/oidc-trusts/${PLANETSCALE_OIDC_TRUST_ID}/token")"
+
+PLANETSCALE_SERVICE_TOKEN_ID="$(jq -r .id <<<"$service_token")"
+PLANETSCALE_SERVICE_TOKEN="$(jq -r .token <<<"$service_token")"
+export PLANETSCALE_SERVICE_TOKEN_ID PLANETSCALE_SERVICE_TOKEN
+
+curl --fail-with-body --silent --show-error \
+  --header "Authorization: ${PLANETSCALE_SERVICE_TOKEN_ID}:${PLANETSCALE_SERVICE_TOKEN}" \
+  --header "Accept: application/json" \
+  "https://api.planetscale.com/v1/organizations/${PLANETSCALE_ORGANIZATION}" \
+  | jq '{name, created_at}'
 ```
 
 ## Need help?
