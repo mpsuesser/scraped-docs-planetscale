@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_branch_auth
 title: "Update_branch_auth"
 description: ""
-access_date: 2026-12-15T19:15:09.973Z
-current_date: 2026-12-15T19:15:09.973Z
+access_date: 2026-12-16T20:30:30.541Z
+current_date: 2026-12-16T20:30:30.541Z
 ---
 
 > ## Documentation Index
@@ -181,6 +181,12 @@ tags:
     description: Resources for managing OAuth applications.
   - name: OAuth tokens
     description: Resources for managing OAuth tokens.
+  - name: OAuth trusted issuers
+    description: >-
+      Resources for managing the issuers an organization trusts to sign identity
+      assertions,
+
+      which Claude exchanges for access tokens for the organization's members.
   - name: OIDC trust providers
     description: >-
       Resources for listing the OIDC providers that OIDC trusts can trust and
@@ -404,6 +410,54 @@ paths:
                   oidc_audience:
                     type: string
                     description: The audience that OIDC tokens must use for this branch
+                  oidc_audiences:
+                    type: array
+                    description: >-
+                      The audiences that OIDC tokens must use for the primary
+                      branch and each dedicated read replica
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          description: The ID of the branch or dedicated read replica
+                        kind:
+                          type: string
+                          enum:
+                            - primary
+                            - dedicated_read_replica
+                          description: >-
+                            Whether this target is the primary branch or a
+                            dedicated read replica
+                        name:
+                          type: string
+                          description: The name of the branch or dedicated read replica
+                        region:
+                          type:
+                            - object
+                            - 'null'
+                          properties:
+                            slug:
+                              type: string
+                              description: The slug of the region
+                            display_name:
+                              type: string
+                              description: Name of the region
+                          required:
+                            - slug
+                            - display_name
+                          description: The region in which the target runs
+                        audience:
+                          type: string
+                          description: >-
+                            The audience that OIDC tokens must use for this
+                            target
+                      required:
+                        - id
+                        - kind
+                        - name
+                        - region
+                        - audience
                   oidc_trust:
                     type:
                       - object
@@ -443,6 +497,7 @@ paths:
                   - scram_enabled
                   - oidc_enabled
                   - oidc_audience
+                  - oidc_audiences
                   - oidc_trust
                   - updated_at
         '401':

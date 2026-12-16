@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_organization_custom_role
 title: "Update_organization_custom_role"
 description: ""
-access_date: 2026-12-15T19:15:09.973Z
-current_date: 2026-12-15T19:15:09.973Z
+access_date: 2026-12-16T20:30:30.541Z
+current_date: 2026-12-16T20:30:30.541Z
 ---
 
 > ## Documentation Index
@@ -176,6 +176,12 @@ tags:
     description: Resources for managing OAuth applications.
   - name: OAuth tokens
     description: Resources for managing OAuth tokens.
+  - name: OAuth trusted issuers
+    description: >-
+      Resources for managing the issuers an organization trusts to sign identity
+      assertions,
+
+      which Claude exchanges for access tokens for the organization's members.
   - name: OIDC trust providers
     description: >-
       Resources for listing the OIDC providers that OIDC trusts can trust and
@@ -382,6 +388,7 @@ paths:
                       - manage_organization_webhooks
                       - pay_organization_invoice
                       - read_oauth_authorizations
+                      - read_oauth_trusted_issuers
                       - read_oidc_trusts
                       - remove_organization_member
                       - remove_team_member
@@ -551,6 +558,7 @@ paths:
                             - manage_organization_webhooks
                             - pay_organization_invoice
                             - read_oauth_authorizations
+                            - read_oauth_trusted_issuers
                             - read_oidc_trusts
                             - remove_organization_member
                             - remove_team_member
