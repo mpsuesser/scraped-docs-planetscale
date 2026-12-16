@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/plans/managed/aws/getting-started
 title: "Getting Started"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-16T10:45:49.340Z
+current_date: 2026-12-16T10:45:49.340Z
 ---
 
 > ## Documentation Index
@@ -49,17 +49,20 @@ Once the member account is handed over to PlanetScale via granting IAM permissio
 
 ### Service control policies (SCPs)
 
-PlanetScale manages the infrastructure in the PlanetScale Managed member account with Terraform, running as the `TerraformRunner` role. If your AWS Organizations service control policies (SCPs) apply to this member account, you must exempt `TerraformRunner` from every `Deny` statement so PlanetScale can operate and maintain your deployment. Guardrails that only protect your organization, such as denying `organizations:LeaveOrganization` or protecting your own audit and security roles, can stay as they are. Add the following condition to the `Deny` statements you exempt:
+PlanetScale manages the infrastructure in the PlanetScale Managed member account with Terraform, running as the `TerraformRunner` role. During initial provisioning, the `PlanetscaleBootstrap` role from [Step 2](#step-2-bootstrap-with-cloudformation) creates `TerraformRunner` and the other IAM roles PlanetScale uses. If your AWS Organizations service control policies (SCPs) apply to this member account, you must exempt both roles from every `Deny` statement so PlanetScale can provision, operate, and maintain your deployment. Guardrails that only protect your organization, such as denying `organizations:LeaveOrganization` or protecting your own audit and security roles, can stay as they are. Add the following condition to the `Deny` statements you exempt:
 
 ```json theme={null}
 "Condition": {
   "ArnNotLike": {
     "aws:PrincipalArn": [
+      "arn:aws:iam::<planetscale-managed-account-id>:role/PlanetscaleBootstrap",
       "arn:aws:iam::<planetscale-managed-account-id>:role/TerraformRunner"
     ]
   }
 }
 ```
+
+SCPs inherited from the organization root and parent organizational units (OUs) also apply, so exempt the roles in those too. Exempt the roles from whole `Deny` statements, not from individual actions or services. New PlanetScale features can use AWS services your deployment does not use yet, and a narrower exemption blocks them.
 
 ### Recommendations
 
@@ -131,6 +134,8 @@ Save the following as `planetscale-bootstrap.json`:
 }
 ```
 
+Before you apply the template, make sure your SCPs exempt `PlanetscaleBootstrap` and `TerraformRunner` in this member account as described in [Service control policies (SCPs)](#service-control-policies-scps).
+
 Next, apply the CloudFormation template as a new stack:
 
 ```bash theme={null}
@@ -177,6 +182,8 @@ Finally, delete the temporary CloudFormation stack now that it's no longer neede
 ```bash theme={null}
 aws cloudformation delete-stack --stack-name planetscale-bootstrap
 ```
+
+Once the stack is deleted, remove the `PlanetscaleBootstrap` exemption from your SCPs. Keep the `TerraformRunner` exemption.
 
 > [!NOTE]
 >

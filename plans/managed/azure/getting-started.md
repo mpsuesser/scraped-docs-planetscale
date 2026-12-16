@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/plans/managed/azure/getting-started
 title: "Getting Started"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-16T10:45:49.340Z
+current_date: 2026-12-16T10:45:49.340Z
 ---
 
 > ## Documentation Index
@@ -57,6 +57,8 @@ PlanetScale manages the infrastructure in the dedicated subscription with Terraf
   "/subscriptions/<planetscale-managed-subscription-id>"
 ]
 ```
+
+Assignments inherited from parent management groups also apply, so add the exclusion to those assignments where they are defined. Do this before you deploy the bootstrap in [Step 2](#step-2-deploy-the-planetscale-bootstrap), because a `Deny` assignment can also block the bootstrap deployment.
 
 ## Step 2: Deploy the PlanetScale bootstrap
 

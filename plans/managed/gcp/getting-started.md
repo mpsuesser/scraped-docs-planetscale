@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/plans/managed/gcp/getting-started
 title: "Getting Started"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-16T10:45:49.340Z
+current_date: 2026-12-16T10:45:49.340Z
 ---
 
 > ## Documentation Index
@@ -56,6 +56,8 @@ PlanetScale manages the infrastructure in the PlanetScale Managed project with T
   "principal://iam.googleapis.com/projects/-/serviceAccounts/terraform-runner@planetscale-operations.iam.gserviceaccount.com"
 ]
 ```
+
+Deny policies inherited from the organization and parent folders also apply, so add the exception to those too.
 
 ## Step 2: Bootstrap GCP project
 
