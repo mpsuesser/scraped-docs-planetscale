@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/cluster-configuration/parameters
 title: "Parameters"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-16T16:22:28.189Z
+current_date: 2026-12-16T16:22:28.189Z
 ---
 
 > ## Documentation Index
@@ -243,7 +243,11 @@ profile.
 
 | Parameter | Default | Restart | Description |
 | - | - | - | - |
-| `max-conns-per-server` | Profile-dependent | Yes | Maximum connections each distributed replicator can hold open to one Postgres server. The valid range is 4 through 16. |
+| `max-conns-per-server` | Profile-dependent | No | Maximum connections each distributed replicator can hold open to one Postgres server. The valid range is 4 through 256. |
+
+The sidecar parameter `external-conn-reservation` must be at least
+`max-conns-per-server`. To raise `max-conns-per-server` above the current
+reservation, raise `external-conn-reservation` in the same change.
 
 ## Configure connection pooling
 
