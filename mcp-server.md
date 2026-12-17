@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/mcp-server
 title: "Mcp Server"
 description: ""
-access_date: 2026-12-10T19:06:57.907Z
-current_date: 2026-12-10T19:06:57.907Z
+access_date: 2026-12-17T00:30:35.241Z
+current_date: 2026-12-17T00:30:35.241Z
 ---
 
 > ## Documentation Index
@@ -132,6 +132,7 @@ Database queries from the hosted MCP server at `mcp.pscale.dev` leave from four 
 
 * **Postgres:** If your database uses [IP restrictions](https://planetscale.com/docs/postgres/connecting/ip-restrictions.md), add all four addresses (each as a `/32`). Queries from the MCP server fail if any of the four is missing.
 * **Vitess:** No action needed. The MCP server creates short-lived passwords that only accept connections from these addresses.
+* **Service tokens:** Do not add these addresses to a token's IP restrictions. A token's restrictions are checked against your client's address. See [MCP service tokens](https://planetscale.com/docs/mcp/service-token.md#ip-restrictions).
 
 These addresses apply only to the hosted server at `mcp.pscale.dev`. If your database does not restrict connections by IP, you do not need to do anything.
 

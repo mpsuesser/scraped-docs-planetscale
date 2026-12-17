@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/mcp/service-token
 title: "Service Token"
 description: ""
-access_date: 2026-12-10T19:06:57.907Z
-current_date: 2026-12-10T19:06:57.907Z
+access_date: 2026-12-17T00:30:35.241Z
+current_date: 2026-12-17T00:30:35.241Z
 ---
 
 > ## Documentation Index
@@ -44,6 +44,10 @@ The same header works for the insights-only server: `https://mcp.pscale.dev/mcp/
 > Use the token secret only. `Authorization: Bearer <id>:<secret>` is rejected. Do not commit the token in a config file.
 
 Claude.ai, Claude for desktop, Claude Managed Agents, and Notion authenticate with OAuth only. They do not accept a service token header.
+
+## IP restrictions
+
+If the token has [IP restrictions](https://planetscale.com/docs/api/service-tokens.md#ip-restrictions), list the addresses your MCP client connects from. The restrictions apply to your client's address, not the MCP server's.
 
 ## Permissions
 
