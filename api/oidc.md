@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/oidc
 title: "Oidc"
 description: ""
-access_date: 2026-12-16T15:51:10.845Z
-current_date: 2026-12-16T15:51:10.845Z
+access_date: 2026-12-17T22:46:32.938Z
+current_date: 2026-12-17T22:46:32.938Z
 ---
 
 > ## Documentation Index
@@ -62,6 +62,17 @@ pscale oidc-trust create \
 ```
 
 The output includes the trust ID to pass to `planetscale/auth-action`.
+
+## Manage OIDC trusts with a service token
+
+You can manage OIDC trusts through the PlanetScale API and CLI with a service token using two organization access permissions:
+
+* `read_oidc_trusts` — [List](https://planetscale.com/docs/api/reference/list_oidc_trusts.md) and [get](https://planetscale.com/docs/api/reference/get_oidc_trust.md) OIDC trusts, and [list OIDC trust providers](https://planetscale.com/docs/api/reference/list_oidc_trust_providers.md).
+* `write_oidc_trusts` — [Create](https://planetscale.com/docs/api/reference/create_oidc_trust.md), [update](https://planetscale.com/docs/api/reference/update_oidc_trust.md), and [delete](https://planetscale.com/docs/api/reference/delete_oidc_trust.md) OIDC trusts.
+
+A service token can only grant permissions on an OIDC trust that it already has.
+
+For a full list of organization access permissions, see the [API documentation for service tokens](https://planetscale.com/docs/api/reference/service-tokens.md#organization-access-permissions).
 
 ## Providers
 

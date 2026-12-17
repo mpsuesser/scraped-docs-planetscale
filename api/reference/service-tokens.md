@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/service-tokens
 title: "Service Tokens"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-17T22:46:32.938Z
+current_date: 2026-12-17T22:46:32.938Z
 ---
 
 > ## Documentation Index
@@ -105,6 +105,8 @@ Check the box next to each permission option you need to grant. Once you are don
 | delete\_service\_tokens | Delete service tokens |
 | write\_teams | Create and update teams |
 | read\_metrics\_endpoints | Get information about branch metrics endpoints |
+| read\_oidc\_trusts | List and get OIDC trusts |
+| write\_oidc\_trusts | Create, update, and delete OIDC trusts |
 
 ### Database access permissions
 
