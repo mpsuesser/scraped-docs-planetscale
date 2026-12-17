@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/etl
 title: "Etl"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-17T18:37:25.120Z
+current_date: 2026-12-17T18:37:25.120Z
 ---
 
 > ## Documentation Index
@@ -36,6 +36,8 @@ With PlanetScale Connect, you can integrate with supported ETL platforms to extr
 We currently support the following connectors:
 
 > [card] [Airbyte](https://planetscale.com/docs/vitess/integrations/airbyte.md)
+
+> [card] [Artie](https://planetscale.com/docs/vitess/integrations/artie.md)
 
 > [card] [Debezium](https://planetscale.com/docs/vitess/integrations/debezium.md)
 
