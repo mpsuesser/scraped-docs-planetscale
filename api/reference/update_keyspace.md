@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_keyspace
 title: "Update_keyspace"
 description: ""
-access_date: 2026-12-16T20:30:30.541Z
-current_date: 2026-12-16T20:30:30.541Z
+access_date: 2026-12-17T19:04:03.881Z
+current_date: 2026-12-17T19:04:03.881Z
 ---
 
 > ## Documentation Index
@@ -239,8 +239,8 @@ tags:
       Disabling a region does not affect existing databases.
   - name: Organization security groups
     description: >-
-      Resources for registering AWS security groups for an organization's
-      Postgres databases.
+      Resources for registering and managing AWS security groups for an
+      organization's PostgreSQL databases.
   - name: Organization SSO
     description: >-
       Resources for enabling SSO, verifying email domains, and configuring an
@@ -422,9 +422,11 @@ paths:
                       description: >-
                         The disk size in bytes to shrink to. Only applies when
                         `disk_scaling_strategy` is `shrink`. Must be a multiple
-                        of 1 GB and no more than the organization's storage
-                        limit (4 TB by default). Rejected if any disk is using
-                        more than 80% of the requested size.
+                        of 1 GB, at least 12 GB, and no more than the
+                        organization's storage limit (4 TB by default). Rejected
+                        if any disk is using more than 80% of the requested
+                        size, or if gp3 disks with IOPS set would allow fewer
+                        IOPS than they use, at 500 IOPS per GB.
       responses:
         '200':
           headers: {}

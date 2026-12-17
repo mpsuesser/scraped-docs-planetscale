@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/create_branch
 title: "Create_branch"
 description: ""
-access_date: 2026-12-16T20:30:30.541Z
-current_date: 2026-12-16T20:30:30.541Z
+access_date: 2026-12-17T19:04:03.881Z
+current_date: 2026-12-17T19:04:03.881Z
 ---
 
 > ## Documentation Index
@@ -247,8 +247,8 @@ tags:
       Disabling a region does not affect existing databases.
   - name: Organization security groups
     description: >-
-      Resources for registering AWS security groups for an organization's
-      Postgres databases.
+      Resources for registering and managing AWS security groups for an
+      organization's PostgreSQL databases.
   - name: Organization SSO
     description: >-
       Resources for enabling SSO, verifying email domains, and configuring an
@@ -489,6 +489,17 @@ paths:
                     multi-region KMS key. Used when create_database_if_missing
                     creates the database; for an existing database, it must
                     match the database's key.
+                  x-experimental: true
+                security_group_ids:
+                  type: array
+                  description: >-
+                    Beta: for PostgreSQL branch creation, backup restores, and
+                    point-in-time recovery on AWS, up to 30 registered security
+                    group IDs from `list_organization_security_groups` in the
+                    branch's region. Requires an isolated cluster size with
+                    Direct-to-DB network peering.
+                  items:
+                    type: string
                   x-experimental: true
               required:
                 - name

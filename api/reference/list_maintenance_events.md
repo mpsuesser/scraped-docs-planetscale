@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/list_maintenance_events
 title: "List_maintenance_events"
 description: ""
-access_date: 2026-12-16T20:30:30.541Z
-current_date: 2026-12-16T20:30:30.541Z
+access_date: 2026-12-17T19:04:03.881Z
+current_date: 2026-12-17T19:04:03.881Z
 ---
 
 > ## Documentation Index
@@ -239,8 +239,8 @@ tags:
       Disabling a region does not affect existing databases.
   - name: Organization security groups
     description: >-
-      Resources for registering AWS security groups for an organization's
-      Postgres databases.
+      Resources for registering and managing AWS security groups for an
+      organization's PostgreSQL databases.
   - name: Organization SSO
     description: >-
       Resources for enabling SSO, verifying email domains, and configuring an
@@ -467,6 +467,9 @@ paths:
                           description: >-
                             How many more times the maintenance can be
                             rescheduled
+                        reschedulable:
+                          type: boolean
+                          description: Whether this maintenance can be rescheduled at all
                         branch:
                           type: object
                           properties:
@@ -511,6 +514,7 @@ paths:
                         - not_after
                         - completed_at
                         - reschedules_remaining
+                        - reschedulable
                         - branch
                         - available_times
                 required:
