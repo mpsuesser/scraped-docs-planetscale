@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/get_neki_change_request
 title: "Get_neki_change_request"
 description: ""
-access_date: 2026-12-17T19:04:03.881Z
-current_date: 2026-12-17T19:04:03.881Z
+access_date: 2026-12-17T22:27:22.705Z
+current_date: 2026-12-17T22:27:22.705Z
 ---
 
 > ## Documentation Index
@@ -185,10 +185,8 @@ tags:
       which Claude exchanges for access tokens for the organization's members.
   - name: OIDC trust providers
     description: >-
-      Resources for listing the OIDC providers that OIDC trusts can trust and
-      the claims of their
-
-      tokens.
+      Resources for listing the OIDC providers supported for OIDC trusts and
+      their token claims.
   - name: OIDC trusts
     description: >-
       Resources for managing OIDC trusts, which allow tokens from trusted OIDC
