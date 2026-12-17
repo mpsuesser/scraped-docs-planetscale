@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/terminology
 title: "Terminology"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-17T21:16:37.727Z
+current_date: 2026-12-17T21:16:37.727Z
 ---
 
 > ## Documentation Index
@@ -141,6 +141,13 @@ primary, zero or more replicas, and zero or more read-only replicas.
 Provisioning a shard creates database capacity. It does not assign tables or
 rows to that shard; the [data topology](https://planetscale.com/docs/neki/data-topology.md) controls data
 placement.
+
+### External shard
+
+An external shard connects a Neki branch to an existing Postgres database
+outside Neki, such as Amazon RDS or a PlanetScale Postgres branch. Neki can
+route queries to tables on the external shard and move them into Neki with an
+[online import](https://planetscale.com/docs/neki/imports/overview.md).
 
 ### Shard group
 

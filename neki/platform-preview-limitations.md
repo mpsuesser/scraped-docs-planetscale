@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/platform-preview-limitations
 title: "Platform Preview Limitations"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-17T21:16:37.727Z
+current_date: 2026-12-17T21:16:37.727Z
 ---
 
 > ## Documentation Index
@@ -236,10 +236,22 @@ columns of the view, see
 
 ## External Postgres
 
-Connecting an externally managed Postgres source to a Neki migration workflow is not supported during Platform Preview. For the preview, import Postgres data into a Neki-managed, unsharded database instead.
+You can connect an existing Postgres database to a Neki branch as an external
+shard and import it online. See [Import a database into
+Neki](https://planetscale.com/docs/neki/imports/overview.md) and the provider guides.
 
-See [Import a Postgres database](https://planetscale.com/docs/neki/imports/postgres.md) for the supported
-dump-and-restore path.
+During Platform Preview:
+
+* Neki connects to an external shard only over TLS, and the source must be
+  reachable from Neki on its Postgres port.
+* The import workflow is run with Neki metafunctions on a SQL connection to a
+  Neki router, not from the dashboard or the CLI.
+* `ON_DDL_ACTION_STOP` needs a superuser source login, which many managed
+  services do not grant. Do not change the schema of imported tables until you
+  complete the import.
+
+To import without connecting Neki to the source, use the offline [dump and
+restore](https://planetscale.com/docs/neki/imports/postgres.md) path.
 
 ## Cross-shard transactions
 

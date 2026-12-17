@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki
 title: "Neki"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-17T21:16:37.727Z
+current_date: 2026-12-17T21:16:37.727Z
 ---
 
 > ## Documentation Index
@@ -40,6 +40,8 @@ This makes it a perfect solution for anything from a massive database storing hu
 
 You do not have to shard to use Neki. A new database starts as an unsharded cluster. You still get all the benefits of zero-downtime upgrades, cluster management, connection pooling and more.
 Whether you later shard depends on your traffic, access patterns, and data — see [When to shard](https://planetscale.com/docs/neki/when-to-shard.md).
+
+Already on Postgres? [Import your database into Neki](https://planetscale.com/docs/neki/imports/overview.md) while your application stays online.
 
 > [card] [Architecture](https://planetscale.com/docs/neki/overview.md)
 >

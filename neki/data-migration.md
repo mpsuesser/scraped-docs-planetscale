@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/data-migration
 title: "Data Migration"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-17T21:16:37.727Z
+current_date: 2026-12-17T21:16:37.727Z
 ---
 
 > ## Documentation Index
@@ -30,8 +30,9 @@ taking the application offline. Neki copies the existing rows and keeps the
 target updated as new writes come in. The source continues serving traffic until
 traffic switches to the target.
 
-If the data starts outside Neki, first [import it into an unsharded Neki
-database](https://planetscale.com/docs/neki/imports/postgres.md). After that placement is stable, **Reshard**
+If the data starts outside Neki, see [Import a database into
+Neki](https://planetscale.com/docs/neki/imports/overview.md). An online import connects the source as an
+external shard and moves its tables with MoveTables. Once the data is in Neki, **Reshard**
 redistributes declared tables in one source shard group onto a new shard group
 in the same database. **MoveTables** is a different workflow. It copies
 selected tables to another database, or to a shard group whose physical shards
@@ -61,7 +62,8 @@ it disconnects. Later sessions use the workflow name to inspect it or request
 its next operation.
 
 The sections below explain the lifecycle and the checks required before each
-operation. They describe Neki workflows for data that is already inside Neki.
+operation. They use workflows for data that is already inside Neki as
+examples. An import from an external shard uses the same functions.
 
 ### Router metafunctions
 
@@ -80,8 +82,16 @@ operation. They describe Neki workflows for data that is already inside Neki.
 | Switch reads | `__neki.workflow_switch_reads(workflow)` |
 | Switch writes | `__neki.workflow_switch_writes(workflow, options)` |
 | Switch reads and writes | `__neki.workflow_switch_traffic(workflow, options)` |
+| Reverse reads | `__neki.workflow_reverse_reads(workflow)` |
+| Reverse writes | `__neki.workflow_reverse_writes(workflow)` |
+| Reverse reads and writes | `__neki.workflow_reverse_traffic(workflow, options)` |
 | Cancel before traffic switch | `__neki.workflow_cancel(workflow, options)` |
 | Complete after cutover | `__neki.workflow_complete(workflow, options)` |
+
+MoveTables workflows also accept `move_tables_switch_reads`,
+`move_tables_switch_writes`, `move_tables_switch_traffic`, and the matching
+`move_tables_reverse_*` functions with the same arguments. The `workflow_*`
+functions work for every workflow type.
 
 Workflows start when created unless the create options include
 `"create_stopped": true`. Review a stopped workflow, then call
@@ -102,7 +112,7 @@ correctness and load controls are:
 | `read_from_standby` | Read the snapshot and bulk-copy data from a source standby; CDC stays on the primary. Requires Postgres 16 or later on the source |
 | `on_ddl` | Exact values are `ON_DDL_ACTION_STOP` and `ON_DDL_ACTION_IGNORE`; omitted means `ON_DDL_ACTION_IGNORE` |
 | `skip_defer_secondary_keys` | Keep target secondary indexes in place during copy instead of rebuilding them afterward |
-| `skip_grants` | Do not replay source grants; apply and verify target privileges separately |
+| `skip_grants` | Do not replay source grants. For an external import, set this to `true` only if the application role already has the required access on Neki. The router rejects `GRANT` on tables it routes to an external shard. |
 | `skip_source_extensions` | Omit source extension creation from schema deployment; defaults to `true` for an external source and `false` for a Neki-managed source |
 | `dry_run` | Validate and report a MoveTables plan without creating it |
 | `publication_name` | Reuse a MoveTables source publication; MoveTables only and incompatible with `ON_DDL_ACTION_STOP` |
@@ -475,9 +485,22 @@ The switch can be retried if it is interrupted. Once the cutover decision is
 durable, retries finish the switch instead of returning serving authority to
 the source.
 
-Returning traffic to the source after writes have moved is not a documented
-Platform Preview rollback path. Do not plan cutover around reversing a write
-switch.
+To keep a way back to the source, pass `enable_reverse_replication` when you
+switch writes or traffic:
+
+```sql theme={null}
+SELECT * FROM __neki.workflow_switch_traffic(
+  'reshard_events',
+  '{"enable_reverse_replication": true}'
+);
+```
+
+Neki then streams each change on the target back to the source. Until you
+complete the workflow, `workflow_reverse_traffic` moves reads and writes back
+to the source, and `workflow_reverse_reads` and `workflow_reverse_writes`
+move them in stages. Name the original workflow, not a reverse one. Without
+reverse replication, the source does not receive writes after the switch, so do
+not plan to return traffic to it.
 
 ## Cancel or Complete
 

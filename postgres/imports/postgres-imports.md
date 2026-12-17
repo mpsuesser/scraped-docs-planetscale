@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/imports/postgres-imports
 title: "Postgres Imports"
 description: ""
-access_date: 2026-12-09T17:27:15.652Z
-current_date: 2026-12-09T17:27:15.652Z
+access_date: 2026-12-17T21:16:37.727Z
+current_date: 2026-12-17T21:16:37.727Z
 ---
 
 > ## Documentation Index
@@ -29,9 +29,15 @@ This page covers Postgres.
 
 Vitess version: [Vitess](https://planetscale.com/docs/vitess/imports/database-imports.md)
 
+Neki version: [Neki](https://planetscale.com/docs/neki/imports/overview.md)
+
 Use this guide if you are importing from platforms like Aurora Postgres, RDS Postgres, Neon, Supabase, Azure Database for PostgreSQL, Cloudflare D1, and other Postgres or SQLite instances.
 
 Before beginning your migration, we recommend running our [migration assessment tool](https://planetscale.com/liftoff) for instant feedback on migration complexity, potential blockers, and the recommended migration path.
+
+> [!NOTE]
+>
+> Importing into Neki instead? See [Import a database into Neki](https://planetscale.com/docs/neki/imports/overview.md).
 
 > [!NOTE]
 >

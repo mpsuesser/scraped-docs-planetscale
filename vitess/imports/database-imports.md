@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/imports/database-imports
 title: "Database Imports"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-17T21:16:37.727Z
+current_date: 2026-12-17T21:16:37.727Z
 ---
 
 > ## Documentation Index
@@ -28,6 +28,8 @@ current_date: 2026-12-04T14:46:44.744Z
 This page covers Vitess.
 
 Postgres version: [Postgres](https://planetscale.com/docs/postgres/imports/postgres-imports.md)
+
+Neki version: [Neki](https://planetscale.com/docs/neki/imports/overview.md)
 
 ## Overview
 

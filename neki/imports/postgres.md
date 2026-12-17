@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/imports/postgres
 title: "Postgres"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-17T21:16:37.727Z
+current_date: 2026-12-17T21:16:37.727Z
 ---
 
 > ## Documentation Index
@@ -36,8 +36,9 @@ and remain stopped until import validation and cutover are complete.
 
 > [!NOTE]
 >
-> Automated Neki imports are not available during Platform Preview. This guide
-> describes the manual dump-and-restore path. To have PlanetScale help plan and
+> This guide describes the offline dump-and-restore path. To import while your
+> application stays online, use an external shard instead. See [Import a
+> database into Neki](https://planetscale.com/docs/neki/imports/overview.md). To have PlanetScale help plan and
 > run the migration, email [migrations@planetscale.com](mailto:migrations@planetscale.com).
 
 > [!WARNING]
