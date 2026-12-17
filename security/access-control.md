@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/security/access-control
 title: "Access Control"
 description: ""
-access_date: 2026-12-14T16:28:14.242Z
-current_date: 2026-12-14T16:28:14.242Z
+access_date: 2026-12-17T23:10:09.751Z
+current_date: 2026-12-17T23:10:09.751Z
 ---
 
 > ## Documentation Index
@@ -98,7 +98,7 @@ Enter a role name, an optional description, and the permissions to include. Then
 
 You cannot delete a custom role while a member or a pending invitation uses it.
 
-The API can [list](https://planetscale.com/docs/api/reference/list_organization_custom_roles.md), [create](https://planetscale.com/docs/api/reference/create_organization_custom_role.md), [update](https://planetscale.com/docs/api/reference/update_organization_custom_role.md), and [delete](https://planetscale.com/docs/api/reference/delete_organization_custom_role.md) custom roles.
+The API can [list](https://planetscale.com/docs/api/reference/list_organization_custom_roles.md) custom roles.
 
 #### Assign a custom role
 
