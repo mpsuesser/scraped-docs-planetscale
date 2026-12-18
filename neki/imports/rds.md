@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/imports/rds
 title: "Rds"
 description: ""
-access_date: 2026-12-18T20:01:48.520Z
-current_date: 2026-12-18T20:01:48.520Z
+access_date: 2026-12-18T21:15:00.066Z
+current_date: 2026-12-18T21:15:00.066Z
 ---
 
 Neki copies your schema and data while RDS continues to serve reads and writes. It connects to your RDS database as an **external shard** and streams changes until you switch traffic to Neki. For an offline import, use [`pg_dump` and `pg_restore`](postgres.md).
@@ -113,7 +113,6 @@ Neki connects to RDS with a role of its own. Run these commands on RDS as your a
 ```sql
 CREATE ROLE neki_import LOGIN PASSWORD '<password>';
 GRANT rds_replication TO neki_import;
-GRANT SET ON PARAMETER session_replication_role TO neki_import;
 GRANT CREATE ON DATABASE <database> TO neki_import;
 ```
 
@@ -125,7 +124,13 @@ To publish a table, a role must own it. If another role owns your tables, grant 
 GRANT <table_owner> TO neki_import;
 ```
 
-The `SET` grant on `session_replication_role` is required for reverse replication. With it, Neki can stream each change back to RDS after the switch.
+For reverse replication, Neki must be able to set `session_replication_role`. With it, Neki can stream each change back to RDS after the switch. On PostgreSQL 15 or later, grant it:
+
+```sql
+GRANT SET ON PARAMETER session_replication_role TO neki_import;
+```
+
+PostgreSQL 13 and 14 do not support `GRANT ... ON PARAMETER`. On those versions, check in the dry run in step 6 that `neki_import` can set `session_replication_role` before you rely on switching back to RDS.
 
 Before the switch, Neki runs each query on RDS as the role of the Neki user that sent it. RDS therefore needs a role with the same name as your Neki username from step 1. Create it, and grant it access to your tables and sequences:
 

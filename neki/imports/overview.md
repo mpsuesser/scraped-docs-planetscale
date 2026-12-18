@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/imports/overview
 title: "Overview"
 description: ""
-access_date: 2026-12-18T20:01:48.520Z
-current_date: 2026-12-18T20:01:48.520Z
+access_date: 2026-12-18T21:15:00.066Z
+current_date: 2026-12-18T21:15:00.066Z
 ---
 
 > ## Documentation Index
@@ -84,7 +84,7 @@ Use [dump and restore](https://planetscale.com/docs/neki/imports/postgres.md) wh
 Check these before you start an online import. Each provider guide shows how to set them up for that source.
 
 * **Minimum size.** Every [configuration profile](https://planetscale.com/docs/neki/cluster-configuration.md#configuration-profiles) on the destination Neki branch must use `PS-10` or larger.
-* **Postgres version.** The source runs PostgreSQL 13 or later.
+* **Postgres version.** The source runs PostgreSQL 13 or later. Reverse replication needs the import role to set `session_replication_role`. The `GRANT SET ON PARAMETER` statement in the guides needs PostgreSQL 15 or later, so on PostgreSQL 13 or 14, check in the dry run that the import role can set it before you rely on switching back to the source.
 * **Logical replication.** The source has `wal_level` set to `logical`. On managed services, this is usually a parameter or flag, and changing it can need a restart.
 * **TLS.** Neki connects to the source over TLS. Connections without TLS are refused.
 * **Network access.** Neki must reach the source on its Postgres port. If the source has IP restrictions, allow the [PlanetScale import IP addresses](https://planetscale.com/docs/postgres/imports/import-ips.md) for your region.
