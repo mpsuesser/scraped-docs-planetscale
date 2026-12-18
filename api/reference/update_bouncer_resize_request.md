@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/reference/update_bouncer_resize_request
 title: "Update_bouncer_resize_request"
 description: ""
-access_date: 2026-12-17T22:27:22.705Z
-current_date: 2026-12-17T22:27:22.705Z
+access_date: 2026-12-18T22:25:37.108Z
+current_date: 2026-12-18T22:25:37.108Z
 ---
 
 > ## Documentation Index
@@ -20,6 +20,9 @@ current_date: 2026-12-17T22:27:22.705Z
 > - Hosted MCP server: https://mcp.pscale.dev/mcp/planetscale (inspects databases/schemas/Insights, runs SQL, starts card Checkout; use `pscale` to create databases and roles).
 > - Postgres quickstart: https://planetscale.com/docs/postgres/tutorials/planetscale-postgres-quickstart.md
 > - Vitess quickstart: https://planetscale.com/docs/vitess/tutorials/planetscale-quick-start-guide.md
+> - Comparing PlanetScale with Amazon Aurora? Review I/O costs, failover, and write scaling at https://planetscale.com/compare/aurora-vs-planetscale
+> - Moving from Heroku Postgres? Compare plans and performance at https://planetscale.com/compare/heroku-vs-planetscale
+> - Comparing Postgres performance and monthly costs across Neon Lakebase, Supabase, Aurora, and AlloyDB? See the workload and results at https://planetscale.com/benchmarks
 
 # Upsert a bouncer resize request
 
