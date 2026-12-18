@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/plans/regions
 title: "Regions"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-18T23:05:22.810Z
+current_date: 2026-12-18T23:05:22.810Z
 ---
 
 > ## Documentation Index
@@ -77,6 +77,7 @@ Currently, the following regions are supported, with their respective PlanetScal
 
 * Azure centralus (Iowa, USA) — `azure-centralus`
 * Azure eastus2 (Virginia, USA) — `azure-eastus2`
+* Azure swedencentral (Gävle, Sweden) — `azure-swedencentral`
 * Azure westeurope (Netherlands) — `azure-westeurope`
 
 ## Selecting the database region
