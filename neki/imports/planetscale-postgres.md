@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/imports/planetscale-postgres
 title: "Planetscale Postgres"
 description: ""
-access_date: 2026-12-17T21:16:37.727Z
-current_date: 2026-12-17T21:16:37.727Z
+access_date: 2026-12-18T20:01:48.520Z
+current_date: 2026-12-18T20:01:48.520Z
 ---
 
 > ## Documentation Index
@@ -112,6 +112,18 @@ In the PlanetScale dashboard, open your Neki database and go to **Clusters** > *
 Click **Create external shard**. PlanetScale then creates a role on your PlanetScale Postgres branch for the import. The role inherits `postgres`, can replicate, and is granted the roles that own the tables in the branch database. You do not handle its password. The external shard shows in **Clusters** > **External shards**, with the role as its user:
 
 ![The PlanetScale Postgres external shard in PlanetScale Neki](https://mintcdn.com/planetscale-2/KGruVKpEbO7uDSHd/neki/imports/planetscale-postgres/external-shards.png?fit=max\&auto=format\&n=KGruVKpEbO7uDSHd\&q=85\&s=921fd6b97c2cf814f5a46f0fd0d9d61e)
+
+You can also create the external shard with the [PlanetScale CLI](https://planetscale.com/docs/cli.md). `--postgres-branch` takes the ID of your PlanetScale Postgres branch, which `pscale branch show` returns:
+
+```bash theme={null}
+pscale branch show <POSTGRES_DATABASE> main --org <ORG> --format json
+pscale branch external-shard create <NEKI_DATABASE> main pg-source \
+  --org <ORG> \
+  --postgres-branch <POSTGRES_BRANCH_ID> \
+  --postgres-database postgres
+```
+
+Set `--postgres-database` to the database on that branch that holds your tables. It defaults to `postgres`. Do not pass `--read-only`.
 
 Neki then restarts its shards to connect to PlanetScale Postgres. Wait until the external shard has a writable primary. This can take several minutes. Run this query on Neki:
 
@@ -265,7 +277,14 @@ Once this is complete, Neki is now your primary database! We recommend you keep 
 
 ## 9. Post-migration cleanup (optional)
 
-Remove the external shard from your data topology, then delete it in **Clusters** > **External shards**. A few minutes later, PlanetScale also deletes the role that it created for the external shard on your PlanetScale Postgres branch.
+Remove the external shard from your data topology, then delete it in **Clusters** > **External shards**, or with the CLI. `pscale branch external-shard list` shows the ID of the external shard:
+
+```bash theme={null}
+pscale branch external-shard list <NEKI_DATABASE> main --org <ORG>
+pscale branch external-shard delete <NEKI_DATABASE> main <EXTERNAL_SHARD_ID> --org <ORG>
+```
+
+A few minutes later, PlanetScale also deletes the role that it created for the external shard on your PlanetScale Postgres branch.
 
 The switch changes the topology itself: it binds the imported tables to your Neki shard group. Start your edit from the current topology, which `SELECT __neki.get_data_topology();` returns, and not from an older copy of the document. A document that still binds the tables to the external shard group sends their queries back to PlanetScale Postgres.
 

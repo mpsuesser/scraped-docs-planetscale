@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/imports/overview
 title: "Overview"
 description: ""
-access_date: 2026-12-17T21:16:37.727Z
-current_date: 2026-12-17T21:16:37.727Z
+access_date: 2026-12-18T20:01:48.520Z
+current_date: 2026-12-18T20:01:48.520Z
 ---
 
 > ## Documentation Index
@@ -51,7 +51,7 @@ An **external shard** connects your Neki branch to an existing Postgres database
 An online import follows these steps:
 
 1. Create your Neki database and [add the shards](https://planetscale.com/docs/neki/data-migration.md#add-destination-shards) that will hold the imported tables.
-2. Add the source as an external shard from your Neki branch dashboard, in **Clusters** > **External shards**. Choose **External PostgreSQL database** for any Postgres database that Neki can reach, or **PlanetScale database in this organization** for a PlanetScale Postgres branch. You can also create it via the PlanetScale API.
+2. Add the source as an external shard from your Neki branch dashboard, in **Clusters** > **External shards**. Choose **External PostgreSQL database** for any Postgres database that Neki can reach, or **PlanetScale database in this organization** for a PlanetScale Postgres branch. You can also create it with [`pscale branch external-shard create`](../../cli/branch.md#external-shards).
 3. Update the [data topology](https://planetscale.com/docs/neki/data-topology.md) so that Neki routes queries for your tables to the external shard.
 4. Run `__neki.move_tables_create` with `"dry_run": true`. Once the dry run passes, run it again without `dry_run` to create the MoveTables workflow. Neki will copy the schema and data and stream every later change.
 5. Connect to Neki as your application role and verify that you can read from and write to the imported tables. Only then point your clients at Neki. The source will still serve reads and writes until cutover.

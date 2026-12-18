@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/imports/alloydb
 title: "Alloydb"
 description: ""
-access_date: 2026-12-17T21:16:37.727Z
-current_date: 2026-12-17T21:16:37.727Z
+access_date: 2026-12-18T20:01:48.520Z
+current_date: 2026-12-18T20:01:48.520Z
 ---
 
 Neki copies your schema and data while AlloyDB continues to serve reads and writes. It connects to the primary instance of your AlloyDB cluster as an **external shard** and streams changes until you switch traffic to Neki. For an offline import, use [`pg_dump` and `pg_restore`](postgres.md).
@@ -124,33 +124,18 @@ If your tables use enum or composite types, also grant `USAGE` on each type. Rep
 
 ## 4\. Add AlloyDB to Neki as an external shard
 
-Store the AlloyDB connection details in a file named `alloydb-shard.json`. Use the public IP address of the primary instance as the host. Do not use a read pool instance: it cannot accept the writes of the import.
-
-```json
-{
-  "name": "alloydb-1",
-  "read_only": false,
-  "replicas": 0,
-  "primary": {
-    "host": "XXX.XXX.XXX.XXX",
-    "port": 5432,
-    "database": "XXXX",
-    "user": "neki_import",
-    "password": "<password>",
-    "ssl_mode": "require"
-  }
-}
-```
-
-Set `database` to the name of the database on AlloyDB that holds your tables. Set `read_only` to `false`, because Neki writes to AlloyDB for the import and for reverse replication.
-
-Send the file to the PlanetScale API with the [PlanetScale CLI](../../cli.md). Replace `<ORG>` and `<DATABASE>` with your organization and database names:
+Create the external shard with the [PlanetScale CLI](../../cli.md). Use the public IP address of the primary instance as the host. Do not use a read pool instance: it cannot accept the writes of the import. Replace `<ORG>` and `<DATABASE>` with your organization and database names, and `<password>` with the password of `neki_import`:
 
 ```shellscript
-pscale api -X POST \
-  organizations/<ORG>/databases/<DATABASE>/branches/main/external-shards \
-  --input alloydb-shard.json
+pscale branch external-shard create <DATABASE> main alloydb-1 \
+  --org <ORG> \
+  --primary-host XXX.XXX.XXX.XXX \
+  --primary-database XXXX \
+  --primary-user neki_import \
+  --primary-password '<password>'
 ```
+
+Set `--primary-database` to the name of the database on AlloyDB that holds your tables. The port defaults to `5432`. Set `--primary-port` if AlloyDB listens on another port. Do not pass `--read-only`, because Neki writes to AlloyDB for the import and for reverse replication.
 
 Neki then restarts its shards to connect to AlloyDB. Wait until the external shard has a writable primary. This can take several minutes. Run this query on Neki:
 
@@ -298,7 +283,12 @@ This removes the replication slots and publications that the import created on A
 
 Once this is complete, Neki is now your primary database! We recommend you keep your old cluster around for at least a few days, just in case you discover any data or schemas you forgot to copy over to Neki.
 
-To remove the external shard, first remove it from your data topology. Neki does not tear down an external shard while the data topology still refers to it. Start from the current topology, which `SELECT __neki.get_data_topology();` returns, and not from an older copy of the document: the switch binds the imported tables to your Neki shard group, and a document that still binds them to `ext_alloydb` sends their queries back to AlloyDB. Remove the `ext_alloydb` shard group, and set the database’s `default_shard_group` to your Neki shard group. Then delete the external shard in **Clusters** > **External shards**, or with a `DELETE` request to the same API path, followed by the shard ID.
+To remove the external shard, first remove it from your data topology. Neki does not tear down an external shard while the data topology still refers to it. Start from the current topology, which `SELECT __neki.get_data_topology();` returns, and not from an older copy of the document: the switch binds the imported tables to your Neki shard group, and a document that still binds them to `ext_alloydb` sends their queries back to AlloyDB. Remove the `ext_alloydb` shard group, and set the database’s `default_shard_group` to your Neki shard group. Then delete the external shard in **Clusters** > **External shards**, or with the CLI. `pscale branch external-shard list` shows the ID of the external shard:
+
+```shellscript
+pscale branch external-shard list <DATABASE> main --org <ORG>
+pscale branch external-shard delete <DATABASE> main <EXTERNAL_SHARD_ID> --org <ORG>
+```
 
 The import can also leave a `__neki` schema on AlloyDB. Once you have deleted the external shard, you can drop it:
 

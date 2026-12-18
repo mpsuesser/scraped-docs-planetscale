@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/branch
 title: "Branch"
 description: ""
-access_date: 2026-11-23T22:53:06.735Z
-current_date: 2026-11-23T22:53:06.735Z
+access_date: 2026-12-18T20:01:48.520Z
+current_date: 2026-12-18T20:01:48.520Z
 ---
 
 ## Getting Started
@@ -32,6 +32,7 @@ pscale branch <SUB-COMMAND> <FLAG>
 | `delete <DATABASE_NAME> <BRANCH_NAME>` | `--force`, `--delete-descendants` | Delete the specified branch from a database | Postgres, Vitess, Neki |
 | `demote <DATABASE_NAME> <BRANCH_NAME>` | `--cluster-size <SKU>`, `--replicas <COUNT>` | Demote a production branch to development | Postgres, Neki, Vitess |
 | `diff <DATABASE_NAME> <BRANCH_NAME>` | `--web` | Show the diff of the specified branch against the parent branch. | Vitess |
+| `external-shard <COMMAND>` | `create`, `delete`, `list`, `show`, `update` | Manage external shards for a Neki branch | Neki |
 | `extensions list <DATABASE_NAME> <BRANCH_NAME>` |  | List the extensions available on a Postgres branch’s cluster image | Postgres |
 | `lint <DATABASE_NAME> <BRANCH_NAME>` |  | Lint the schema of a branch | Vitess |
 | `list <DATABASE_NAME>` | `--web` | List all branches of a database | Postgres, Vitess, Neki |
@@ -129,8 +130,8 @@ Some of the sub-commands have additional flags unique to the sub-command. This s
 | `--new-name <BRANCH_NAME>` | New name for the branch | `update` |
 | `--deletion-protected` | Protect the branch from deletion (`--deletion-protected=false` to disable) | `update` |
 | `--routing-rules <FILE>` | JSON file with the routing rules to set on the branch | `routing-rules update` |
-| `--cluster-size <SKU>` | Cluster size for a new branch, a Postgres branch resize, shards in a Neki configuration profile, or a promoted or demoted branch. On `promote`, `PS-DEV` is not permitted. Omitting it leaves the size unchanged, except a `PS-DEV` Postgres branch moves to `PS-5` and a `PS-DEV` Neki branch moves to `PS-10`. On `demote`, `PS-DEV` is allowed, and omitting it leaves the size unchanged. For MySQL, a promote size applies to the default keyspace. For Neki `create`, omit this flag to use the database default. Use `pscale size cluster list` (`--engine neki` for Neki) or the [cluster sizing](../neki/cluster-configuration/cluster-sizing.md) menu. | `create`, `resize`, `config-profile create`, `config-profile update`, `promote`, `demote` |
-| `--replicas <COUNT>` | Replica count for a Postgres branch resize, a Postgres or Neki backup restore, shards in a Neki configuration profile, or `promote` and `demote`. On promote and demote the count does not include the primary: `0` is a single node and `2` to `8` is high availability. Vitess ignores this option. | `create`, `resize`, `config-profile create`, `config-profile update`, `promote`, `demote` |
+| `--cluster-size <SKU>` | Cluster size for a new branch, a Postgres branch resize, shards in a Neki configuration profile, a Neki external shard sidecar, or a promoted or demoted branch. On `promote`, `PS-DEV` is not permitted. Omitting it leaves the size unchanged, except a `PS-DEV` Postgres branch moves to `PS-5` and a `PS-DEV` Neki branch moves to `PS-10`. On `demote`, `PS-DEV` is allowed, and omitting it leaves the size unchanged. For MySQL, a promote size applies to the default keyspace. For Neki `create`, omit this flag to use the database default. Use `pscale size cluster list` (`--engine neki` for Neki, or `--engine neki --external` for external shards) or the [cluster sizing](../neki/cluster-configuration/cluster-sizing.md) menu. | `create`, `resize`, `config-profile create`, `config-profile update`, `external-shard create`, `external-shard update`, `promote`, `demote` |
+| `--replicas <COUNT>` | Replica count for a Postgres branch resize, a Postgres or Neki backup restore, shards in a Neki configuration profile, a Neki external shard sidecar, or `promote` and `demote`. On promote and demote the count does not include the primary: `0` is a single node and `2` to `8` is high availability. Vitess ignores this option. | `create`, `resize`, `config-profile create`, `config-profile update`, `external-shard create`, `external-shard update`, `promote`, `demote` |
 | `--read-only-replicas <COUNT>` | [Read-only replica](../neki/read-only-replicas.md) count for shards in a Neki configuration profile, from 0 to 8. | `config-profile create`, `config-profile update` |
 | `--parameters <NAMESPACE.NAME=VALUE>` | Set a configuration parameter (e.g. `pgconf.max_connections=200`). Repeat the flag to set multiple parameters. Use `pscale branch parameters list --internal=false` to find parameters you can change for Postgres, or `config-profile parameters`, `admin parameters`, or `sidecar parameters` for Neki. | `resize`, `config-profile update`, `admin update`, `router update`, `sidecar update` |
 | `--wait-timeout <DURATION>` | Maximum time to wait for the change request to complete with `--wait`. Default is `10m`. | `resize` |
@@ -159,6 +160,16 @@ Some of the sub-commands have additional flags unique to the sub-command. This s
 | `--shards` | Group data-topology output by the physical shards that host the data | `data-topology ls` |
 | `--period <PERIOD>` | Only show changes from this period | `config-profile changes list`, `admin changes list`, `router changes list`, `sidecar changes list` |
 | `--completed-at <TIMESTAMP>` | Only show changes completed at this time | `config-profile changes list`, `admin changes list`, `router changes list`, `sidecar changes list` |
+| `--primary-host <HOST>` | Hostname or IP address of the primary external Postgres server | `external-shard create`, `external-shard update` |
+| `--primary-port <PORT>` | Port of the primary external Postgres server. Defaults to `5432`. | `external-shard create`, `external-shard update` |
+| `--primary-database <DATABASE>` | Database name on the primary external Postgres server | `external-shard create`, `external-shard update` |
+| `--primary-user <USER>` | Username for the primary external Postgres server | `external-shard create`, `external-shard update` |
+| `--primary-password <PASSWORD>` | Password for the primary external Postgres server | `external-shard create`, `external-shard update` |
+| `--replica-*` | Matching connection flags (`--replica-host`, `--replica-port`, `--replica-database`, `--replica-user`, `--replica-password`) for an optional external Postgres replica | `external-shard create`, `external-shard update` |
+| `--postgres-branch <BRANCH_ID>` | PlanetScale Postgres branch ID in the same organization to connect to instead of `--primary-*` | `external-shard create` |
+| `--postgres-database <DATABASE>` | Database name on the PlanetScale Postgres branch. Defaults to `postgres`. Requires `--postgres-branch`. | `external-shard create` |
+| `--read-only` | Make the primary external shard sidecar read-only | `external-shard create` |
+| `--remove-replica` | Remove the replica connection from an external shard | `external-shard update` |
 
 You can use `--region` with `--restore` to restore a backup into another region. `--restore-point` is available for Postgres and Neki. When you pass `--restore-point` without `--restore`, `--from` is required so the CLI can look up a backup that covers that timestamp.
 
@@ -269,6 +280,33 @@ pscale branch sidecar changes list <DATABASE_NAME> <BRANCH_NAME> <SIDECAR>
 ```
 
 `<SIDECAR>` is the sidecar ID from `sidecar list`, or the configuration profile name. Admin `update` accepts `--size` and `--parameters`. `admin sizes` lists valid Admin SKUs. Sidecar `update` accepts `--parameters`. Change lists include a **Changes** column with the previous and requested size or parameter values, and accept `--period`, `--completed-at`, `--page`, and `--per-page`.
+
+#### External shards
+
+An [external shard](../neki/imports/overview.md#online-import-with-an-external-shard) connects a Postgres database outside the Neki cluster to the branch through a sidecar. Connect it to any Postgres server with the `--primary-*` flags, or to a PlanetScale Postgres branch in the same organization with `--postgres-branch`.
+
+```shellscript
+pscale branch external-shard create <DATABASE_NAME> <BRANCH_NAME> <NAME> \
+  --primary-host <HOST> --primary-database <DATABASE> \
+  --primary-user <USER> --primary-password <PASSWORD>
+pscale branch external-shard create <DATABASE_NAME> <BRANCH_NAME> <NAME> \
+  --postgres-branch <POSTGRES_BRANCH_ID>
+pscale branch external-shard list <DATABASE_NAME> <BRANCH_NAME>
+pscale branch external-shard show <DATABASE_NAME> <BRANCH_NAME> <EXTERNAL_SHARD_ID>
+pscale branch external-shard update <DATABASE_NAME> <BRANCH_NAME> <EXTERNAL_SHARD_ID> \
+  --cluster-size PS-20E --replicas 1
+pscale branch external-shard update <DATABASE_NAME> <BRANCH_NAME> <EXTERNAL_SHARD_ID> \
+  --primary-password <PASSWORD>
+pscale branch external-shard delete <DATABASE_NAME> <BRANCH_NAME> <EXTERNAL_SHARD_ID>
+```
+
+`create` requires either `--postgres-branch` or all four of `--primary-host`, `--primary-database`, `--primary-user`, and `--primary-password`. `--primary-port` defaults to `5432`. When connecting with `--primary-*`, you can also add a replica connection with the matching `--replica-*` flags. `--read-only` makes the primary sidecar read-only, so Neki writes nothing to the source. It can only be set on `create`. Do not pass it for an [import](../neki/imports/overview.md): Neki writes to the source to switch traffic and for reverse replication.
+
+With `--postgres-branch`, pass the branch ID that `pscale branch show` returns. PlanetScale creates a role for the external shard on that branch and deletes it with the shard, so you do not handle a password. `--postgres-database` selects the database on that branch and defaults to `postgres`. You cannot change the connection details of an external shard connected with `--postgres-branch`.
+
+`--cluster-size` sets the sidecar size and defaults to `PS-10E`. List sizes with `pscale size cluster list --engine neki --external`. `--replicas` sets the number of sidecar replicas and defaults to `0`.
+
+`update` changes only the flags you pass. Changing the host, port, user, or database of a connection also requires its password. `--remove-replica` removes the replica connection. Size and replica changes are applied asynchronously. `show`, `update`, and `delete` take the external shard ID from `list`. `delete` accepts `--force`. Remove the external shard from the [data topology](../neki/data-topology.md) before you delete it.
 
 #### Data topology and maintenance
 

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/size
 title: "Size"
 description: ""
-access_date: 2026-12-04T14:46:44.744Z
-current_date: 2026-12-04T14:46:44.744Z
+access_date: 2026-12-18T20:01:48.520Z
+current_date: 2026-12-18T20:01:48.520Z
 ---
 
 > ## Documentation Index
@@ -94,7 +94,7 @@ pscale size cluster list [flags]
 | **Flag** | **Description** |
 | :- | :- |
 | `--engine string` | Filter cluster sizes by database engine. Supported values: `mysql`, `postgresql`, `neki`. Omit to list all engines. |
-| `--external` | View cluster sizes for external Vitess keyspaces. Mutually exclusive with `--metal`. Only valid with the MySQL engine. |
+| `--external` | View cluster sizes for external Vitess keyspaces or, with `--engine neki`, for Neki external shard sidecars. Mutually exclusive with `--metal`. Only valid with the MySQL and Neki engines. |
 | `-h`, `--help` | Help for list |
 | `--metal` | View cluster sizes and rates for clusters with metal storage |
 | `--region string` | View cluster sizes and rates for a specific region |
@@ -166,7 +166,15 @@ pscale size cluster list --engine neki --metal
 pscale size cluster list --external
 ```
 
-`--cluster-size` is optional on `create-external`. Use these sizes with `pscale keyspace create-external --cluster-size` and `pscale keyspace resize --cluster-size` for [external keyspaces](https://planetscale.com/docs/cli/keyspace.md#create-an-external-keyspace). `--external` is MySQL/Vitess only.
+`--cluster-size` is optional on `create-external`. Use these sizes with `pscale keyspace create-external --cluster-size` and `pscale keyspace resize --cluster-size` for [external keyspaces](https://planetscale.com/docs/cli/keyspace.md#create-an-external-keyspace). `--external` is not available for Postgres.
+
+### List Neki external shard sizes
+
+```bash theme={null}
+pscale size cluster list --engine neki --external
+```
+
+Use these sizes (for example, `PS-20E`) with `pscale branch external-shard create --cluster-size` and `pscale branch external-shard update --cluster-size` for [external shards](https://planetscale.com/docs/cli/branch.md#external-shards). The default is `PS-10E`. The full `name` from this list, such as `PS_20E_AWS_X86_NEKI`, is also accepted.
 
 For more information about PlanetScale cluster sizes and pricing, see:
 

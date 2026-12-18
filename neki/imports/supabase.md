@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/imports/supabase
 title: "Supabase"
 description: ""
-access_date: 2026-12-17T21:16:37.727Z
-current_date: 2026-12-17T21:16:37.727Z
+access_date: 2026-12-18T20:01:48.520Z
+current_date: 2026-12-18T20:01:48.520Z
 ---
 
 Neki copies your schema and data while Supabase continues to serve reads and writes. It connects to your Supabase database as an **external shard** and streams changes until you switch traffic to Neki. For an offline import, use [`pg_dump` and `pg_restore`](postgres.md).
@@ -161,31 +161,18 @@ The Supabase external shard in PlanetScale Neki
 
 The Supabase external shard in PlanetScale Neki
 
-You can also create the external shard with the PlanetScale API. Store the connection details in a file named `supabase-shard.json`:
-
-```json
-{
-  "name": "supabase",
-  "read_only": false,
-  "replicas": 0,
-  "primary": {
-    "host": "db.XXXX.supabase.co",
-    "port": 5432,
-    "database": "postgres",
-    "user": "postgres",
-    "password": "<password>",
-    "ssl_mode": "require"
-  }
-}
-```
-
-Send the file to the PlanetScale API with the [PlanetScale CLI](../../cli.md). Replace `<ORG>` and `<DATABASE>` with your organization and database names:
+You can also create the external shard with the [PlanetScale CLI](../../cli.md). Replace `<ORG>` and `<DATABASE>` with your organization and database names, and `<password>` with your Supabase database password:
 
 ```shellscript
-pscale api -X POST \
-  organizations/<ORG>/databases/<DATABASE>/branches/main/external-shards \
-  --input supabase-shard.json
+pscale branch external-shard create <DATABASE> main supabase \
+  --org <ORG> \
+  --primary-host db.XXXX.supabase.co \
+  --primary-database postgres \
+  --primary-user postgres \
+  --primary-password '<password>'
 ```
+
+Do not pass `--read-only`.
 
 Neki then restarts its shards to connect to Supabase. Wait until the external shard has a writable primary. This can take several minutes. Run this query on Neki:
 
@@ -343,7 +330,12 @@ Once this is complete, Neki is now your primary database! We recommend you keep 
 
 ## 10\. Post-migration cleanup (optional)
 
-Remove the external shard from your data topology, then delete it in **Clusters** > **External shards**.
+Remove the external shard from your data topology, then delete it in **Clusters** > **External shards**, or with the CLI. `pscale branch external-shard list` shows the ID of the external shard:
+
+```shellscript
+pscale branch external-shard list <DATABASE> main --org <ORG>
+pscale branch external-shard delete <DATABASE> main <EXTERNAL_SHARD_ID> --org <ORG>
+```
 
 The switch changes the topology itself: it binds the imported tables to your Neki shard group. Start your edit from the current topology, which `SELECT __neki.get_data_topology();` returns, and not from an older copy of the document. A document that still binds the tables to the external shard group sends their queries back to Supabase.
 
