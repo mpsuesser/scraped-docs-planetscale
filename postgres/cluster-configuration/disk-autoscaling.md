@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/cluster-configuration/disk-autoscaling
 title: "Disk Autoscaling"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T16:19:11.383Z
+current_date: 2026-12-21T16:19:11.383Z
 ---
 
 > ## Documentation Index
@@ -59,12 +59,12 @@ Autoscaling will grow the cluster's storage without requiring you to make any co
 
 When enabled, disk growth kicks in when your disk utilization reaches the following thresholds. Shrink is never automatic. A shrink is only suggested in the dashboard when utilization falls below the thresholds below.
 
-### Surge mode thresholds
+### Grow thresholds
 
-Automatic disk growth activates when disk utilization reaches these thresholds:
+Automatic disk growth, whether in-place or surge, activates when disk utilization reaches these thresholds:
 
-* **70%** for disks smaller than 4 TB
-* **25%** for disks larger than or equal to 4 TB
+* **75%** for disks smaller than 4 TB
+* **90%** for disks larger than or equal to 4 TB
 
 ### Suggested shrink thresholds
 
@@ -81,7 +81,9 @@ For example, if you have a 200 GB disk allocation and are only using 20 GB, we w
 * Cluster storage can only scale once in a multi-hour period
 * Cluster storage scales proportionally based on current size
   * Smaller disks receive larger percentage increases, while larger disks receive smaller percentage increases
-* All disks grow by a minimum of 50% when autoscaling occurs
+* Disks smaller than 4 TB grow by at least 50% when autoscaling occurs
+  * Disks between 1 TB and 4 TB grow to 1.5x their current size, and smaller disks grow by more, up to 4x
+* Disks 4 TB and larger grow in fixed 1 TB increments
 * A disk is never shrunk automatically and disk shrinking must be initiated manually
 * If you need to scale cluster storage by more than 200% within 24 hours, manually scale disk size ahead of time
 * Autoscaling will not scale past your configured [**Storage limits**](#storage-limits)
