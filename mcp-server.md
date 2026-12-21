@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/mcp-server
 title: "Mcp Server"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T19:01:15.820Z
+current_date: 2026-12-21T19:01:15.820Z
 ---
 
 > ## Documentation Index
@@ -119,6 +119,8 @@ A member's role still limits which permissions they can grant. The setting appli
 This setting does not change [service token](https://planetscale.com/docs/mcp/service-token.md) permissions.
 
 Most MCP clients provide a way to re-authenticate the MCP server if you need to update your permissions.
+
+For the per-tool mapping of required OAuth scopes and consent options, see [Tool OAuth scopes](#tool-oauth-scopes). For the general list of PlanetScale OAuth scopes, see [OAuth access scopes](https://planetscale.com/docs/api/reference/oauth-access-scopes.md).
 
 Service token access is not chosen in the OAuth prompt. Grant it on the token. See [MCP service tokens](https://planetscale.com/docs/mcp/service-token.md).
 
@@ -552,11 +554,50 @@ The available tools are:
 37. `list_insights_agent_schedules` - Get the Insights Agent schedules on a branch: whether each is enabled, how often it runs, and when it runs next.
 38. `update_insights_agent_schedule` - Turn an Insights Agent `slow_query` or `schema_recommendation` schedule on or off, or change when it runs. Turning a schedule on, or changing how often an enabled schedule runs, needs `confirm: true`.
 39. `submit_insights_agent_feedback` - Rate a completed Insights Agent run as `useful` or `not_useful`, with an optional `reason` for a `not_useful` rating and an optional `note`. Rating again replaces the earlier rating.
-40. `list_branch_live_connections` - List the [live connections](https://planetscale.com/docs/postgres/monitoring/connections.md) on a branch for Vitess, Postgres, and Neki, with a summary by state, user, and application, the longest query, the oldest transaction, and blocked sessions. Filter by `state` or `min_duration_ms`. Query text is left out unless you set `include_query_text`. On Vitess, it reads one primary tablet; a branch with more than one keyspace or shard asks for `keyspace` and `shard`. Read-only: it does not cancel queries or terminate connections.
-41. `list_branch_backups` - Show how a branch is backed up: the backup policies that apply to it (frequency, schedule, retention, last and next run), its most recent backups (state, size, expiry, and whether each is protected from deletion), and when the last successful backup completed. Works for Vitess, Postgres, and Neki. Read-only: it does not create, delete, protect, or restore backups.
-42. `update_billing_email` - Change the email address that receives invoices and billing notices. Requires the **Update billing email** permission.
-43. `submit_mcp_feedback` - Send PlanetScale a problem your agent ran into, such as a wrong result, a confusing error, a documentation gap, or a missing tool. Submissions include your PlanetScale user ID and email address.
-44. `ask_documentation_question` - Send PlanetScale a question the documentation and tools could not answer. No answer is returned to the agent.
+40. `update_insights_agent_suggestions` - Accept or dismiss Insights Agent suggestions. Accepting suggestions needs `confirm: true`.
+41. `list_branch_live_connections` - List the [live connections](https://planetscale.com/docs/postgres/monitoring/connections.md) on a branch for Vitess, Postgres, and Neki, with a summary by state, user, and application, the longest query, the oldest transaction, and blocked sessions. Filter by `state` or `min_duration_ms`. Query text is left out unless you set `include_query_text`. On Vitess, it reads one primary tablet; a branch with more than one keyspace or shard asks for `keyspace` and `shard`. Read-only: it does not cancel queries or terminate connections.
+42. `list_branch_backups` - Show how a branch is backed up: the backup policies that apply to it (frequency, schedule, retention, last and next run), its most recent backups (state, size, expiry, and whether each is protected from deletion), and when the last successful backup completed. Works for Vitess, Postgres, and Neki. Read-only: it does not create, delete, protect, or restore backups.
+43. `update_billing_email` - Change the email address that receives invoices and billing notices. Requires the **Update billing email** permission.
+44. `submit_mcp_feedback` - Send PlanetScale a problem your agent ran into, such as a wrong result, a confusing error, a documentation gap, or a missing tool. Submissions include your PlanetScale user ID and email address.
+45. `ask_documentation_question` - Send PlanetScale a question the documentation and tools could not answer. No answer is returned to the agent.
+
+### Tool OAuth scopes
+
+Each tool requires the OAuth scopes below. Query tools and branch/schema read tools are hidden from `tools/list` when their required scopes are not granted; calling a hidden tool directly returns a permission error.
+
+`execute_read_query` and `execute_write_query` are also subject to the organization's **MCP query access** setting. Service tokens use service token permissions instead of OAuth scopes; see [Service token tool permissions](https://planetscale.com/docs/mcp/service-token.md#tool-permissions).
+
+#### Write tools
+
+| Tools | Required OAuth scopes | OAuth consent option & notes |
+| - | - | - |
+| `execute_write_query` | Development branch: `manage_passwords`, `read_branches`, and `read_database` (or `read_databases`) Production branch: `manage_passwords`, `manage_production_branch_passwords`, `read_branches`, and `read_database` (or `read_databases`) | **Run write queries** (plus **Including production branches** for production). Hidden from `tools/list` if scopes are missing. |
+| `update_payment_method` | `write_payment_method` | **Allow updating the payment method** |
+| `update_billing_email` | `write_billing_email` | **Update billing email** (organization admin only; OAuth-only) |
+| `start_insights_agent_run`, `cancel_insights_agent_run`, `update_insights_agent_schedule` | `write_insights_agent` (database) or `write_insights_agents` (organization) | **Start Insights Agent runs and change their schedules** |
+| `update_insights_agent_suggestions` | `manage_insights_agent_suggestions` | **Accept or dismiss Insights Agent suggestions** |
+| `submit_insights_agent_feedback` | `read_database` (database) or `read_databases` (organization) | **Browse databases** |
+| `submit_mcp_feedback`, `ask_documentation_question` | None | |
+
+#### Read tools
+
+| Tools | Required OAuth scopes | OAuth consent option & notes |
+| - | - | - |
+| `execute_read_query` | Development branch: `manage_read_only_passwords` or `manage_passwords` (plus `read_branches`) Production branch: (`manage_read_only_passwords` or `manage_passwords`) and (`manage_production_read_only_passwords` or `manage_production_branch_passwords`), plus `read_branches` | **Run read-only queries** (plus **Including production branches** for production). Hidden from `tools/list` if scopes are missing. |
+| `list_branches`, `get_branch`, `list_dedicated_read_replicas`, `get_dedicated_read_replica`, `list_dedicated_read_replica_changes`, `get_branch_schema` | `read_branches` | **Branches & schema**. Hidden from `tools/list` if scope is missing. |
+| `get_branch_metrics` | `read_branches` | **Branches & schema** |
+| `list_branch_backups` | `read_backups`, `read_database` (or `read_databases`), and `read_branches` | **Backups** |
+| `list_branch_live_connections` | `read_live_connections` (development branches); `read_production_live_connections` (production branches) | **Live connections** (plus **Including production branches** for production; OAuth-only) |
+| `get_payment_method_setup` | `write_payment_method` and `read_payment_method` | **Allow updating the payment method** |
+| `get_payment_method` | `read_payment_method` | **View payment method** |
+| `list_organizations` | `read_organizations` | **Browse databases** |
+| `get_organization` | `read_organization` | **Browse databases** |
+| `list_organization_regions`, `list_organization_cluster_sizes` | `read_organization` | **Regions & cluster sizes** |
+| `list_databases`, `get_database` | `read_databases` (organization) or `read_database` (database) | **Browse databases** |
+| `list_deploy_requests`, `get_deploy_request`, `list_deploy_operations` | `read_deploy_requests` | **Deploy requests** |
+| `list_invoices`, `list_invoice_line_items` | `read_invoices` | **Invoices** |
+| `list_schema_recommendations`, `get_branch_insights`, `get_postgres_logs`, `list_query_error_patterns`, `list_query_error_executions`, `list_query_tags`, `get_query_tag`, `list_query_tag_summaries`, `list_insights_agent_runs`, `get_insights_agent_run`, `list_insights_agent_schedules` | `read_insights` and `read_branches` | **Insights & diagnostics** |
+| `search_documentation` | None | Queries public PlanetScale docs |
 
 ## Troubleshooting
 
