@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/monitoring/prometheus-metrics-postgres
 title: "Prometheus Metrics Postgres"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T18:28:26.015Z
+current_date: 2026-12-21T18:28:26.015Z
 ---
 
 > ## Documentation Index
@@ -68,6 +68,8 @@ For metrics emitted by a dedicated read replica, `planetscale_database_branch_id
 | **planetscale\_postgres\_database\_xact\_commit\_total**  Total committed transactions on Postgres databases | Counter | cluster, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_database\_name, planetscale\_role, planetscale\_cell, planetscale\_component |
 | **planetscale\_backup\_restore\_active** Determines if a backup restore is active, tagged with the current phase (1 = active) | Gauge | cluster, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_phase, planetscale\_component |
 | **planetscale\_backup\_fetch\_percent** Percentage progress of a backup fetch operation (0-100) | Gauge | cluster, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_component |
+| **planetscale\_backup\_push\_percent** Percentage progress of a backup push operation (0-100) | Gauge | cluster, planetscale\_database\_branch\_id, planetscale\_pod, planetscale\_component |
+| **planetscale\_backup\_wal\_replay\_percent** Percentage progress of a WAL replay operation (0-100) | Gauge | cluster, planetscale\_database\_branch\_id, planetscale\_upstream\_database\_branch\_id, planetscale\_pod, planetscale\_component |
 
 ## Edge Metrics
 
