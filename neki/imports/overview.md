@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/imports/overview
 title: "Overview"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T21:45:30.917Z
+current_date: 2026-12-21T21:45:30.917Z
 ---
 
 > ## Documentation Index
@@ -44,6 +44,12 @@ You can bring an existing Postgres database into Neki in two ways:
 > Want expert guidance for your migration? Email
 > [migrations@planetscale.com](mailto:migrations@planetscale.com) to have
 > PlanetScale help plan and run the migration.
+
+## Which databases you can import
+
+You can import any database that runs PostgreSQL 13 or later and supports logical replication. That includes self-hosted servers, servers on a virtual machine or in Kubernetes, and managed services, whether or not they have a guide here. Neki uses only standard PostgreSQL features: logical replication, a publication, and a role that can replicate. The steps are therefore the same for every source. A provider guide only shows where that provider keeps each setting. For a source without a guide, follow [Import from any Postgres](https://planetscale.com/docs/neki/imports/any-postgres.md).
+
+The online import does not work with a database that only speaks the Postgres wire protocol, such as CockroachDB, or with a service that does not let you turn on logical replication or create a role that can replicate. Use dump and restore for these.
 
 ## Online import with an external shard
 
@@ -116,11 +122,15 @@ Even if you import only a few tables, Neki reads the entire source schema. A com
 
 > [card] [Google AlloyDB](https://planetscale.com/docs/neki/imports/alloydb.md)
 
+> [card] [Azure Database for PostgreSQL](https://planetscale.com/docs/neki/imports/azure.md)
+
 > [card] [Supabase](https://planetscale.com/docs/neki/imports/supabase.md)
 
 > [card] [PlanetScale Postgres](https://planetscale.com/docs/neki/imports/planetscale-postgres.md)
 
-For another Postgres source, follow the [Amazon RDS guide](https://planetscale.com/docs/neki/imports/rds.md) and adapt the provider-specific steps.
+> [card] [Any Postgres](https://planetscale.com/docs/neki/imports/any-postgres.md)
+
+For a source without a guide, follow [Import from any Postgres](https://planetscale.com/docs/neki/imports/any-postgres.md).
 
 If something goes wrong, see [Migration troubleshooting](https://planetscale.com/docs/neki/imports/troubleshooting.md).
 

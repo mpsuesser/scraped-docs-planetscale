@@ -2,13 +2,13 @@
 url: https://planetscale.com/docs/neki/imports/aurora
 title: "Aurora"
 description: ""
-access_date: 2026-12-18T21:15:00.066Z
-current_date: 2026-12-18T21:15:00.066Z
+access_date: 2026-12-21T21:45:30.917Z
+current_date: 2026-12-21T21:45:30.917Z
 ---
 
 Neki copies your schema and data while Aurora continues to serve reads and writes. It connects to the writer of your Aurora cluster as an **external shard** and streams changes until you switch traffic to Neki. For an offline import, use [`pg_dump` and `pg_restore`](postgres.md).
 
-For an overview of import methods and requirements, see [Import a database into Neki](overview.md). If something goes wrong, see [Migration troubleshooting](troubleshooting.md).
+The steps are the same for every Postgres source. This guide shows where Aurora keeps each setting. For a source without a guide, see [Import from any Postgres](any-postgres.md). For an overview of import methods and requirements, see [Import a database into Neki](overview.md). If something goes wrong, see [Migration troubleshooting](troubleshooting.md).
 
 Your application connects to Neki before the switch. Until the switch, Neki sends the queries for the imported tables to Aurora. After the switch, Neki serves them from its own shards and streams each change back to Aurora. If you need to, you can switch your traffic back to Aurora until you complete the import.
 
