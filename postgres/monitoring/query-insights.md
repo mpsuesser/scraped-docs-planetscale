@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/monitoring/query-insights
 title: "Query Insights"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -52,7 +52,7 @@ The dropdown on the top left lets you select which branch you want to analyze. Y
 
 ![PlanetScale Insights overview page](https://mintcdn.com/planetscale-2/NAfHErQ6-kE8SaMw/postgres/monitoring/query-insights-overview.png?fit=max\&auto=format\&n=NAfHErQ6-kE8SaMw\&q=85\&s=95790fa60341d086b21ba14466419680)
 
-You can click the dates listed above the graph to scroll through the past seven days. To further narrow down query analysis, you can select a time range by clicking on the graph and dragging the cursor across. This will zoom in on the selected timeframe.
+Use the calendar bar above the graph to page back a week at a time or drag and resize the selected time window. Aggregated query statistics are retained for up to two years, and individual query samples, error details, and explain plans are retained for 30 days. To further narrow down query analysis, you can select a time range by clicking on the graph and dragging the cursor across. This will zoom in on the selected timeframe.
 
 You also have the option to save a screenshot of the graph by clicking "Save".
 

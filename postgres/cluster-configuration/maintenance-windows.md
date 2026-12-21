@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/cluster-configuration/maintenance-windows
 title: "Maintenance Windows"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -99,11 +99,11 @@ To move an event, select **Reschedule** and choose any upcoming window before th
 
 ### Apply the update yourself
 
-If you don't want to wait for your window, [apply the update](https://planetscale.com/docs/postgres/cluster-configuration/updates.md) from the **Clusters** page. When your window opens there's nothing left to change, so the maintenance completes without a restart.
+If you don't want to wait for your window, select **Apply now** on the maintenance event under **Settings** > **Maintenance**, [apply the update](https://planetscale.com/docs/postgres/cluster-configuration/updates.md) from the **Clusters** page, or run `pscale branch maintenance run <database> <branch>`. Applying all pending updates satisfies the scheduled maintenance event so your next window completes without a restart.
 
 ### What happens during the restart
 
-Each Postgres instance restarts once, replicas first. If your branch has replicas, we switch the primary over to an updated replica before restarting it, and writes pause briefly while the switchover completes. To start that switchover yourself, see [controlling when a switchover happens](https://planetscale.com/docs/postgres/troubleshooting/switchovers.md#controlling-when-a-switchover-happens). If your branch has no replicas, Postgres is unavailable while it restarts, usually for under a minute.
+Each Postgres instance restarts once, replicas first. If your branch has replicas, we switch the primary over to an updated replica before restarting it, and writes pause briefly while the switchover completes. To start that switchover yourself, see [controlling when a switchover happens](https://planetscale.com/docs/postgres/troubleshooting/switchovers.md#controlling-when-a-switchover-happens). If your branch has no replicas, Postgres is unavailable while it restarts, usually for under a minute. Branch-level PgBouncer image updates also restart Postgres instances because each Postgres node runs a local PgBouncer container alongside Postgres.
 
 ## Reduce the impact of a restart
 

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/planetscale-plans
 title: "Planetscale Plans"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -73,7 +73,7 @@ On top of processing and memory, all **Base** cluster sizes share the following:
 | **Development branches** | \~1,440 hours included (2× hours of current month) | Billed as a new branch | Billed as a new cluster |
 | **Concurrent Connections** | *Unmetered* | *Unmetered* | *Unmetered* |
 | **Single node** | Not available | Not available | Available starting at \$5/mo |
-| **Query Insights retention** | 7 days | 7 days | 7 days |
+| **Query Insights retention** | Up to 2 years (30 days for raw samples) | Up to 2 years (30 days for raw samples) | Up to 2 years (30 days for raw samples) |
 | **Horizontal sharding** | Included | Included | Only in [Neki](https://planetscale.com/docs/neki.md) |
 | **Vertical sharding** | Included | Included | Included |
 | [**Deployment options**](https://planetscale.com/docs/plans/deployment-options.md) | Multi-tenant | Multi-tenant | Multi-tenant |

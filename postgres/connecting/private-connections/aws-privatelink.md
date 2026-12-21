@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/connecting/private-connections/aws-privatelink
 title: "Aws Privatelink"
 description: ""
-access_date: 2026-11-24T22:40:02.942Z
-current_date: 2026-11-24T22:40:02.942Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 [AWS PrivateLink](https://aws.amazon.com/privatelink/) is a highly available, scalable technology that enables you to privately connect your VPC to supported AWS services, VPC endpoint services, and AWS Marketplace partner services.
@@ -135,7 +135,7 @@ Available Endpoint
 
 ## Update your connection strings
 
-Once your VPC endpoint is established and verified, you’re ready to update your application’s connection strings to use the private endpoint address instead of the standard public endpoint.
+Once your VPC endpoint is established and verified, you’re ready to update your application’s connection strings to use the private endpoint address instead of the standard public endpoint. Use the PlanetScale `Private Host` hostname with AWS PrivateLink DNS names enabled rather than a custom DNS alias. PlanetScale TLS certificates cover PlanetScale hostnames only, so custom aliases fail `sslmode=verify-full` verification.
 
 ## Security group considerations
 

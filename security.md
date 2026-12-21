@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/security
 title: "Security"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -39,7 +39,7 @@ Below is a breakdown of common security and compliance requirements by PlanetSca
 | [Encryption of data (at rest and in transit)](#encryption-of-data) | | | | |
 | [SOC 1 Type 2 available](#soc-1-type-2-&-soc-2-type-2+-hipaa) | | | | |
 | [SOC 2 Type 2+ HIPAA available](#soc-1-type-2-&-soc-2-type-2+-hipaa) | | | | |
-| [IP restrictions](https://planetscale.com/docs/vitess/connecting/connection-strings.md#ip-restrictions) (Vitess only) | | | | |
+| IP restrictions ([Vitess](https://planetscale.com/docs/vitess/connecting/connection-strings.md#ip-restrictions), [Postgres](https://planetscale.com/docs/postgres/connecting/ip-restrictions.md)) | | | | |
 | [Audit logs](https://planetscale.com/docs/security/audit-log.md) | | | | |
 | [Security logs](https://planetscale.com/docs/security/security-log.md) | | | | |
 | [Data Processing Addendum available](#data-processing-addendum) | | | | |

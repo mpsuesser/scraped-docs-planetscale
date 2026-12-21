@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/api/service-tokens
 title: "Service Tokens"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -154,6 +154,8 @@ If you want to modify the permissions granted to a service token, start by openi
 
 This will open a modal that allows you to modify the permissions the service token has to access that organization.
 
+You can also create and update service tokens through the [PlanetScale API](https://planetscale.com/docs/api/reference/create_service_token.md) using a service token with the `write_service_tokens` organization permission. A service token can only modify tokens it created and can only grant permissions it already holds.
+
 ## Delete a service token
 
 You can delete a service token at any time from the service token detail page. Simply click the **"Delete service token"** button.
@@ -222,7 +224,7 @@ pscale service-token delete <SERVICE_TOKEN_ID>
 
 Running `pscale` in CI or an AI agent uses a [service token](https://planetscale.com/docs/cli/service-tokens.md) instead of `pscale auth login`. Provide the token as environment variables (recommended) or as flags on each command; both are equivalent:
 
-```bash theme={null}
+```bash theme={null} theme={null} theme={null}
 # Environment variables (recommended for CI and agents)
 export PLANETSCALE_SERVICE_TOKEN_ID="<SERVICE_TOKEN_ID>"
 export PLANETSCALE_SERVICE_TOKEN="<SERVICE_TOKEN>"
@@ -235,7 +237,7 @@ pscale database list --org <org> \
 
 A service token has **no active organization**, so resource commands need the org supplied explicitly. Set it with `PLANETSCALE_ORG`, the `--org` flag on the subcommand, or `pscale org switch <org>` (which works with a service token):
 
-```bash theme={null}
+```bash theme={null} theme={null} theme={null}
 export PLANETSCALE_ORG="<org>"
 pscale database list --format json          # uses PLANETSCALE_ORG
 pscale database list --org <org> --format json   # explicit flag
@@ -270,7 +272,7 @@ Do not retry these with service-token auth. The failure is by design, not transi
 
 When a command's human output is hard to parse, prefer `--format json`, or drop to the raw API with `pscale api`, which returns the API response verbatim and uses the same token:
 
-```bash theme={null}
+```bash theme={null} theme={null} theme={null}
 # org list
 pscale api organizations --format json
 

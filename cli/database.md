@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/database
 title: "Database"
 description: ""
-access_date: 2026-12-11T17:10:19.200Z
-current_date: 2026-12-11T17:10:19.200Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 ## Getting Started
@@ -188,7 +188,7 @@ Choose `<NEKI_CLUSTER_SIZE>` with `pscale size cluster list --engine neki` or fr
 
 ### Create a dump of an existing branch:
 
-This command is only available for Vitess databases. For Postgres and Neki databases, use the [pg\_dump](https://www.postgresql.org/docs/current/app-pgdump.html) command instead.
+This command is only available for Vitess databases. For Postgres and Neki databases, use the [pg\_dump](https://www.postgresql.org/docs/current/app-pgdump.html) command instead. Because `pscale database dump` exports tables independently across worker threads, it does not produce a consistent cross-table snapshot. For a consistent logical export without production load, restore a backup to a temporary branch and dump from it.
 
 **Command:**
 
@@ -254,7 +254,7 @@ pscale database read-only-regions list <DATABASE_NAME>
 
 ### Update database settings
 
-Only flags you pass are sent to the API. Boolean flags must be set explicitly (`=true` or `=false`). Flags marked Vitess-only are rejected for Postgres and Neki databases.
+Only flags you pass are sent to the API. Boolean flags must be set explicitly (`=true` or `=false`). Flags marked Vitess-only are rejected for Postgres and Neki databases. Renaming a Postgres database with `--new-name` updates only the PlanetScale label and does not affect existing branches, dedicated read replicas, backups, roles, or connection strings. Update name-based references such as CLI scripts, API paths, Terraform configs, and monitoring tags.
 
 ```shellscript
 pscale database update <DATABASE_NAME> --default-branch main --restrict-branch-region=true

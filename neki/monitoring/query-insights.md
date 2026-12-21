@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/monitoring/query-insights
 title: "Query Insights"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -61,10 +61,13 @@ The graph provides the following views:
 * **Rows read** and **Rows written** show row activity over the selected period.
 * The final tab graphs one additional query metric that you select.
 
-Select a day from the previous seven days or use the **Last** menu to view the
-last 15 minutes, 1 hour, 3 hours, 6 hours, 12 hours, or 24 hours. You can also
-drag across a graph to examine a smaller time range, change the automatic
-refresh interval, or save the graph as an image.
+Use the calendar bar above the graph to page back a week at a time or drag and
+resize the selected time window, or use the **Last** menu to view the last 15
+minutes, 1 hour, 3 hours, 6 hours, 12 hours, or 24 hours. Aggregated query
+statistics are retained for up to two years, and individual query samples and
+error details are retained for 30 days. You can also drag across a graph to
+examine a smaller time range, change the automatic refresh interval, or save the
+graph as an image.
 
 ## Query patterns
 

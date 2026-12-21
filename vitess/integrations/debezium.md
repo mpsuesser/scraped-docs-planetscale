@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/integrations/debezium
 title: "Debezium"
 description: ""
-access_date: 2026-12-02T09:33:42.287Z
-current_date: 2026-12-02T09:33:42.287Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 The [Debezium connector for PlanetScale](https://github.com/planetscale/debezium-connector-planetscale) is based on the [Debezium Vitess connector](https://debezium.io/documentation/reference/stable/connectors/vitess.html) and packages the PlanetScale-specific connector classes, patches, and runtime dependencies for Kafka Connect and Debezium Server. It streams change events from a PlanetScale Vitess database through [VStream](https://vitess.io/docs/concepts/vstream/), including the initial copy of existing rows.
@@ -68,6 +68,8 @@ Notes:
 - The connector talks to PlanetScale over gRPC on port 443 with TLS. Outbound access to your connection-string hostname on port 443 is all it needs.
 - On a sharded PlanetScale database the connector streams all shards; leave `vitess.shard` unset.
 - Keep `tasks.max=1`. The Vitess connector runs a single task per keyspace.
+- The connector defaults to a 4 MiB gRPC message limit (`vitess.grpc.max_inbound_message_size`, default `4194304` bytes). Raise it to receive larger events, since PlanetScale VTGates and VTTablets default to 64 MiB.
+- On the 3.7 line only, `vitess.cell.preference=onlyspecified` restricts `REPLICA` and `RDONLY` VStream tablet selection strictly to `vitess.cells` instead of falling back to the local cell (`preferlocalwithalias`). Pinning a single cell removes failover if that cell is unavailable.
 
 ## Deploy
 

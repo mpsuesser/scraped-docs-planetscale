@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/backups
 title: "Backups"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ Postgres version: [Postgres](https://planetscale.com/docs/postgres/backups.md)
 
 ## Overview
 
-PlanetScale provides the ability to create, schedule, and restore backups for production and development database branches.
+PlanetScale provides the ability to create, schedule, and restore backups for production and development database branches. Backups are stored encrypted in the same cloud provider and region as the branch and cannot be exported directly to external object storage or copied across regions.
 
 > [!NOTE]
 >

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/terraform
 title: "Terraform"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -311,7 +311,7 @@ resource "planetscale_vitess_branch_password" "app_rw" {
 
 ### Vitess keyspace
 
-Creating a `planetscale_vitess_branch` already provisions the branch's default keyspace. Use `planetscale_vitess_keyspace` for additional keyspaces, or import the default keyspace to manage its size or replicas. `cluster_size` and `extra_replicas` update in place. Changing `planetscale_vitess_branch.cluster_size` still replaces the branch.
+Creating a `planetscale_vitess_branch` already provisions the branch's default keyspace. Use `planetscale_vitess_keyspace` for additional keyspaces, or import the default keyspace to manage its size or replicas. `cluster_size` and `extra_replicas` update in place. Use `shard_cluster_sizes` to override cluster sizes for individual shards when [per-shard sizing](https://planetscale.com/docs/vitess/cluster-configuration/per-shard-sizing.md) is enabled, while `extra_replicas` remains keyspace-wide. Changing `planetscale_vitess_branch.cluster_size` still replaces the branch.
 
 ```hcl theme={null}
 resource "planetscale_vitess_keyspace" "metrics" {

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/connecting/roles
 title: "Roles"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -121,6 +121,8 @@ There are several ways to create a new role:
 * Using the [`CREATE ROLE`](https://www.postgresql.org/docs/current/sql-createrole.html) command as the default role (which has elevated privileges).
 * Using the Postgres [Roles API](https://planetscale.com/docs/api/reference/list_roles.md)
 * Using the PlanetScale CLI [pscale role commands](https://planetscale.com/docs/cli/role.md)
+
+For managed roles created through the dashboard, CLI, API, or Terraform, the role name is a mutable display alias. The underlying PostgreSQL username is generated with a `pscale_api_` prefix and cannot be customized. Use SQL `CREATE ROLE` if you require a specific PostgreSQL username.
 
 ### Creating roles in the dashboard
 

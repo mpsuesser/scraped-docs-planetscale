@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/security/sso
 title: "Sso"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -167,7 +167,7 @@ You can now configure Directory Sync using your identity provider.
 
 ### Directory Sync access control
 
-Directory Sync automatically adds and removes members from your PlanetScale organization to match your SSO directory. If you have groups defined within your SSO provider, it can also automatically create [Teams](https://planetscale.com/docs/security/teams.md) within your PlanetScale organization mapped to those groups.
+Directory Sync automatically adds and removes members from your PlanetScale organization to match your SSO directory. Each sync removes organization members absent from the directory, except the last admin protected by the [admin failsafe](#admin-failsafe), and removes [Teams](https://planetscale.com/docs/security/teams.md) that do not match a directory group. If you have groups defined within your SSO provider, it also creates Teams within your PlanetScale organization mapped to those groups.
 
 If you wish to have your identity provider determine user roles in PlanetScale, please make sure to select the option for `Manage PlanetScale roles through identity provider` in Settings > Authentication.
 

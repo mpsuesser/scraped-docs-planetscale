@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/connecting/pgbouncer
 title: "Pgbouncer"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -195,7 +195,7 @@ The following parameters can be configured for both the local and dedicated repl
 
 | Parameter | Description |
 | - | - |
-| default\_pool\_size | How many server connections to allow per user/database pair. Default: `20` |
+| default\_pool\_size | How many server connections to allow per user/database pair. Total server connections scale by active roles multiplied by databases and must stay below the upstream limit (`max_connections` on Postgres, or `max_client_conn` on the local PgBouncer for a dedicated primary PgBouncer). Default: `20` |
 | min\_pool\_size | Add more server connections to pool if below this number. Improves behavior when load returns after inactivity. Default: `0` |
 | max\_client\_conn | Maximum number of client connections allowed, per PgBouncer. Default: `100` |
 | server\_lifetime | The pooler will close unused server connections that have been connected longer than this. 0 means use once then close. Default: `3600` seconds |
@@ -239,7 +239,7 @@ Advanced parameters should only be adjusted with a thorough understanding of PgB
 | sbuf\_loopcnt | How many times to process data on one connection before proceeding. Prevents big result sets stalling PgBouncer. 0 = no limit. Default: `5` |
 | disable\_pqexec | Disable Simple Query protocol (PQexec). Improves security by preventing some SQL injection attacks. 0 = enabled, 1 = disabled. Default: `0` |
 | **Infrastructure (Local PgBouncer only)** | |
-| Number of processes | Sets the number of PgBouncer processes that will run on each node in this branch's cluster. Default: `1` |
+| Number of processes | Sets the number of PgBouncer processes that will run on each node in this branch's cluster. `max_client_conn` and `default_pool_size` are split across processes rather than multiplied. Default: `1` |
 
 Learn more about PgBouncer configuration [on their official website](https://www.pgbouncer.org/features.html).
 

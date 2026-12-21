@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/imports/discovery-tool
 title: "Discovery Tool"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -146,7 +146,7 @@ GRANT pg_read_all_settings TO planetscale_discovery;
 
 > [!NOTE]
 >
-> If your database has additional schemas beyond `public`, repeat the `GRANT USAGE ON SCHEMA` and `GRANT SELECT ON ALL TABLES IN SCHEMA` statements for each schema you want analyzed.
+> If your database has additional schemas beyond `public`, repeat the `GRANT USAGE ON SCHEMA` and `GRANT SELECT ON ALL TABLES IN SCHEMA` statements for each schema you want analyzed. Table `SELECT` grants (`GRANT SELECT ON ALL TABLES IN SCHEMA ...`) are only required for the optional data size analyzer and can be omitted for default metadata-only discovery.
 
 ### PostgreSQL cleanup
 
@@ -444,7 +444,7 @@ providers:
 
 ## Performance and safety
 
-The default database analyzers are safe to run against production databases. They use read-only queries against system catalogs and statistics views, with very low performance impact.
+The default database analyzers are safe to run against production databases. They use read-only queries against system catalogs and statistics views, with very low performance impact. Run default discovery against the primary so `pg_stat_statements` and table usage statistics reflect your full workload. A read replica only records statistics for queries sent to that replica.
 
 > [!WARNING]
 >

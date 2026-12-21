@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/connection-resilience
 title: "Connection Resilience"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -103,7 +103,7 @@ Dedicated PgBouncers use PgBouncer's `PAUSE` command during failovers to maintai
 2. New queries queue in PgBouncer rather than erroring
 3. Once the new primary/replica is ready, RESUME allows queued queries to execute
 
-Clients see a brief latency spike while queries are paused, but their connections stay alive. They don't need to reconnect or retry.
+Clients see a brief latency spike while queries are paused, but their connections stay alive. They don't need to reconnect or retry. Set client query timeouts and connection pool health checks longer than the failover pause duration so clients do not drop connections before `RESUME`.
 
 ## Long-running queries and failovers
 
@@ -133,7 +133,7 @@ Use Postgres timeouts to prevent runaway queries from blocking failovers:
 * **`transaction_timeout`** — Aborts any transaction that exceeds the specified duration. This catches cases where an application opens a transaction but takes too long between statements (e.g. due to network calls or slow application logic within the transaction).
 * **`idle_in_transaction_session_timeout`** — Terminates any session that has been idle inside an open transaction for longer than the specified duration. This is an important safety net for preventing abandoned or forgotten transactions from holding locks and blocking other writes. If your application occasionally leaves transactions open due to unhandled exceptions or network issues, this timeout will clean them up automatically.
 
-Treat these as session-level controls. Set them at the role level with `ALTER ROLE ... SET`:
+Treat these as session-level controls. Set them at the role level with `ALTER ROLE ... SET`, and keep CDC replication, backup, and migration roles at `0` so long-running snapshots and backfills are not interrupted:
 
 ```sql theme={null}
 ALTER ROLE app_user SET statement_timeout = '2s';

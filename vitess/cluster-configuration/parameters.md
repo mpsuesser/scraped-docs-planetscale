@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/cluster-configuration/parameters
 title: "Parameters"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -84,7 +84,7 @@ Click **Queue changes** to add the modifications to a draft batch.
 
 **Step 8**
 
-When you're ready, click **Apply changes** to submit the batch. PlanetScale rolls the changes out to the relevant components.
+When you're ready, click **Apply changes** to submit the batch. PlanetScale rolls the changes out to the relevant components. VTTablet parameter changes trigger a rolling restart of VTTablets, causing brief per-tablet connection and VStream interruptions. Apply them during low traffic.
 
 You can stack changes across VTGate, VTTablets, and MySQL into a single batch before applying.
 
@@ -151,7 +151,7 @@ PlanetScale for Vitess exposes the following parameters. Defaults vary by cluste
 | | `queryserver-config-query-cache-memory` | Memory used by the query plan cache. |
 | **Protection** | `enable_hot_row_protection` | Detect and serialize transactions contending on the same row. |
 | | `hot_row_protection_concurrent_transactions` | Concurrent transactions allowed per hot row. |
-| **VReplication** | `vreplication_copy_phase_max_innodb_history_list_length` | Pause copy if the InnoDB history list grows beyond this size. |
+| **VReplication** | `vreplication_copy_phase_max_innodb_history_list_length` | Pause before starting each VReplication copy phase if the InnoDB history list exceeds this size. Changes do not affect an in-progress copy phase. Pair with a lower `vreplication_copy_phase_duration` to bound history list growth per round. |
 | | `vreplication_copy_phase_duration` | Maximum duration of a single VReplication copy phase. |
 | | `vreplication_experimental_flags` | Bitmask of experimental VReplication features to enable. |
 | | `vreplication_max_time_to_retry_on_error` | Maximum time to retry a failing VReplication stream before giving up. |
@@ -196,7 +196,7 @@ Some MySQL parameters have version-specific defaults (for example, 8.0 vs. 8.4).
 
 The same parameters are available through the [PlanetScale API](https://planetscale.com/docs/api). The API uses a draft/submit workflow that mirrors the dashboard: list parameters for a branch, queue one or more changes, then submit the batch to apply them. See the API reference for the available operations under **Vitess parameters** and **Config changes**.
 
-The `pscale` CLI does not currently expose commands for tuning these parameters. Use the dashboard or the API.
+For CLI usage, see [Change parameters with the CLI](#change-parameters-with-the-cli).
 
 ## Need help?
 

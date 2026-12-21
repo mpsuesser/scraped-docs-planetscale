@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/cluster-configuration/major-version-upgrades
 title: "Major Version Upgrades"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ This page covers Postgres.
 
 PlanetScale Postgres supports upgrading the major version of a database, using our dedicated read replicas feature. With this method, you perform the upgrade on a dedicated read replica, and your old database remains available after the upgrade. We recommend two paths for switching to the newly upgraded database - either preventing writes to the primary for the duration of the upgrade (and then repointing your application to the new database), or using logical replication after detaching the dedicated read replica.
 
-Upgrading a dedicated read replica detaches the replica (making it a new primary), upgrades one of its replicas in place, then rebuilds the other replicas so they start running the new major version.
+Upgrading a dedicated read replica detaches it into a writable branch under the same PlanetScale database rather than creating a separate top-level database, upgrades one of its replicas in place, then rebuilds the other replicas so they start running the new major version.
 During Major Version Upgrades, we update extensions to their latest versions so they continue to work.
 [Point-in-time recovery](https://planetscale.com/docs/postgres/backups/point-in-time-recovery.md) cannot restore across an upgrade.
 

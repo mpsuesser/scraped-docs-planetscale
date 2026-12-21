@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/connecting/ip-restrictions
 title: "Ip Restrictions"
 description: ""
-access_date: 2026-12-03T00:54:45.942Z
-current_date: 2026-12-03T00:54:45.942Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 IP restrictions control which networks can connect to your database, providing an additional layer of security beyond authentication. Manage IP restriction rules in the **IP restrictions** tab under **Settings** for your database, through the [`pscale database ip-restriction`](../../cli/database.md#manage-postgres-ip-restrictions) CLI commands, or through the [IP restrictions API](../../api/reference/list_database_postgres_cidrs.md).
@@ -26,6 +26,8 @@ Because each rule only grants access, rules combine additively:
 - **Specific role**: Set **Role** and leave **Database** empty to allow the specified IP ranges for that role across all logical databases.
 - **Specific database**: Set **Database** and leave **Role** empty to allow the specified IP ranges for any role connecting to that logical database.
 - **Specific role and database**: Set both **Role** and **Database** to allow the specified IP ranges only when that role connects to that logical database.
+
+A database allows at most one rule per role and database combination, including when either or both fields are empty. To add or change IP ranges for an existing combination, edit that rule rather than creating a second one.
 
 Adding a rule scoped to a single role does **not** leave other roles unrestricted. Because rules are an allowlist, if your only rule is for role A, every other role is rejected from every IP address.
 

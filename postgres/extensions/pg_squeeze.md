@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/extensions/pg_squeeze
 title: "Pg_squeeze"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -104,6 +104,14 @@ SELECT squeeze.squeeze_table('public', 'your_table_name');
 > [!NOTE]
 >
 > Only the [default role](https://planetscale.com/docs/postgres/connecting/roles.md#default-role) has the permissions necessary to start a squeeze process.
+
+> [!WARNING]
+>
+> Before running `pg_squeeze`:
+>
+> * Target tables require a primary key, or a `NOT NULL` unique index configured with `ALTER TABLE ... REPLICA IDENTITY USING INDEX`, and `wal_level` must be `logical` (the PlanetScale default).
+> * Ensure free disk space of roughly 2× the post-squeeze table and index size to hold the rebuilt copy and WAL retained while `pg_squeeze` holds its logical replication slot.
+> * Connect directly on port `5432` rather than through PgBouncer, and squeeze one table at a time during off-peak hours.
 
 ## External Documentation
 

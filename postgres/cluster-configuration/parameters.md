@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/cluster-configuration/parameters
 title: "Parameters"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -146,7 +146,7 @@ The following table shows the default values for parameters that are displayed b
 | **Connections and authentication** | | |
 | max\_connections | ✅ | Sets the maximum number of concurrent connections |
 | **Replication** | | |
-| hot\_standby\_feedback | | Sends feedback to the primary about queries being executed on the standby. Required for logical replication failover |
+| hot\_standby\_feedback | | Sends feedback to the primary about queries being executed on the standby. Required for logical replication failover. Long-running queries on replicas can delay primary autovacuum cleanup while enabled |
 | max\_logical\_replication\_workers | ✅ | Sets the maximum number of logical replication workers |
 | max\_replication\_slots | ✅ | Sets the maximum number of replication slots that the server can support |
 | max\_sync\_workers\_per\_subscription | | Sets the maximum number of synchronization workers per subscription |

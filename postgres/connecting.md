@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/connecting
 title: "Connecting"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 > ## Documentation Index
@@ -112,7 +112,7 @@ Direct connections provide the lowest-latency access to your Postgres primary in
 
 However, these connections are considered *heavy-weight* since each one consumes significant resources. Direct connections are recommended only for specific scenarios:
 
-1. Administrative tasks, like creating new databases/schemas, manual DDL commands, and installing extensions.
+1. Administrative tasks, like creating new databases/schemas, manual DDL commands, and installing extensions. The default `postgres` logical database cannot be dropped or recreated. Run `CREATE DATABASE` over port `5432` to create a separate logical database with custom locale or collation settings.
 2. Long-running operations like `VACUUM`s and large analytical queries that are executed infrequently.
 3. Importing data during a migration or other bulk-loading operations.
 4. When you need features like `SET`, pub/sub, and other features not provided by PgBouncer pooled connections.

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/scaling/replicas
 title: "Replicas"
 description: ""
-access_date: 2026-12-11T17:10:19.200Z
-current_date: 2026-12-11T17:10:19.200Z
+access_date: 2026-12-21T14:59:37.018Z
+current_date: 2026-12-21T14:59:37.018Z
 ---
 
 ## Overview
@@ -89,7 +89,7 @@ In Datadog, you can use the following formula to set alerts for replication lag:
 
 Make sure you replace `<DATABASE_NAME>` with your PlanetScale database name and `<MAIN>` with the name of the branch for which you’d like to track replication lag.
 
-It is important to be aware of replication lag whenever querying data from your replicas. For example, if you make an update and then immediately try to query for that updated data via a replica, it may not be available yet due to replication lag.
+It is important to be aware of replication lag whenever querying data from your replicas. For example, if you make an update and then immediately try to query for that updated data via a replica, it may not be available yet due to replication lag. By default, a replica that falls more than two hours behind marks itself unhealthy and stops serving traffic. If no healthy replicas remain, replica queries fail with `no healthy tablet available` rather than falling back to the primary.
 
 ## When should you use replicas in your application?
 
