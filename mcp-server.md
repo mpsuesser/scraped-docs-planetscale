@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/mcp-server
 title: "Mcp Server"
 description: ""
-access_date: 2026-12-21T19:01:15.820Z
-current_date: 2026-12-21T19:01:15.820Z
+access_date: 2026-12-22T18:58:29.464Z
+current_date: 2026-12-22T18:58:29.464Z
 ---
 
 > ## Documentation Index
@@ -548,13 +548,13 @@ The available tools are:
 31. `list_query_tag_summaries` - Group query statistics by the values of one or more query tags, attributing total time, latency, rows read, and errors to an application, route, job, or user. Takes tag IDs from `list_query_tags`.
 32. `get_branch_metrics` - Infrastructure metrics for a branch: CPU, memory, disk, replication lag, and connections, for Vitess, Postgres, and Neki. The default summary covers the last hour (latest, min, average, p95, and max) plus current disk and connection counts. Memory utilization includes page cache, so the summary also includes RSS and cache. Use `view` `series` or `instant` to drill into specific metrics. Query stats stay on `get_branch_insights`.
 33. `list_insights_agent_runs` - List [Insights Agent](https://planetscale.com/docs/insights-agent.md) runs on a branch. Optionally filter by query fingerprint and keyspace, or by schema recommendation number.
-34. `get_insights_agent_run` - Get an Insights Agent run by number: its state, outcome, summary, pull request, and the stages of its latest attempt.
-35. `start_insights_agent_run` - Start an Insights Agent run that reviews up to five slow queries or implements up to five schema recommendations. The database needs a connected repository. Call again with `confirm: true` after the user approves the billed run.
+34. `get_insights_agent_run` - Get an Insights Agent run by number, including its state, outcome, summary, pull request, and the stages of its latest attempt. For a branch tuning run, `suggestions` lists the proposed changes and their IDs.
+35. `start_insights_agent_run` - Review up to five slow queries or implement up to five schema recommendations in a connected repository. A `branch_tuning` run suggests changes to cluster sizes, replicas, and parameters without requiring a repository. Get the user's approval for the billed run and pass `confirm: true`.
 36. `cancel_insights_agent_run` - Cancel an Insights Agent run that is pending, submitting, or running.
 37. `list_insights_agent_schedules` - Get the Insights Agent schedules on a branch: whether each is enabled, how often it runs, and when it runs next.
-38. `update_insights_agent_schedule` - Turn an Insights Agent `slow_query` or `schema_recommendation` schedule on or off, or change when it runs. Turning a schedule on, or changing how often an enabled schedule runs, needs `confirm: true`.
+38. `update_insights_agent_schedule` - Turn an Insights Agent `slow_query`, `schema_recommendation`, or `branch_tuning` schedule on or off, or change when it runs. Turning a schedule on, or changing how often an enabled schedule runs, needs `confirm: true`.
 39. `submit_insights_agent_feedback` - Rate a completed Insights Agent run as `useful` or `not_useful`, with an optional `reason` for a `not_useful` rating and an optional `note`. Rating again replaces the earlier rating.
-40. `update_insights_agent_suggestions` - Accept or dismiss Insights Agent suggestions. Accepting suggestions needs `confirm: true`.
+40. `update_insights_agent_suggestions` - Accept or dismiss open or failed [branch tuning](https://planetscale.com/docs/insights-agent.md#branch-tuning-runs) suggestions by ID from `get_insights_agent_run`. Accepting applies the changes and requires the user's approval and `confirm: true`.
 41. `list_branch_live_connections` - List the [live connections](https://planetscale.com/docs/postgres/monitoring/connections.md) on a branch for Vitess, Postgres, and Neki, with a summary by state, user, and application, the longest query, the oldest transaction, and blocked sessions. Filter by `state` or `min_duration_ms`. Query text is left out unless you set `include_query_text`. On Vitess, it reads one primary tablet; a branch with more than one keyspace or shard asks for `keyspace` and `shard`. Read-only: it does not cancel queries or terminate connections.
 42. `list_branch_backups` - Show how a branch is backed up: the backup policies that apply to it (frequency, schedule, retention, last and next run), its most recent backups (state, size, expiry, and whether each is protected from deletion), and when the last successful backup completed. Works for Vitess, Postgres, and Neki. Read-only: it does not create, delete, protect, or restore backups.
 43. `update_billing_email` - Change the email address that receives invoices and billing notices. Requires the **Update billing email** permission.

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/ai-tooling
 title: "Ai Tooling"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-22T18:58:29.464Z
+current_date: 2026-12-22T18:58:29.464Z
 ---
 
 > ## Documentation Index
@@ -113,7 +113,7 @@ In Claude Code, add this GitHub repository as a marketplace, then install the pl
 
 ```bash theme={null}
 /plugin marketplace add planetscale/claude-plugin
-/plugin install planetscale@planetscale-plugins
+/plugin install planetscale@planetscale
 ```
 
 You may need to restart your Claude Code session before the MCP server is available.
