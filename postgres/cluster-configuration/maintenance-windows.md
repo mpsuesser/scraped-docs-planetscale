@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/postgres/cluster-configuration/maintenance-windows
 title: "Maintenance Windows"
 description: ""
-access_date: 2026-12-21T14:59:37.018Z
-current_date: 2026-12-21T14:59:37.018Z
+access_date: 2026-12-22T05:10:41.339Z
+current_date: 2026-12-22T05:10:41.339Z
 ---
 
 > ## Documentation Index
@@ -80,7 +80,6 @@ We email your database administrators and send webhooks at each of the below ste
 | Notice | When |
 | :- | :- |
 | Scheduled | When we schedule it, at least 7 days ahead |
-| Reminder | 3 days before |
 | Started | When it starts in your window |
 | Completed | When it finishes |
 | Canceled | If we cancel it |
