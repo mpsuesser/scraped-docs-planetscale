@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli
 title: "Cli"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-22T19:14:58.247Z
+current_date: 2026-12-22T19:14:58.247Z
 ---
 
 > ## Documentation Index
@@ -90,7 +90,7 @@ Use `pscale [command] [command]` to start up the `pscale` CLI in your terminal.
 | [`shell`](cli/shell.md) | `<database_name>` `[branch_name]` `[db_name]` | `--help`, `--db-name string`, `--local-addr string`, `--org string`, `--remote-addr string`, `--role string`, `--replica`, `--router` | Vitess, Postgres, Neki | Open an interactive shell to the specified database and branch |
 | [`signup`](cli/signup.md) | | `--help` | Vitess, Postgres, Neki | Sign up for a new PlanetScale account |
 | [`sql`](cli/sql.md) | `<database>` `<branch>` | `--org string`, `--query string`, `--role string`, `--replica`, `--dbname string`, `--keyspace string`, `--force`, `--vertical`, `--format json` | Vitess, Postgres, Neki | Execute a SQL query without an interactive shell (agents/scripts) |
-| [`webhook`](cli/webhook.md) | `create`, `delete`, `list`, `show`, `test`, `update` | `--help`, `--org string`, `--events string`, `--url string`, `--enabled` | Vitess, Postgres, Neki | Manage [webhooks](https://planetscale.com/docs/api/webhooks.md) for databases |
+| [`webhook`](cli/webhook.md) | `create`, `delete`, `event-types`, `list`, `show`, `test`, `update` | `--help`, `--org string`, `--events string`, `--url string`, `--enabled` | Vitess, Postgres, Neki | Manage [webhooks](https://planetscale.com/docs/api/webhooks.md) for databases |
 | [`workflow`](cli/workflow.md) | `cancel`, `complete`, `create`, `cutover`, `list`, `retry`, `reverse-cutover`, `reverse-traffic`, `show`, `switch-traffic`, `verify-data` | `--help`, `--org string` | Vitess | Deprecated. Use [`move-tables`](cli/move-tables.md) instead |
 
 ## Flags

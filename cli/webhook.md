@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/webhook
 title: "Webhook"
 description: ""
-access_date: 2026-09-10T14:51:28.297Z
-current_date: 2026-09-10T14:51:28.297Z
+access_date: 2026-12-22T19:14:58.247Z
+current_date: 2026-12-22T19:14:58.247Z
 ---
 
 ## Getting Started
@@ -26,6 +26,7 @@ pscale webhook <SUB-COMMAND> <FLAG>
 | --- | --- | --- |
 | `create <DATABASE_NAME>` | Create a new webhook for a database | Vitess, Postgres, Neki |
 | `delete <DATABASE_NAME> <WEBHOOK_ID>` | Delete a webhook from a database | Vitess, Postgres, Neki |
+| `event-types [DATABASE_NAME]` | List available webhook event types | Vitess, Postgres, Neki |
 | `list <DATABASE_NAME>` | List all webhooks for a database | Vitess, Postgres, Neki |
 | `show <DATABASE_NAME> <WEBHOOK_ID>` | Show details for a specific webhook | Vitess, Postgres, Neki |
 | `test <DATABASE_NAME> <WEBHOOK_ID>` | Send a test event to a webhook | Vitess, Postgres, Neki |
@@ -62,6 +63,20 @@ pscale webhook <SUB-COMMAND> <FLAG>
 | `--service-token-id <TOKEN_ID>` | The service token ID for authenticating. |
 
 ## Examples
+
+### List available webhook event types
+
+Before you set `--events`, check which events your database supports.
+
+```shellscript
+pscale webhook event-types <DATABASE_NAME> --org <ORGANIZATION_NAME>
+```
+
+Omit the database name to list all event types available to the organization and the database engines that support each one.
+
+```shellscript
+pscale webhook event-types --org <ORGANIZATION_NAME>
+```
 
 ### List webhooks for a database
 

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/vitess/tutorials/planetscale-serverless-driver
 title: "Planetscale Serverless Driver"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-22T19:14:58.247Z
+current_date: 2026-12-22T19:14:58.247Z
 ---
 
 > ## Documentation Index
@@ -44,7 +44,7 @@ Using the PlanetScale serverless driver for JavaScript provides a means of acces
 
 ## Add and use the PlanetScale serverless driver for JavaScript to your project
 
-To install the package in your project, run the following install command:
+If you use Node.js, version 2 of the driver requires Node.js 22 or later.
 
 ```bash theme={null}
 npm install @planetscale/database
@@ -60,100 +60,59 @@ You can get your connection string in the PlanetScale dashboard by clicking on y
 
 Scroll down to the env variables. You'll need this to connect to your database.
 
-Use the `connect` function to create the connection and return it to an object.
+Import `connect` and pass it your connection settings.
 
 ```js theme={null}
+import { connect } from '@planetscale/database'
+
 const config = {
   host: 'aws.connect.psdb.cloud',
   username: '<PS_USERNAME>',
   password: '<PS_PASSWORD>'
 }
-const conn = await connect(config)
+const conn = connect(config)
 ```
 
 ### Executing queries
 
-To execute a query, use the `execute` function of the connection object, with the query passed as the first parameter.
+Pass a complete SQL string to `execute`. The returned object includes the rows from a `SELECT` query.
 
 ```js theme={null}
-const results = await conn.execute('SELECT * FROM hotels')
+const { rows } = await conn.execute('SELECT * FROM hotels')
+console.log(rows)
 ```
 
-Here is the content of the `results` object from the `SELECT` statement:
+### Queries with dynamic values
 
-```js expandable theme={null}
-{
-  headers: [ 'id', 'name', 'address', 'stars' ],
-  types: {
-    id: 'UINT32',
-    name: 'VARCHAR',
-    address: 'VARCHAR',
-    stars: 'FLOAT32'
-  },
-  rows: [
-    {
-      id: 1,
-      name: 'Four Seasons Resort Jackson hole',
-      address: '7680 Granite Loop Rd, Teton Village, WY 83025',
-      stars: 4.7
-    },
-    {
-      id: 2,
-      name: 'The Galt House',
-      address: '140 N Fourth St, Louisville, KY 40202',
-      stars: 4
-    },
-    // ...results removed for brevity
-  ],
-  rowsAffected: null,
-  insertId: null,
-  error: null,
-  size: 5,
-  statement: 'SELECT * FROM hotels',
-  time: 136
-}
+In version 2, `execute` no longer replaces `?` or `:name` placeholders. Its second argument is for query options. Passing an array of values or a named parameter object throws an error.
+
+For queries with dynamic values, use [`sql-escaper`](https://github.com/mysqljs/sql-escaper) to escape the values and format the SQL before calling `execute`.
+
+```bash theme={null}
+npm install sql-escaper
 ```
 
-For parameterized queries, there are two ways in which to pass data to the query. The first is by the order in which they appear in the query. The first step is to add a `?` in the specific locations you want the parameters passed into.
+Use one `?` for each value and pass the values to `format` in the same order.
 
 ```js theme={null}
-const query = 'INSERT INTO hotels (`name`, `address`, `stars`) VALUES (?, ?, ?)'
-```
+import { format } from 'sql-escaper'
 
-Then you can pass your parameters as an array of values. The driver package will replace the `?` entries in the query with the values passed in the array, in the order in which they were placed.
-
-```js theme={null}
-const params = ['The Galt House', '140 N Fourth St, Louisville, KY 40202', 4.2]
-const results = await conn.execute(query, params)
-```
-
-Here is the content of the `results` object for the `INSERT` statement:
-
-```js theme={null}
-{
-  headers: [],
-  types: {},
-  rows: [],
-  rowsAffected: 1,
-  insertId: '6',
-  error: null,
-  size: 0,
-  statement: "INSERT INTO hotels (`name`, `address`, `stars`) VALUES ('Montage Kapalua Bay 2', '1 Bay Dr, Lahaina, HI 96761', 4)",
-  time: 102
-}
-```
-
-Alternately, you can name your parameters using the `:param_name` format.
-
-```js theme={null}
-const query = 'INSERT INTO hotels (`name`, `address`, `stars`) VALUES (:name, :address, :stars)'
-const params = {
+const hotel = {
   name: 'The Galt House',
   address: '140 N Fourth St, Louisville, KY 40202',
   stars: 4.2
 }
-const results = await conn.execute(query, params)
+
+const query = format(
+  'INSERT INTO hotels (name, address, stars) VALUES (?, ?, ?)',
+  [hotel.name, hotel.address, hotel.stars]
+)
+
+const { rowsAffected, insertId } = await conn.execute(query)
+console.log(rowsAffected, insertId)
 ```
+
+Keep the SQL template fixed. Never concatenate user input into the SQL string.
 
 ## Need help?
 

@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/cli/deploy-request
 title: "Deploy Request"
 description: ""
-access_date: 2026-10-12T23:42:51.316Z
-current_date: 2026-10-12T23:42:51.316Z
+access_date: 2026-12-22T19:14:58.247Z
+current_date: 2026-12-22T19:14:58.247Z
 ---
 
 ## Getting Started
@@ -30,7 +30,7 @@ Your database must have a production branch with [safe migrations](../vitess/sch
 | `cancel <DATABASE_NAME> <DR_NUMBER>` |  | Cancel a deploy request. | Vitess |
 | `close <DATABASE_NAME> <DR_NUMBER>` |  | Close the specified deploy request. | Vitess |
 | `create <DATABASE_NAME> <BRANCH_NAME>` | `--into <BRANCH_NAME>`, `--notes <NOTE>`, `--enable-auto-apply`, `--disable-auto-apply`, `--aggressive-cutover` | Create a new deploy request. | Vitess |
-| `deploy <DATABASE_NAME> <DR_NUMBER\|BRANCH_NAME>` | `--instant`, `--strategy <serial\|parallel>` | Deploy the specified deploy request. | Vitess |
+| `deploy <DATABASE_NAME> <DR_NUMBER\|BRANCH_NAME>` | `--instant`, `--strategy <serial\|parallel>`, `--wait` | Deploy the specified deploy request. | Vitess |
 | `deployment <DATABASE_NAME> <DR_NUMBER>` |  | Show the deployment for a deploy request. | Vitess |
 | `diff <DATABASE_NAME> <DR_NUMBER>` | `--web` | Show the diff of the specified deploy request. | Vitess |
 | `edit <DATABASE_NAME> <DR_NUMBER>` | `--enable-auto-apply`, `--disable-auto-apply`, `--auto-delete-branch`, `--aggressive-cutover` | Alias for `update`. | Vitess |
@@ -71,6 +71,7 @@ Some of the sub-commands have additional flags unique to the sub-command. This s
 | `--web` | Perform the action in your web browser | `diff`, `list`, `show` |
 | `--approve` | Approve a deploy request | `review` |
 | `--comment <COMMENT>` | Leave a comment on a deploy request | `review` |
+| `--wait` | Wait up to five minutes for the deployment to finish or reach manual cutover. | `deploy` |
 | `--instant` | Deploy a deploy request using MySQL’s built-in ALGORITHM=INSTANT option. Deployment will be faster, but cannot be reverted. | `deploy` |
 | `--strategy <serial\|parallel>` | Deployment strategy. `serial` (default) joins the deploy queue. `parallel` runs alongside the queue. See [Parallel deployments](../vitess/schema-changes/deploy-requests.md#parallel-deployments). | `deploy` |
 | `--force` | Skip the confirmation prompt and force cutover now. | `force-cutover` |
@@ -98,6 +99,16 @@ Some of the sub-commands have additional flags unique to the sub-command. This s
 | `--service-token-id <TOKEN_ID>` | The service token ID for authenticating. |
 
 ## Examples
+
+### Wait for a deployment
+
+By default, the CLI returns as soon as it queues the deploy request. Add `--wait` to poll its status for up to five minutes.
+
+```shellscript
+pscale deploy-request deploy <DATABASE_NAME> <DR_NUMBER> --wait
+```
+
+If auto-apply is disabled, the command can succeed while the deployment is still staged (`pending_cutover`). Run `pscale deploy-request apply <DATABASE_NAME> <DR_NUMBER>` when you’re ready to switch to the new schema.
 
 ### The deploy-request command with review subcommand and --comment flag
 
