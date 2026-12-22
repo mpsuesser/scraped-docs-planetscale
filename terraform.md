@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/terraform
 title: "Terraform"
 description: ""
-access_date: 2026-12-21T14:59:37.018Z
-current_date: 2026-12-21T14:59:37.018Z
+access_date: 2026-12-22T19:06:47.014Z
+current_date: 2026-12-22T19:06:47.014Z
 ---
 
 > ## Documentation Index
@@ -44,7 +44,7 @@ PlanetScale databases do not have a dedicated Terraform resource. Their lifecycl
 * Applying a `planetscale_vitess_branch`, `planetscale_neki_branch`, or `planetscale_postgres_branch` creates the parent database if it does not already exist.
 * Destroying the last branch in a database also destroys the database. See [Deletion protection](#deletion-protection) for safeguards.
 
-Creating a Neki branch also provisions a default [configuration profile](https://planetscale.com/docs/neki/cluster-configuration.md#configuration-profiles), [shard](https://planetscale.com/docs/neki/cluster-configuration.md#manage-shards), [router group](https://planetscale.com/docs/neki/cluster-configuration.md#configure-router-groups), [admin](https://planetscale.com/docs/neki/cluster-configuration.md#configure-the-admin-service), and [sidecar](https://planetscale.com/docs/neki/overview.md#what-runs-alongside-postgres). Import those objects if Terraform should manage them. Do not recreate the defaults with `planetscale_neki_configuration_profile` or `planetscale_neki_shard`. Creating a Vitess branch likewise provisions the branch's default [keyspace](https://planetscale.com/docs/vitess/sharding/keyspaces.md); import it to manage its size or replicas.
+Creating a Neki branch also provisions a default [configuration profile](https://planetscale.com/docs/neki/cluster-configuration.md#configuration-profiles), [shard](https://planetscale.com/docs/neki/cluster-configuration.md#manage-shards), [router group](https://planetscale.com/docs/neki/cluster-configuration.md#configure-router-groups), [admin](https://planetscale.com/docs/neki/cluster-configuration.md#configure-the-admin-service), and [sidecar](https://planetscale.com/docs/neki/overview.md#what-runs-alongside-postgres). Import the configuration profile, shard, router group, and admin to manage them with Terraform. The configuration profile manages sidecar parameters. Do not recreate the defaults with `planetscale_neki_configuration_profile` or `planetscale_neki_shard`. Creating a Vitess branch likewise provisions the branch's default [keyspace](https://planetscale.com/docs/vitess/sharding/keyspaces.md); import it to manage its size or replicas.
 
 ### Credential models
 
@@ -125,7 +125,6 @@ The provider offers resources for the most common automation scenarios:
 * `planetscale_neki_role`
 * `planetscale_neki_router`
 * `planetscale_neki_shard`
-* `planetscale_neki_sidecar`
 
 **Postgres**
 
@@ -175,7 +174,6 @@ The provider also offers data sources for reading existing resources:
 * `planetscale_neki_routers`
 * `planetscale_neki_shard`
 * `planetscale_neki_shards`
-* `planetscale_neki_sidecar`
 
 **Postgres**
 
@@ -222,7 +220,6 @@ The provider also offers data sources for reading existing resources:
 | `planetscale_neki_routers` | `organization`, `database`, `branch` | Lists router groups for a branch. |
 | `planetscale_neki_shard` | `organization`, `database`, `branch`, `id` | Fetches a specific shard by ID. |
 | `planetscale_neki_shards` | `organization`, `database`, `branch` | Lists shards for a branch. |
-| `planetscale_neki_sidecar` | `organization`, `database`, `branch`, `configuration_profile` | Fetches the sidecar for a configuration profile. |
 | `planetscale_postgres_backup_policies` | `organization`, `database` | Lists Postgres backup policies for a database. |
 | `planetscale_postgres_backup_policy` | `organization`, `database`, `id` | Fetches a specific Postgres backup policy by ID. |
 | `planetscale_postgres_bouncer` | `organization`, `database`, `branch`, `name` | Fetches a specific dedicated PgBouncer by name. |
@@ -365,7 +362,9 @@ resource "planetscale_neki_role" "app" {
 
 ### Neki routers and cluster configuration
 
-Creating a Neki branch already provisions a default configuration profile, shard, router group, admin, and sidecar. Import those objects if Terraform should manage their size or parameters. Use `planetscale_neki_configuration_profile`, `planetscale_neki_shard`, and `planetscale_neki_router` to add more.
+Import the default configuration profile, shard, router group, or admin to manage it with Terraform. To add more profiles, shards, or router groups, use `planetscale_neki_configuration_profile`, `planetscale_neki_shard`, or `planetscale_neki_router`.
+
+To configure the sidecar, add the `sidecar` namespace to the existing `parameters` map on `planetscale_neki_configuration_profile`. Preserve the other namespaces when setting `parameters.sidecar`. If you previously managed a standalone sidecar, follow the [provider migration guide](https://github.com/planetscale/terraform-provider-planetscale/blob/v1.22.1/docs/guides/migrate-neki-sidecars.md) before upgrading.
 
 Clients connect through an additional router group by appending the group name to the username, e.g. `user|analytics`. See [Connect to Neki](https://planetscale.com/docs/neki/connecting.md).
 
@@ -388,6 +387,8 @@ resource "planetscale_neki_router" "analytics" {
 See [Neki cluster configuration](https://planetscale.com/docs/neki/cluster-configuration.md) for configuration profiles, shards, admin, routers, and sidecars.
 
 ### Postgres branch and role
+
+Starting with provider v1.21.0, you can set `replicas` on `planetscale_postgres_branch`. Use `replicas = 0` for a single-node branch. For high availability, set `replicas = 2` to provision two [replicas](https://planetscale.com/docs/postgres/scaling/replicas.md) alongside the primary. The example below omits `replicas` to use the cluster size's default.
 
 ```hcl theme={null}
 resource "planetscale_postgres_branch" "main" {
@@ -656,8 +657,9 @@ resource "planetscale_postgres_redacted_branch_role" "app" {
 | `cluster_size` | Use the [Clusters API](https://planetscale.com/docs/api/reference/list_cluster_size_skus.md#list-available-cluster-sizes) to get the list of available cluster sizes |
 | `region` | See [available regions](https://planetscale.com/docs/plans/regions.md) |
 | `major_version` (Postgres) | `17`, `18`, `19` (preview) |
+| `replicas` (Postgres branch) | `0` for a single node or `2` through `8` for high availability. If omitted, the branch uses the default for its cluster size. |
 | `parameters` (Postgres) | Map of string values nested under `pgconf`, `pgbouncer`, or `patroni` |
-| `parameters` (Neki) | Map of string values nested by namespace on configuration profiles, admin, and sidecars. Enable extensions in `pgconf.session_preload_libraries`. See [Neki parameters](https://planetscale.com/docs/neki/cluster-configuration/parameters.md). |
+| `parameters` (Neki) | Map of string values nested by namespace on configuration profiles and admin resources. Set sidecar parameters in the profile’s `sidecar` namespace. Enable extensions in `pgconf.session_preload_libraries`. See [Neki parameters](https://planetscale.com/docs/neki/cluster-configuration/parameters.md). |
 | `bouncer_size` (dedicated PgBouncer) | `PGB_5`, `PGB_10`, `PGB_20`, `PGB_40`, `PGB_80`, `PGB_160` |
 | `target` (dedicated PgBouncer) | `primary`, `replica`, `replica_az_affinity` |
 | `router_size` (Neki) | Use `pscale branch router sizes` or [Neki cluster sizing](https://planetscale.com/docs/neki/cluster-configuration/cluster-sizing.md) |
@@ -752,10 +754,6 @@ terraform import planetscale_neki_shard.extra \
 # Import a Neki admin
 terraform import planetscale_neki_admin.main \
   '{"organization": "my-org", "database": "my-db", "branch": "main"}'
-
-# Import a Neki sidecar
-terraform import planetscale_neki_sidecar.default \
-  '{"organization": "my-org", "database": "my-db", "branch": "main", "configuration_profile": "default"}'
 
 # Import a Postgres branch
 terraform import planetscale_postgres_branch.main \
