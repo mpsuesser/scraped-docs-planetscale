@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/extensions
 title: "Extensions"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-26T12:20:45.835Z
+current_date: 2026-12-26T12:20:45.835Z
 ---
 
 > ## Documentation Index
@@ -304,11 +304,11 @@ the replica in **Servers**.
 | - | - | - |
 | A query is sometimes slow | Works when one shard statement is slow. That shard logs its plan under the shard SQL. | Use the log. Search for the plan by table name. |
 | Find slow queries in production | Partial. A statement is missed when its time is spread over shards or spent in the router. | Use [Query Insights](https://planetscale.com/docs/neki/monitoring/query-insights.md) to find slow client statements. Then use `EXPLAIN`, as in the next row. |
-| A slow query across shards | Not covered. Router work is not logged. | [`EXPLAIN (NEKI_PLAN, ANALYZE)`](query-planning.md#explain-neki_plan) shows the router plan with run-time numbers. [`EXPLAIN (NEKI_PG_PLAN)`](query-planning.md#explain) shows the router plan with the Postgres plan of each shard. |
-| A query for one tenant | Works. The shard that owns the tenant logs one plan. | To get the plan by hand, [target that shard](https://planetscale.com/docs/neki/shard-targeting-fanout.md#targeting-one-shard-directly) with `__neki.shard`. Then run a plain `EXPLAIN`. Neki rejects `EXPLAIN ANALYZE`, `NEKI_PLAN`, and `NEKI_PG_PLAN` under `__neki.shard`. |
+| A slow query across shards | Not covered. Router work is not logged. | [`EXPLAIN (NEKI_PLAN, ANALYZE)`](query-planning.md#explain-neki_plan) shows the router plan with run-time numbers. [`EXPLAIN`](query-planning.md#explain) shows the router plan with the Postgres plan of each shard. |
+| A query for one tenant | Works. The shard that owns the tenant logs one plan. | To get the plan by hand, [target that shard](https://planetscale.com/docs/neki/shard-targeting-fanout.md#targeting-one-shard-directly) with `__neki.shard`. Then run a plain `EXPLAIN`. Neki rejects `EXPLAIN ANALYZE`, `NEKI_PLAN`, and `PG_PLAN` under `__neki.shard`. |
 
 [EXPLAIN reference](https://planetscale.com/docs/neki/explain-reference.md) shows the full output of
-`NEKI_PLAN` and `NEKI_PG_PLAN`.
+`NEKI_PLAN` and the default composition.
 
 ## Change extension parameters
 

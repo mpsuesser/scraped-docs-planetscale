@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/error-hints-and-details
 title: "Error Hints And Details"
 description: ""
-access_date: 2026-12-18T22:25:37.108Z
-current_date: 2026-12-18T22:25:37.108Z
+access_date: 2026-12-26T12:20:45.835Z
+current_date: 2026-12-26T12:20:45.835Z
 ---
 
 > ## Documentation Index
@@ -68,22 +68,24 @@ Neki-specific replacement. When Neki rejects one of these, or answers it
 differently from single-node Postgres, the HINT usually names the Neki mechanism
 to use instead. The message on its own only says that something failed.
 
-`EXPLAIN (NEKI_PG_PLAN false)` fails for a statement that needs router
-processing, and the hint points back at the default composition:
+`EXPLAIN (PG_PLAN)` fails when the plan has router-side work above a single
+Route, and the hint points back at the default composition:
 
 ```sql theme={null}
-EXPLAIN (NEKI_PG_PLAN false) SELECT user_id FROM users ORDER BY user_id;
+EXPLAIN (PG_PLAN) SELECT user_id FROM users ORDER BY user_id;
 ```
 
 ```text theme={null}
 ERROR:  This statement requires Neki router processing
-HINT:  Drop `NEKI_PG_PLAN false` to get the default composition, where ANALYZE executes the statement
+HINT:  Drop `PG_PLAN` to get the default composition, where ANALYZE executes the statement
 ```
 
 This error has SQLSTATE `NK017`. It marks an `EXPLAIN` shape that has no
 faithful single-server answer on a sharded topology, and the HINT is always
-set. See [Query planning](https://planetscale.com/docs/neki/query-planning.md#explain-neki_pg_plan) for
-`NEKI_PG_PLAN false`.
+set. A statement that resolves to a single Route, including a scatter Route,
+is accepted without `ANALYZE`; with `ANALYZE` the passthrough only accepts a
+statement that runs on a single shard. See [Query
+planning](https://planetscale.com/docs/neki/query-planning.md#explain-pg_plan) for `EXPLAIN (PG_PLAN)`.
 
 Reading `pg_locks` from a [replica](https://planetscale.com/docs/neki/replicas.md) session fails, because
 advisory locks exist only on the primary. The hint names the setting to change:

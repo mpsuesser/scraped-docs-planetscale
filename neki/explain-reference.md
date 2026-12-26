@@ -2,8 +2,8 @@
 url: https://planetscale.com/docs/neki/explain-reference
 title: "Explain Reference"
 description: ""
-access_date: 2026-12-15T11:53:02.927Z
-current_date: 2026-12-15T11:53:02.927Z
+access_date: 2026-12-26T12:20:45.835Z
+current_date: 2026-12-26T12:20:45.835Z
 ---
 
 The following query adds up the order totals after a date, as a monthly report would. It reads the [example schema](example-schema.md):
@@ -16,7 +16,7 @@ WHERE created_at > '2026-09-09';
 
 The query has no predicate on the shard key `user_id`, so the plan scatters to every shard in the group. Each shard computes a partial sum, and the router sums the partial sums.
 
-The following sections give the complete output of the query for `EXPLAIN (NEKI_PLAN)` and `EXPLAIN (NEKI_PG_PLAN)`, in each of the four output formats. A bare `EXPLAIN` serves the same composition as `EXPLAIN (NEKI_PG_PLAN)`. [Query planning](query-planning.md#explain-in-neki) explains the `EXPLAIN` modes and their options.
+The following sections give the complete output of the query for `EXPLAIN (NEKI_PLAN)` and a bare `EXPLAIN`, in each of the four output formats. A bare `EXPLAIN` is the default composition; `EXPLAIN (PG_PLAN false)` writes the same composition explicitly. [Query planning](query-planning.md#explain-in-neki) explains the `EXPLAIN` modes and their options.
 
 ## EXPLAIN (NEKI\_PLAN)
 
@@ -230,10 +230,10 @@ Aggregate [Ordered]  (cost=0.00..2002.00 rows=1 width=32)
 
 The route’s `Query` shows the date literal as `$1`. Neki replaces literal values with parameters before it looks up a plan, as [Query plan cache and protocols](query-planning.md#query-plan-cache-and-protocols) describes.
 
-## EXPLAIN (NEKI\_PG\_PLAN)
+## EXPLAIN
 
 ```sql
-EXPLAIN (NEKI_PG_PLAN, FORMAT TEXT)
+EXPLAIN (FORMAT TEXT)
 SELECT sum(total_amount)
 FROM orders
 WHERE created_at > '2026-09-09';
